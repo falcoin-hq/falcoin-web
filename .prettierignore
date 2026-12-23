@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+src/lib/database.types.ts
+next-env.d.ts
+node_modules/
+.next/
+out/
+coverage/
+.wrangler/
+*.md
+*-local.yml

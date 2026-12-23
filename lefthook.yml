@@ -1,0 +1,30 @@
+pre-commit:
+  parallel: true
+  commands:
+    secrets:
+      run: gitleaks git --staged --redact --no-banner
+    format:
+      glob: "*.{ts,tsx,mts,mjs,js,json,jsonc,css,yml,yaml}"
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    lint:
+      glob: "*.{ts,tsx,mts,mjs,js}"
+      run: pnpm exec eslint --no-warn-ignored {staged_files}
+    french:
+      run: pnpm run check:french
+    typecheck:
+      run: pnpm run typecheck
+    test:
+      run: pnpm run test
+
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  commands:
+    coverage:
+      run: pnpm run test:coverage
+    build:
+      run: pnpm run build
