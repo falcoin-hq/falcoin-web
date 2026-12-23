@@ -1,0 +1,756 @@
+{
+  "common": {
+    "select": "Select…",
+    "search": "Search…",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "back": "Back",
+    "continue": "Continue",
+    "retry": "Try again",
+    "none": "—"
+  },
+  "validation": {
+    "invalid": "This value is not valid.",
+    "usernameTooShort": "At least 3 characters",
+    "usernameTooLong": "Too long (30 characters max)",
+    "usernameCharacters": "Letters, digits and underscore only",
+    "passwordTooShort": "At least 8 characters",
+    "passwordTooLong": "Too long (72 characters max)",
+    "emailInvalid": "Enter a valid email address",
+    "passwordRequired": "Enter your password",
+    "passwordsDiffer": "The two passwords do not match",
+    "accountNameRequired": "Give it a name you will recognise",
+    "tooLong120": "Too long (120 characters max)",
+    "tooLong500": "Too long (500 characters max)",
+    "exchangeRequired": "Choose an exchange",
+    "networkRequired": "Choose a network",
+    "walletAddressRequired": "Enter the address of the wallet",
+    "addressInvalid": "This is not an address on that network",
+    "addressRequired": "Enter the address",
+    "amountRequired": "Enter an amount",
+    "amountDecimals": "A positive amount, with at most {value} decimals",
+    "amountWhole": "A positive whole amount",
+    "currencyRequired": "Choose a currency",
+    "assetNameRequired": "Say what this asset is",
+    "accountRequired": "Choose an account",
+    "categoryRequired": "Choose a category",
+    "dateRequired": "Enter the date",
+    "amountSideRequired": "Enter what was sent, received, or both",
+    "counterpartySame": "The other side has to be a different account"
+  },
+  "errors": {
+    "forbidden": "Your account does not allow this action.",
+    "duplicate": "A record with this value already exists.",
+    "usernameTaken": "This username is already taken. Try another one.",
+    "addressAlreadyOnAccount": "This address is already on this account.",
+    "stillReferenced": "This record is still used somewhere else.",
+    "notAllowed": "One of the values is not allowed.",
+    "sessionExpired": "Your session expired. Sign in again.",
+    "invalidCredentials": "Wrong email or password.",
+    "emailNotConfirmed": "Confirm your email address first: check your inbox for the link.",
+    "userBanned": "This account has been blocked.",
+    "emailExists": "An account already exists for this email address.",
+    "weakPassword": "Choose a stronger password.",
+    "tooManyEmails": "Too many emails sent. Wait a minute before trying again.",
+    "tooManyRequests": "Too many attempts. Wait a minute before trying again.",
+    "walletRefused": "Your wallet's signature was not accepted. Try again.",
+    "network": "The service could not be reached. Check your connection and try again.",
+    "unknownCode": "Something went wrong (code {code}). Try again, and tell us if it persists.",
+    "unexpected": "Something went wrong. Try again, and tell us if it persists.",
+    "codeRefused": "That code was not accepted."
+  },
+  "toasts": {
+    "auth": {
+      "restoreSession": "Could not restore your session",
+      "loadProfile": "Could not load your profile",
+      "signOut": "Sign out failed"
+    },
+    "signIn": "Sign in failed",
+    "sendEmail": "Could not send the email",
+    "setPassword": "Could not set the new password",
+    "startTwoFactor": "Could not start the setup",
+    "savePreferences": "Could not save the preferences",
+    "eraseData": "Could not erase your data",
+    "deleteOwnAccount": "Could not delete your account",
+    "saveAccount": "Could not save the account",
+    "addAccount": "Could not add the account",
+    "saveAsset": "Could not save the asset",
+    "addAsset": "Could not add the asset",
+    "saveAddress": "Could not save the address",
+    "addAddress": "Could not add the address",
+    "recategorizeTransaction": "Could not recategorise the transaction",
+    "saveTransaction": "Could not save the transaction",
+    "addTransaction": "Could not add the transaction",
+    "saveProfile": "Could not save the profile",
+    "turnOffTwoFactor": "Could not turn two-factor off",
+    "deleteAccount": "Could not delete the account",
+    "deleteAsset": "Could not delete the asset",
+    "deleteAddress": "Could not delete the address",
+    "copyAddress": "Could not copy the address",
+    "deleteTransaction": "Could not delete the transaction"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "fr": "Français"
+  },
+  "auth": {
+    "google": {
+      "continue": "Continue with Google"
+    },
+    "wallet": {
+      "continue": "Continue with a wallet",
+      "confirmInWallet": "Confirm in your wallet…",
+      "statement": "Sign in to Falcoin. This request does not trigger a blockchain transaction or cost any fee.",
+      "choose": "Choose a wallet",
+      "noneTitle": "No wallet found in this browser",
+      "noneDetail": "Signing in with a wallet needs an Ethereum wallet extension, such as MetaMask or Rabby. Install one, then try again.",
+      "findOne": "Find a wallet",
+      "searchAgain": "Search again"
+    },
+    "methods": {
+      "google": {
+        "name": "Google"
+      },
+      "web3": {
+        "name": "Wallet"
+      },
+      "email": {
+        "name": "Email"
+      }
+    }
+  },
+  "login": {
+    "title": "Falcoin",
+    "description": "Sign in to continue.",
+    "forgotDescription": "We will email you a link to set a new password.",
+    "configMissing": "This build is missing its configuration.",
+    "lastUsed": "Last used",
+    "or": "or",
+    "noAccount": "No account yet?",
+    "createOne": "Create one",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "forgotPassword": "Forgot your password?",
+    "checkInbox": "Check your inbox",
+    "resetSent": "If that address has an account, a link to set a new password is on its way.",
+    "backToSignIn": "Back to sign in",
+    "sendLink": "Send the link",
+    "passwordUpdated": "Password updated",
+    "resetTitle": "Set a new password",
+    "resetDescription": "Choose the password you will use from now on.",
+    "newPassword": "New password",
+    "passwordHint": "At least 8 characters.",
+    "confirmPassword": "Confirm password",
+    "savePassword": "Save password",
+    "cancel": "Cancel",
+    "challenge": {
+      "title": "Two-factor authentication",
+      "description": "Open your authenticator app and enter the current code.",
+      "verify": "Verify",
+      "lost": "Lost your authenticator?",
+      "signOut": "Sign out and contact support"
+    },
+    "rejection": {
+      "access_denied": {
+        "title": "Sign in cancelled",
+        "detail": "You did not finish signing in with that provider."
+      },
+      "user_banned": {
+        "title": "Account blocked",
+        "detail": "This account has been blocked."
+      },
+      "otp_expired": {
+        "title": "That link has expired",
+        "detail": "Email links are short-lived. Ask for a new one."
+      },
+      "other": {
+        "title": "Sign in failed",
+        "detail": "The sign-in could not be completed (code {code}). Try again."
+      }
+    }
+  },
+  "twoFactor": {
+    "codeLabel": "Six-digit code",
+    "on": "Two-factor is on",
+    "onDetail": "Signing in will now ask for a code as well as your password. Keep your authenticator app somewhere you will still have it if you lose this device: if you lose both, contact support to turn two-factor off. There are no backup codes.",
+    "done": "Done",
+    "welcomeTitle": "Protect your account",
+    "setupTitle": "Set up two-factor",
+    "welcomeDescription": "Add a code from an authenticator app on top of your password. It takes about a minute, and you can do it later from your settings.",
+    "setupDescription": "Scan the code with an authenticator app, then type the six digits it shows.",
+    "qrAlt": "QR code for your authenticator app",
+    "howTitle": "How does this work?",
+    "howIntro": "An authenticator app turns a secret it shares with us into a six-digit code that changes every thirty seconds. We ask for that code when you sign in, so knowing your password is no longer enough to get in as you.",
+    "howInstall": "Install an authenticator on your phone: Google Authenticator, Microsoft Authenticator and Authy are all free, and any of them works. If your password manager offers to do it, that works too.",
+    "howScan": "Open it and choose to add an account, then scan the code on this screen with your camera.",
+    "howType": "It will start showing a six-digit code for this site. Type the current one below.",
+    "howAfter": "From then on, the app shows a code whenever you need one. It works offline, and it never sends anything anywhere.",
+    "cannotScan": "Cannot scan it?",
+    "manualKey": "Enter this key in your app by hand:",
+    "typeCode": "Then type the code it shows",
+    "codeHint": "Six digits, refreshed every thirty seconds.",
+    "couldNotStart": "The setup could not be started. Close this and try again.",
+    "notNow": "Not now",
+    "cancel": "Cancel",
+    "turnOn": "Turn on two-factor"
+  },
+  "layout": {
+    "accountMenu": "Account menu",
+    "account": "Account",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "mainNavigation": "Main",
+    "roles": {
+      "member": "Member",
+      "admin": "Admin",
+      "superadmin": "Superadmin"
+    },
+    "nav": {
+      "home": "Home",
+      "accounts": "Accounts",
+      "addresses": "Addresses",
+      "transactions": "Transactions"
+    },
+    "newVersion": {
+      "available": "A new version of the app is available.",
+      "refresh": "Refresh"
+    }
+  },
+  "accounts": {
+    "types": {
+      "bank": {
+        "label": "Bank",
+        "hint": "Holds fiat currencies: a current account, a savings account."
+      },
+      "crypto": {
+        "label": "Crypto",
+        "hint": "Holds crypto currencies, typed in or synchronised."
+      },
+      "other": {
+        "label": "Other",
+        "hint": "Holds anything valued in fiat: property fund shares, a car, a loan."
+      }
+    },
+    "sources": {
+      "manual": {
+        "label": "Manual",
+        "hint": "Not synchronised. You add its tokens yourself."
+      },
+      "exchange": {
+        "label": "Exchange",
+        "hint": "Balances and history fetched from the exchange, read-only."
+      },
+      "onchain": {
+        "label": "On-chain wallet",
+        "hint": "Tokens and history read from the chain, from its address."
+      }
+    }
+  },
+  "confirmDelete": {
+    "trigger": "Delete {label}",
+    "title": "Delete {label}?",
+    "cancel": "Cancel",
+    "confirm": "Delete"
+  },
+  "currencyPicker": {
+    "placeholder": "Search a currency…",
+    "show": "Show currencies",
+    "empty": "No currency matches.",
+    "delisted": "delisted"
+  },
+  "money": {
+    "priceOf": "price of {date}",
+    "noRate": "no rate yet",
+    "noRateFor": "{label} · no rate yet"
+  },
+  "balances": {
+    "total": "Total wealth",
+    "bank": "Bank balance",
+    "crypto": "Crypto balance",
+    "other": "Other balance",
+    "liquid": "Liquid",
+    "nonLiquid": "Non-liquid",
+    "unpriced": "{count, plural, one {# asset has no rate yet and is not counted} other {# assets have no rate yet and are not counted}}"
+  },
+  "rates": {
+    "unreadable": "The exchange rates could not be read ({reason}): amounts are shown in their own currency and left out of the totals.",
+    "fiatAt": "fiat at the ECB rates of {date}",
+    "noFiat": "no fiat rate yet",
+    "cryptoAt": "crypto at the prices of {date}",
+    "noCrypto": "no crypto price yet",
+    "converted": "Converted: {fiat}; {crypto}. An amount with no rate is shown in its own currency and left out of the totals."
+  },
+  "preferences": {
+    "title": "Preferences",
+    "description": "How amounts are shown across the app.",
+    "currency": "Main currency",
+    "currencyHint": "Every amount is converted into it, with the real one shown beneath.",
+    "save": "Save preferences",
+    "saved": "Amounts are now shown in {currency}",
+    "savedPlain": "Preferences saved"
+  },
+  "eraseData": {
+    "trigger": "Erase my data",
+    "title": "Erase your data",
+    "description": "Your account stays open and you can keep signing in. What it knows about you is cleared:",
+    "signInTrace": "Where and how you last signed in: device, browser, IP address and country.",
+    "trackedAccounts": "Every account you track: what they hold, their addresses and their transactions.",
+    "providerData": "What your sign-in method sent about you.",
+    "kept": "Two things stay: your username, so the app still has something to call you (change it above if it says too much), and the way you sign in, such as your email address or your wallet.",
+    "cancel": "Cancel",
+    "confirm": "Erase my data",
+    "erased": "Your data has been erased",
+    "erasedDetail": "Your account is still yours, and still open."
+  },
+  "profile": {
+    "username": "Username",
+    "usernameHint": "Letters, digits and underscore. Must be unique."
+  },
+  "deleteAccount": {
+    "trigger": "Delete my account",
+    "sureTitle": "Are you really sure?",
+    "sureDetail": "Deleting <name>{username}</name> happens the moment you confirm, and it cannot be undone, not by you and not by support. Your profile, your sign-in methods and everything recorded against this account go with it. If you only want to step away, close this and sign out instead.",
+    "goBack": "Go back",
+    "confirm": "Yes, delete my account",
+    "title": "Delete your account",
+    "description": "This removes your account and everything attached to it, immediately and for good. Nobody can restore it.",
+    "typeToConfirm": "Type {username} to confirm",
+    "cancel": "Cancel",
+    "continue": "Continue"
+  },
+  "accountDialog": {
+    "renamed": "Account renamed",
+    "added": "{name} added",
+    "renameTitle": "Rename account",
+    "addTitle": "Add an account",
+    "renameDescription": "{type}. What an account is cannot change: delete it and add a new one instead.",
+    "addDescription": "An account holds assets: you add them once it exists.",
+    "type": "Type",
+    "source": "Source",
+    "name": "Name",
+    "nameHint": {
+      "bank": "How you will recognise it, for example “Current account at Boursorama”.",
+      "crypto": "How you will recognise it, for example “Ledger” or “Binance main”.",
+      "other": "How you will recognise it, for example “Real estate”."
+    },
+    "exchange": "Exchange",
+    "exchangeHint": "The read-only API key is asked for once synchronisation is available.",
+    "network": "Network",
+    "address": "Address",
+    "addressHint": "Public address only. Never paste a private key or a seed phrase anywhere.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "add": "Add account"
+  },
+  "holdingDialog": {
+    "updated": "Asset updated",
+    "added": "Asset added",
+    "editTitle": "Edit asset",
+    "addTitle": "Add an asset",
+    "inAccount": "In {account}.",
+    "whatItIs": "What it is",
+    "label": "Label",
+    "whatItIsHint": "For example “Shares in a property fund”, “Car”.",
+    "labelHint": "Optional, for example “Savings pot”.",
+    "amount": {
+      "bank": {
+        "label": "Balance",
+        "hint": "What the account holds in this currency today."
+      },
+      "crypto": {
+        "label": "Quantity",
+        "hint": "How many tokens, not what they are worth."
+      },
+      "other": {
+        "label": "Value",
+        "hint": "What it is worth today, as best you can tell."
+      }
+    },
+    "currency": "Currency",
+    "liquid": "Liquid",
+    "liquidHint": "Could be spent soon. Untick it for a term deposit, locked or staked tokens, property.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "add": "Add asset"
+  },
+  "addressDialog": {
+    "updated": "Address updated",
+    "added": "Address added",
+    "editTitle": "Edit address",
+    "addTitle": "Add an address",
+    "editDescription": "Only the label can change: a different address is a new one.",
+    "addDescription": "Addresses you own help recognise transfers between your own accounts.",
+    "account": "Account",
+    "network": "Network",
+    "walletNetworkHint": "A wallet only holds addresses on its own network.",
+    "address": "Address",
+    "addressHint": "Public address only. Never paste a private key or a seed phrase anywhere.",
+    "label": "Label",
+    "labelHint": "Optional, for example “Deposit address”.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "add": "Add address",
+    "noCryptoAccount": "Addresses belong to a crypto account. Add one on the Accounts page first."
+  },
+  "transactionDialog": {
+    "none": "None",
+    "title": {
+      "create": "Add a transaction",
+      "edit": "Edit transaction",
+      "recategorize": "Recategorise"
+    },
+    "recategorizeDescription": "This transaction comes from a synchronised account: its amounts are the source's. What it was, and where it went, are yours to say.",
+    "manualDescription": "For an account you fill by hand. Synchronised accounts bring their own.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "add": "Add transaction",
+    "recategorized": "Transaction recategorised",
+    "updated": "Transaction updated",
+    "added": "Transaction added",
+    "noManualAccount": "Transactions are typed in on accounts you fill by hand. Synchronised accounts will bring their own.",
+    "account": "Account",
+    "date": "Date",
+    "sides": {
+      "sent": "Sent",
+      "received": "Received",
+      "fee": "Fee",
+      "sentCurrency": "Sent currency",
+      "receivedCurrency": "Received currency",
+      "feeCurrency": "Fee currency"
+    },
+    "category": "Category",
+    "otherSide": "Other side",
+    "otherSideHint": "When it went to or came from another of your accounts.",
+    "note": "Note"
+  },
+  "transactionTypes": {
+    "fiat_deposit": "Fiat deposit",
+    "fiat_withdrawal": "Fiat withdrawal",
+    "buy": "Buy",
+    "sell": "Sell",
+    "trade": "Trade",
+    "self_transfer": "Own transfer",
+    "transfer_in": "Incoming transfer",
+    "transfer_out": "Outgoing transfer",
+    "staking_reward": "Staking reward",
+    "interest": "Interest",
+    "airdrop": "Airdrop",
+    "mining_reward": "Mining reward",
+    "payment_received": "Payment received",
+    "payment_sent": "Payment",
+    "gift_received": "Gift received",
+    "gift_sent": "Gift sent",
+    "fee": "Fee",
+    "loss": "Loss",
+    "uncategorized": "Uncategorized"
+  },
+  "accountsTable": {
+    "name": "Name",
+    "type": "Type",
+    "assets": "Assets",
+    "value": "Value",
+    "added": "Added",
+    "actions": "Actions",
+    "notSynced": "Not synced yet",
+    "empty": "Empty",
+    "liquidPart": "{amount} liquid",
+    "allLiquid": "All liquid",
+    "withoutRate": "{count, plural, one { · # without rate} other { · # without rate}}"
+  },
+  "home": {
+    "welcome": "Welcome, {name}",
+    "description": "Everything you own, account by account, in one currency.",
+    "account": {
+      "title": "Your account",
+      "description": "How Falcoin knows you.",
+      "username": "Username",
+      "email": "Email",
+      "since": "Member since"
+    },
+    "start": {
+      "title": "Get started",
+      "description": "Build the picture of what you own.",
+      "accounts": "Add your bank, crypto and other <link>accounts</link>, then the assets each one holds.",
+      "currency": "Choose the currency every amount is shown in from your <link>settings</link>."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "profileMissing": "Your profile could not be loaded. Try signing in again.",
+    "description": "Your account, how you sign in, and what happens if you leave.",
+    "profile": {
+      "title": "Profile",
+      "description": "Your username is how the app refers to you. Your email address or wallet belongs to your sign-in method.",
+      "save": "Save changes",
+      "updated": "Profile updated"
+    },
+    "language": {
+      "title": "Language",
+      "description": "The language of the app and of the emails we send you."
+    },
+    "security": {
+      "title": "Two-factor authentication",
+      "on": "On",
+      "onDescription": "Signing in asks for a code from your authenticator app as well as your password.",
+      "offDescription": "Add a code from an authenticator app on top of your password. It takes about a minute to set up.",
+      "turnOff": "Turn off",
+      "replace": "Replace authenticator",
+      "setUp": "Set up two-factor",
+      "turnedOff": "Two-factor turned off"
+    },
+    "danger": {
+      "title": "Danger zone",
+      "description": "Neither of these can be undone, and neither has a grace period.",
+      "eraseTitle": "Erase my data",
+      "eraseDetail": "Clears your sign-in trace, your tracked accounts and what your sign-in method told us. Your account and username stay.",
+      "deleteTitle": "Delete my account",
+      "deleteDetail": "Removes the account and everything attached to it. Nobody can bring it back.",
+      "deleteSuperadmin": "A superadmin account cannot be deleted from the app. Its role is changed in the database only."
+    },
+    "facts": {
+      "title": "Account",
+      "description": "Facts, not settings.",
+      "email": "Email",
+      "since": "Member since",
+      "emailConfirmed": "Email confirmed",
+      "notYet": "Not yet",
+      "lastSignIn": "Last sign-in",
+      "methods": "Sign-in methods"
+    }
+  },
+  "accountsPage": {
+    "title": "Accounts",
+    "description": "Everything that holds part of what you own, in {currency}.",
+    "add": "Add account",
+    "search": "Search accounts…",
+    "empty": "No account yet. Add the first one to start building the picture.",
+    "noResult": "No result for this search.",
+    "rename": "Rename {name}",
+    "deleteDescription": "The account is removed from your list, with its assets, addresses and transactions.",
+    "deleted": "{name} deleted"
+  },
+  "accountView": {
+    "notFound": "Account not found",
+    "notFoundDetail": "It may have been deleted, or it is not yours to see.",
+    "accountDeleted": "{name} deleted",
+    "assetDeleted": "Asset deleted",
+    "rename": "Rename",
+    "deleteAccountDescription": "The account is removed from your list, with its assets, addresses and transactions.",
+    "value": "Account value",
+    "unpriced": "{count, plural, one {# without a rate, not counted} other {# without a rate, not counted}}",
+    "assets": "Assets",
+    "addAsset": "Add asset",
+    "synchronised": "Synchronised from its source. The assets appear once synchronisation is available.",
+    "emptyManual": "Nothing in this account yet. Add its first asset.",
+    "emptySynchronised": "Nothing synchronised yet.",
+    "asset": "Asset",
+    "liquidity": "Liquidity",
+    "assetValue": "Value",
+    "actions": "Actions",
+    "addresses": "Addresses",
+    "addAddress": "Add address",
+    "noAddress": "No address yet. Every address on file is one more transfer the app can recognise as yours.",
+    "seeTransactions": "See its transactions",
+    "back": "Accounts",
+    "liquid": "Liquid",
+    "nonLiquid": "Non-liquid",
+    "editAsset": "Edit {name}",
+    "deleteAssetDescription": "The asset is removed from this account."
+  },
+  "addressesPage": {
+    "title": "Addresses",
+    "description": "Every crypto address on file, across your accounts.",
+    "add": "Add address",
+    "search": "Search addresses…",
+    "allNetworks": "All networks",
+    "empty": "No address yet. Add one to a crypto account, or create an on-chain wallet.",
+    "noResult": "No result for this search.",
+    "address": "Address",
+    "network": "Network",
+    "account": "Account",
+    "added": "Added",
+    "actions": "Actions",
+    "copy": "Copy the address",
+    "editLabel": "Edit the label",
+    "thisAddress": "this address",
+    "deleteDescription": "It is removed from its account. Transactions already recorded keep it.",
+    "walletKeepsAddress": "A wallet keeps its address. Delete the wallet instead.",
+    "deleted": "Address deleted",
+    "copied": "Address copied"
+  },
+  "transactionsPage": {
+    "title": "Transactions",
+    "description": "What moved in and out of your accounts, and what it was.",
+    "add": "Add transaction",
+    "search": "Search transactions…",
+    "allAccounts": "All accounts",
+    "allCategories": "All categories",
+    "empty": "No transaction yet. Add one by hand, or wait for synchronised accounts to bring theirs.",
+    "noResult": "No result for these filters.",
+    "date": "Date",
+    "account": "Account",
+    "category": "Category",
+    "sent": "Sent",
+    "received": "Received",
+    "fee": "Fee (value today)",
+    "feeTitle": "Converted at today's rates",
+    "actions": "Actions",
+    "editLabel": "Edit the transaction",
+    "edit": "Edit",
+    "recategorize": "Recategorise",
+    "thisTransaction": "this transaction",
+    "deleteDescription": "It is removed from the account's history.",
+    "deleted": "Transaction deleted",
+    "todayRates": "Amounts are converted at today’s rates, not those of the day they moved: there is no price history yet."
+  },
+  "public": {
+    "shell": {
+      "languages": "Languages",
+      "footer": "Falcoin",
+      "start": "Create an account",
+      "signIn": "Sign in",
+      "security": "Security center",
+      "privacy": "Privacy policy"
+    },
+    "landing": {
+      "metaTitle": "Falcoin: your crypto, your keys, your taxes",
+      "title": "Follow your crypto and declare it, without giving it away.",
+      "lead": "Falcoin tracks your accounts and prepares your tax return in your browser. Your data is encrypted before it leaves your device, with keys we never hold.",
+      "start": "Create an account",
+      "signIn": "Sign in",
+      "points": {
+        "local": {
+          "title": "Computed on your device",
+          "detail": "Valuations and tax calculations run in your browser, the only place where your data is readable."
+        },
+        "keys": {
+          "title": "We never hold your keys",
+          "detail": "Even if our servers were hacked, your wealth would stay unreadable."
+        },
+        "identity": {
+          "title": "We know how you sign in, not what you own",
+          "detail": "No name, no phone number, and nothing that links your identity to your wealth."
+        }
+      },
+      "securityLink": "How Falcoin protects you",
+      "privacyLink": "Privacy policy"
+    },
+    "security": {
+      "metaTitle": "Security center · Falcoin"
+    },
+    "privacy": {
+      "metaTitle": "Privacy policy · Falcoin"
+    }
+  },
+  "start": {
+    "back": "Back",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "progress": "Step {current} of {total}",
+    "welcome": {
+      "title": "Welcome to Falcoin",
+      "lead": "Follow everything you own in crypto, and prepare your tax return, without handing your wealth to anyone. Creating an account takes two minutes.",
+      "next": "Get started"
+    },
+    "how": {
+      "title": "How Falcoin protects you",
+      "lead": "Falcoin is built so that we cannot see what you own, even if we wanted to.",
+      "encrypted": {
+        "title": "Encrypted in your browser",
+        "detail": "Your accounts and transactions are encrypted on your device before they are saved. We only ever receive ciphertext."
+      },
+      "keys": {
+        "title": "We never hold your keys",
+        "detail": "You unlock your data with a passkey, a security key or a passphrase. None of them is ever sent to us."
+      },
+      "identity": {
+        "title": "We know how you sign in, not what you own",
+        "detail": "No name, no phone number, no picture. The way you sign in is never linked to your wealth."
+      },
+      "device": {
+        "title": "Computed on your device",
+        "detail": "Valuations and tax calculations run in your browser, the only place where your data is readable."
+      },
+      "more": "Read the <security>security center</security> and the <privacy>privacy policy</privacy> for the details, and the limits.",
+      "next": "Continue"
+    },
+    "questions": {
+      "title": "Two quick questions",
+      "lead": "Your answers help us suggest the best way for you to sign in.",
+      "priority": {
+        "question": "What matters most to you?",
+        "simplicity": "Simplicity",
+        "simplicityHint": "Sign in in one click, like everywhere else.",
+        "privacy": "Maximum privacy",
+        "privacyHint": "Leave as little as possible about who you are."
+      },
+      "wallet": {
+        "question": "Do you already use a crypto wallet, such as MetaMask or Rabby?",
+        "yes": "Yes",
+        "yesHint": "A browser extension or an app on this device.",
+        "no": "No",
+        "noHint": "Or not on this device."
+      },
+      "neverStored": "Your answers stay in this page. They are never sent or stored.",
+      "next": "See my options"
+    },
+    "method": {
+      "title": "Choose how to sign in",
+      "lead": "You can change your mind later. Here is what each option means for your privacy.",
+      "recommended": "Recommended",
+      "maxPrivacy": "Recommended for maximum privacy",
+      "suggested": "Suggested for you",
+      "google": {
+        "description": "Sign in with your Google account, in one click.",
+        "privacy": "Google learns that you use Falcoin. We receive your email address, and drop your name and picture."
+      },
+      "web3": {
+        "description": "Sign in by signing a message with an Ethereum wallet. No email needed.",
+        "privacy": "Your wallet address is linked to your account, and its content is public on the blockchain: use a wallet dedicated to Falcoin."
+      },
+      "email": {
+        "description": "We email you a link to create your account, then you choose a password.",
+        "privacy": "We know your email address. Use an alias, such as Hide My Email, Firefox Relay or SimpleLogin, to keep your real one to yourself."
+      }
+    },
+    "finish": {
+      "google": {
+        "title": "Continue with Google",
+        "lead": "Google asks which account to use, then brings you back here, signed in."
+      },
+      "web3": {
+        "title": "Sign in with your wallet",
+        "lead": "Your wallet asks you to sign a message. It is not a transaction, and it costs nothing.",
+        "dedicated": "Use a wallet dedicated to Falcoin, never your main one: everything an address holds and has done is public, and would become linked to your account."
+      },
+      "email": {
+        "title": "Your email address",
+        "lead": "We send you a link to create your account. Then you choose your password.",
+        "alias": "Tip: an email alias created only for Falcoin keeps your real address out of any list of crypto users.",
+        "label": "Email",
+        "send": "Send me the link",
+        "sentTitle": "Check your inbox",
+        "sentDetail": "A link is on its way to {email}. Open it on this device to finish creating your account."
+      }
+    },
+    "password": {
+      "title": "Choose your password",
+      "lead": "You will use it with your email address to sign in.",
+      "onlySignsIn": "This password only signs you in. Your data is unlocked separately, with its own secret that never leaves your device.",
+      "password": "Password",
+      "hint": "At least 8 characters.",
+      "confirm": "Confirm password",
+      "save": "Save my password",
+      "later": "Do it later",
+      "saved": "Your password is set"
+    }
+  },
+  "requireAuth": {
+    "configMissing": "Configuration missing"
+  }
+}
