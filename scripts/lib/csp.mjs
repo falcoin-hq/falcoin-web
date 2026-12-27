@@ -12,7 +12,7 @@ const CONNECT_SOURCES = ["'self'"];
 const IMAGE_SOURCES = ["'self'", "data:"];
 const STYLE_SOURCES = ["'self'", "'unsafe-inline'"];
 
-const SCRIPT_ELEMENT = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
+const SCRIPT_ELEMENT = /<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi;
 const SCRIPT_OPENING = /<script\b/gi;
 const SOURCE_ATTRIBUTE = /\ssrc\s*=/i;
 const EVENT_HANDLER_ATTRIBUTE = /<[a-z][^>]*?\son[a-z]+\s*=/i;

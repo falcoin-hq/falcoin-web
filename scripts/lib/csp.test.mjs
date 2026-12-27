@@ -87,6 +87,18 @@ describe("findInlineScripts", () => {
     });
   });
 
+  it("ends a script where a browser does, whatever follows the end tag name", () => {
+    expect(
+      findInlineScripts("<script>a()</script\t\n bar><script>b()</SCRIPT >"),
+    ).toEqual({ scripts: ["a()", "b()"], problems: [] });
+  });
+
+  it("keeps a longer tag name inside the script", () => {
+    expect(
+      findInlineScripts("<script>x = '</scripts>'</script>").scripts,
+    ).toEqual(["x = '</scripts>'"]);
+  });
+
   it("reports a script element that is never closed", () => {
     expect(
       findInlineScripts("<head><script>a()</script><script>b()").problems,
