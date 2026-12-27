@@ -323,7 +323,8 @@
       "start": "Créer un compte",
       "signIn": "Se connecter",
       "security": "Centre de sécurité",
-      "privacy": "Politique de confidentialité"
+      "privacy": "Politique de confidentialité",
+      "sourceCode": "Code source"
     },
     "landing": {
       "metaTitle": "Falcoin : vos cryptos, vos clés, vos impôts",

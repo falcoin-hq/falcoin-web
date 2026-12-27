@@ -12,7 +12,7 @@
   },
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "next build && node scripts/csp.mjs && node scripts/write-version.mjs",
+    "build": "node scripts/check-routes.mjs && next build && node scripts/csp.mjs && node scripts/write-version.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -27,7 +27,8 @@
     "check:french": "node scripts/check-no-french.mjs",
     "check:messages": "node scripts/check-messages.mjs",
     "check:unused": "knip",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:routes": "node scripts/check-routes.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

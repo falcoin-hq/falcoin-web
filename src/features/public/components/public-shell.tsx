@@ -6,6 +6,7 @@ import { PublicFooter } from "@/features/public/components/public-footer";
 import { PublicLanguages } from "@/features/public/components/public-languages";
 import { RememberLocale } from "@/features/public/components/remember-locale";
 import type { Locale } from "@/i18n/locales";
+import { deployedSourceCodeUrl } from "@/lib/site";
 
 export type PublicShellProps = {
   locale: Locale;
@@ -48,7 +49,9 @@ export async function PublicShell({
           signIn: t("signIn"),
           security: t("security"),
           privacy: t("privacy"),
+          sourceCode: t("sourceCode"),
         }}
+        sourceCodeUrl={deployedSourceCodeUrl()}
       />
     </div>
   );

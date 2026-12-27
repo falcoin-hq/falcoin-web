@@ -23,23 +23,3 @@ describe("the public documents", () => {
     }
   });
 });
-
-const APP = path.join(process.cwd(), "src", "app");
-
-function routeSegments(directory: string): string[] {
-  return readdirSync(directory, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .flatMap((entry) => [
-      entry.name,
-      ...routeSegments(path.join(directory, entry.name)),
-    ]);
-}
-
-describe("the routes", () => {
-  it("never name an app page like a language code", () => {
-    const offenders = routeSegments(APP).filter((segment) =>
-      /^[a-z]{2}$/.test(segment),
-    );
-    expect(offenders).toEqual([]);
-  });
-});

@@ -10,16 +10,19 @@ type PublicFooterLabels = {
   signIn: string;
   security: string;
   privacy: string;
+  sourceCode: string;
 };
 
 export type PublicFooterProps = {
   locale: Locale;
   labels: PublicFooterLabels;
+  sourceCodeUrl: string;
 };
 
 export function PublicFooter({
   locale,
   labels,
+  sourceCodeUrl,
 }: PublicFooterProps): React.JSX.Element {
   return (
     <footer className="border-t px-4 py-6 text-sm text-muted-foreground">
@@ -31,6 +34,7 @@ export function PublicFooter({
         <Link href={LOGIN_PATH}>{labels.signIn}</Link>
         <Link href={`/${locale}/security/`}>{labels.security}</Link>
         <Link href={`/${locale}/privacy/`}>{labels.privacy}</Link>
+        <a href={sourceCodeUrl}>{labels.sourceCode}</a>
       </nav>
     </footer>
   );

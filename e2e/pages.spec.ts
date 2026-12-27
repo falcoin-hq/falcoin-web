@@ -104,9 +104,45 @@ async function settle(page: Page, expectedLang: Locale | null): Promise<void> {
 const paths = exportedPaths();
 const keyPattern = messageKeyPattern();
 
+function exportedHtml(pagePath: string): string {
+  const file = pagePath.endsWith("/") ? `${pagePath}index.html` : pagePath;
+  return readFileSync(path.join(EXPORT_DIRECTORY, file), "utf8");
+}
+
 test("the export holds both languages of the public pages", () => {
   for (const locale of LOCALES) {
     expect(paths).toContain(`/${locale}/`);
+  }
+});
+
+test("app pages are kept out of search engines, public pages are not", () => {
+  for (const pagePath of paths.filter((item) => !ERROR_PAGES.has(item))) {
+    const html = exportedHtml(pagePath);
+    const isNoindex = /<meta name="robots" content="noindex/.test(html);
+    expect(isNoindex, pagePath).toBe(localeOfPath(pagePath) === null);
+  }
+});
+
+test("public pages link to both languages and to a default one", () => {
+  for (const pagePath of paths.filter((item) => localeOfPath(item))) {
+    const html = exportedHtml(pagePath);
+    for (const language of [...LOCALES, "x-default"]) {
+      expect(html, `${pagePath} ${language}`).toMatch(
+        new RegExp(
+          `<link rel="alternate" hrefLang="${language}" href="https://`,
+        ),
+      );
+    }
+  }
+});
+
+test("the sitemap lists every public page", () => {
+  const sitemap = readFileSync(
+    path.join(EXPORT_DIRECTORY, "sitemap.xml"),
+    "utf8",
+  );
+  for (const pagePath of paths.filter((item) => localeOfPath(item))) {
+    expect(sitemap).toContain(`<loc>https://v3.falcoin.app${pagePath}</loc>`);
   }
 });
 

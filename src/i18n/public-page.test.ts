@@ -32,8 +32,12 @@ describe("the public page helpers", () => {
     expect(landing.title).toBe(frMessage("public.landing.metaTitle"));
     expect(landing.description).toBe(frMessage("public.landing.lead"));
     expect(landing.alternates).toEqual({
-      canonical: "/fr/",
-      languages: { en: "/en/", fr: "/fr/", "x-default": "/" },
+      canonical: "https://v3.falcoin.app/fr/",
+      languages: {
+        en: "https://v3.falcoin.app/en/",
+        fr: "https://v3.falcoin.app/fr/",
+        "x-default": "https://v3.falcoin.app/en/",
+      },
     });
   });
 
@@ -45,8 +49,11 @@ describe("the public page helpers", () => {
 
     expect(security.title).toBe("Security center · Falcoin");
     expect(security.alternates).toMatchObject({
-      canonical: "/en/security/",
-      languages: { fr: "/fr/security/" },
+      canonical: "https://v3.falcoin.app/en/security/",
+      languages: {
+        fr: "https://v3.falcoin.app/fr/security/",
+        "x-default": "https://v3.falcoin.app/en/security/",
+      },
     });
   });
 });

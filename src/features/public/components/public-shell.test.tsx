@@ -43,4 +43,20 @@ describe("the public shell", () => {
       screen.getByRole("link", { name: "Security center" }),
     ).toHaveAttribute("href", expect.stringMatching(/^\/en\/security\/?$/));
   });
+
+  it("links to the source code of the deployed commit", async () => {
+    vi.stubEnv(
+      "WORKERS_CI_COMMIT_SHA",
+      "0123456789abcdef0123456789abcdef01234567",
+    );
+    render(await PublicShell({ locale: "fr", children: null }));
+    vi.unstubAllEnvs();
+
+    expect(
+      screen.getByRole("link", { name: frMessage("public.shell.sourceCode") }),
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/falcoin-hq/falcoin-web/tree/0123456789abcdef0123456789abcdef01234567",
+    );
+  });
 });
