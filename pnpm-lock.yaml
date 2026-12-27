@@ -75,6 +75,9 @@ importers:
       '@formatjs/icu-messageformat-parser':
         specifier: 3.5.22
         version: 3.5.22
+      '@next/env':
+        specifier: 16.2.12
+        version: 16.2.12
       '@tailwindcss/postcss':
         specifier: ^4
         version: 4.3.3
