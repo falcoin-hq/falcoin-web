@@ -1,0 +1,15 @@
+rules:
+  - id: no-inner-html
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Do not inject HTML: dangerouslySetInnerHTML and innerHTML turn data into
+      markup, the classic path of an XSS that would read decrypted data.
+      Render text through React instead.
+    pattern-either:
+      - pattern: <$ELEMENT ... dangerouslySetInnerHTML={...} ... />
+      - pattern: <$ELEMENT ... dangerouslySetInnerHTML={...} ...>...</$ELEMENT>
+      - pattern: "{..., dangerouslySetInnerHTML: $VALUE, ...}"
+      - pattern: $NODE.innerHTML = $VALUE
+      - pattern: $NODE.outerHTML = $VALUE
+      - pattern: $NODE.insertAdjacentHTML(...)

@@ -18,6 +18,7 @@ export default defineConfig([
     ".wrangler/**",
     "next-env.d.ts",
     "src/lib/database.types.ts",
+    "semgrep/**",
   ]),
   {
     files: ["**/*.{ts,tsx,mts,mjs,js}"],

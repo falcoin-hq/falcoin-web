@@ -1,0 +1,42 @@
+rules:
+  - id: no-key-in-storage
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Never write a key or a secret to localStorage or sessionStorage: any
+      script on the origin, and anyone with the device, can read it back.
+      Keys stay non-extractable CryptoKey objects in memory or IndexedDB.
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - pattern: localStorage.setItem($NAME, $VALUE)
+              - pattern: sessionStorage.setItem($NAME, $VALUE)
+              - pattern: window.localStorage.setItem($NAME, $VALUE)
+              - pattern: window.sessionStorage.setItem($NAME, $VALUE)
+              - pattern: storeValue($NAME, $VALUE)
+              - pattern: localStorage[$NAME] = $VALUE
+              - pattern: sessionStorage[$NAME] = $VALUE
+              - pattern: localStorage.$NAME = $VALUE
+              - pattern: sessionStorage.$NAME = $VALUE
+          - metavariable-regex:
+              metavariable: $VALUE
+              regex: (?i).*(key|secret|passphrase|password|mnemonic|seed|private).*
+      - patterns:
+          - pattern-either:
+              - pattern: localStorage.setItem($NAME, $VALUE)
+              - pattern: sessionStorage.setItem($NAME, $VALUE)
+              - pattern: window.localStorage.setItem($NAME, $VALUE)
+              - pattern: window.sessionStorage.setItem($NAME, $VALUE)
+              - pattern: storeValue($NAME, $VALUE)
+              - pattern: localStorage[$NAME] = $VALUE
+              - pattern: sessionStorage[$NAME] = $VALUE
+          - metavariable-regex:
+              metavariable: $NAME
+              regex: (?i)^["'`].*(key|secret|passphrase|password|mnemonic|seed|private).*["'`]$
+      - patterns:
+          - pattern-either:
+              - pattern: localStorage.$NAME = $VALUE
+              - pattern: sessionStorage.$NAME = $VALUE
+          - metavariable-regex:
+              metavariable: $NAME
+              regex: (?i).*(key|secret|passphrase|password|mnemonic|seed|private).*

@@ -1,0 +1,11 @@
+rules:
+  - id: no-export-key
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Keys stay non-extractable CryptoKey objects: never call exportKey, which
+      would put key material within reach of any script on the page.
+    pattern-either:
+      - pattern: $SUBTLE.exportKey(...)
+      - pattern: exportKey(...)
+      - pattern: const { ..., exportKey, ... } = $SUBTLE
