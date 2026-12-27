@@ -16,7 +16,8 @@ Everything runs in the browser and talks to Supabase directly.
   `@supabase/supabase-js` in the browser
 - Tailwind CSS 4 and shadcn/ui on Base UI
 - react-hook-form and zod for forms, sonner for toasts
-- Vitest, Testing Library and jsdom for the tests
+- Vitest, Testing Library and jsdom for the tests, Playwright for the browser
+  test of the built pages
 - Cloudflare Workers static assets for hosting
 
 ## Backend
@@ -33,7 +34,7 @@ hand.
 
 ## Requirements
 
-- Node.js 24
+- Node.js 24, as pinned in `.nvmrc`
 - pnpm 10.32.1 — `corepack enable` picks up the version pinned in
   `packageManager`
 - [gitleaks](https://github.com/gitleaks/gitleaks) on your `PATH`, for the
@@ -78,17 +79,22 @@ the trailing slash the static export serves (`https://<domain>/login/`).
 | `pnpm run dev` | Development server on port 3000 |
 | `pnpm run test` | Unit tests, once |
 | `pnpm run test:coverage` | Unit tests with coverage, failing below full coverage |
+| `pnpm run test:e2e` | Playwright over the built `out/`, see "Browser test" |
 | `pnpm run lint` | ESLint, including the comment rule below |
 | `pnpm run typecheck` | `tsc --noEmit` |
 | `pnpm run check:french` | Fails on French text outside the French messages and docs |
 | `pnpm run check:messages` | Checks the message files, see below |
 | `pnpm run check:unused` | Knip: no unused file, export or dependency |
+| `pnpm run check:licenses` | Licenses of the production dependencies, see "Dependencies" |
+| `pnpm run check:routes` | No app route named like a language code (also run by `build`) |
 | `pnpm run format` | Prettier over the repository (`format:check` only reports) |
-| `pnpm run build` | Static export into `out/`, then `out/version.json` |
-| `pnpm run bundle` | Format check, lint, French, messages, types, unused code, coverage and build, in that order |
+| `pnpm run build` | Route check, static export into `out/`, the CSP of every page, then `out/version.json` |
+| `pnpm run bundle` | Format check, lint, French, messages, licenses, types, unused code, coverage and build, in that order |
 | `pnpm run preview` | Builds, then serves `out/` through wrangler on port 8787 |
 
 `pnpm run bundle` is the gate before pushing: it stops at the first problem.
+It leaves out the browser test, which needs a browser: run
+`pnpm run test:e2e` after it.
 The Git hooks installed by lefthook run most of it for you, one after the
 other — gitleaks, ESLint with its fixes, Prettier, the French and message
 checks and the tests on every commit, commitlint on the message, and the type
@@ -133,6 +139,128 @@ changes, a banner offers to reload.
 the content-hashed files under `_next/static/` as cacheable for a year. The
 poll is skipped under `next dev`, where `version.json` does not exist.
 
+## Content Security Policy
+
+Every page carries a strict Content Security Policy in a
+`<meta http-equiv="Content-Security-Policy">` tag, written at build time by
+`scripts/csp.mjs` (logic in `scripts/lib/csp.mjs`) right after `next build`.
+A static export cannot draw a nonce per response, so the policy lists the
+SHA-256 of each inline script Next.js wrote into that page:
+
+```
+default-src 'self'; script-src 'self' 'sha256-…'; connect-src 'self' <Supabase origin>;
+img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none';
+base-uri 'none'; form-action 'self'
+```
+
+- `script-src` never allows `'unsafe-inline'` or `'unsafe-eval'`. The build
+  fails on a page left without its policy, or holding a script it cannot hash
+  (an unclosed `<script>`, an `on…=` attribute, a `javascript:` URL).
+- `connect-src` adds the origin of `NEXT_PUBLIC_SUPABASE_URL`, read from the
+  same environment files as `next build`. Wallet sign-in needs nothing more:
+  the browser extension talks to its own network, the page only asks it to
+  sign. Another origin the app calls goes into `CONNECT_SOURCES` at the top of
+  `scripts/lib/csp.mjs`.
+- `img-src` allows `data:` for the QR code of the authenticator setup and the
+  icons wallets announce. `style-src` allows inline styles, which React and
+  the UI primitives set; scripts stay locked.
+- `public/_headers` adds what a meta tag cannot carry: `frame-ancestors
+  'none'`, together with `X-Content-Type-Options: nosniff` and
+  `Referrer-Policy: no-referrer`. It never repeats `script-src` or
+  `default-src`, since the browser would enforce both policies at once.
+- zod is imported from `src/lib/zod.ts`, never from `"zod"` (ESLint refuses
+  it): that module turns off its JIT compiler, whose `new Function` the policy
+  blocks.
+- The meta tag of the first page loaded stays in force while the app navigates
+  client-side, so no page may bring an inline script of its own: `next/script`
+  is refused by the Semgrep rules.
+
+## Browser test
+
+`pnpm run test:e2e` (Playwright, `e2e/`) serves the built `out/` with a small
+static server and opens every exported page in Chromium: public pages under
+`/en/` and `/fr/`, app pages with the browser set to English then French. A
+page fails on any `securitypolicyviolation` event, a CSP error or page error
+in the console, a missing message, or a message key shown instead of its
+text. It also checks that app pages carry `noindex` and public pages do not,
+that public pages link to both languages and `x-default`, that `sitemap.xml`
+lists them, and that client-side navigation stays within the policy.
+
+```bash
+pnpm exec playwright install chromium
+pnpm run build
+pnpm run test:e2e
+```
+
+On Linux, Chromium needs a few system libraries (`libnss3`, `libnspr4`,
+`libasound2`); `pnpm exec playwright install --with-deps chromium` installs
+them, which CI does.
+
+## Search engines and source code
+
+App pages carry `noindex`. Public pages link to both languages and to
+`x-default` (the English version) with absolute URLs on `SITE_ORIGIN`
+(`src/lib/site.ts`), and `src/app/sitemap.ts` writes `out/sitemap.xml` with
+every public page in both languages. Two-letter segments at the root belong to
+languages: `scripts/check-routes.mjs` fails the build on an app route named
+like one.
+
+The public footer links to the source code: the exact commit when the build
+runs on Workers Builds, which provides `WORKERS_CI_COMMIT_SHA`, otherwise the
+repository.
+
+## Dependencies
+
+- Installs always use `pnpm install --frozen-lockfile --ignore-scripts`.
+- `pnpm-workspace.yaml` sets `minimumReleaseAge` to seven days: pnpm only
+  resolves a version once it has been public for a week, which leaves time for
+  a compromised release to be caught and pulled. Dependabot waits as long.
+- `pnpm run check:licenses` (`scripts/lib/licenses.mjs`) reads
+  `pnpm licenses list --prod` and accepts only MIT, ISC, BSD-2-Clause,
+  BSD-3-Clause, Apache-2.0, 0BSD and BlueOak-1.0.0, alone or combined. The
+  exceptions live in `scripts/license-exceptions.json`, each with its reason,
+  and one that no longer matches a package fails the check too:
+  - `caniuse-lite` (CC-BY-4.0): browser support data read at build time;
+  - `@img/sharp-libvips-*` (LGPL-3.0-or-later): the native binary of `sharp`,
+    an optional dependency of Next.js for image optimization, which the static
+    export turns off; nothing of it is served.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every pull request, with a read-only token,
+no cache, and every action pinned to a full commit SHA. Each job runs commands
+you can run locally:
+
+| Job | Runs |
+| --- | --- |
+| ESLint | `pnpm run lint` |
+| Types and unused code | `pnpm run typecheck`, `pnpm run check:unused` |
+| Prettier | `pnpm run format:check` |
+| Unit tests and coverage | `pnpm run test:coverage` |
+| Build, CSP and both languages | `pnpm run build`, then `pnpm run test:e2e` |
+| Pre-commit hooks | `lefthook run pre-commit` on the files of the pull request, failing if a hook changes one, then `gitleaks git --redact` on its commits |
+| Messages and languages | `pnpm run check:french`, `pnpm run check:messages` |
+| Licenses | `pnpm run check:licenses` |
+| Dependency review | GitHub's dependency review, failing on any known vulnerability |
+| CodeQL | CodeQL `security-extended` for JavaScript and TypeScript |
+| Semgrep project rules | `semgrep --test semgrep/`, then `semgrep scan --config semgrep/ --error` |
+| CI Summary | Fails unless every job above succeeded |
+
+**CI Summary** always runs and is the only check the branch rules need. In CI,
+gitleaks is downloaded at a pinned version and checked against its SHA-256
+before use.
+
+The Semgrep rules in `semgrep/` turn the security rules of this code into
+errors: no `next/script`, no `dangerouslySetInnerHTML` or `innerHTML`, no
+`eval`, `new Function` or string timers, no `exportKey`, no key or secret
+written to `localStorage` or `sessionStorage`, and no `console` call in worker
+code. Each rule has a sample next to it, and `semgrep --test semgrep/` proves
+that it fires there. Semgrep is not an npm package: run it from its official
+container image, or install the version pinned in the workflow with `pipx`.
+
+Dependabot (`.github/dependabot.yml`) proposes npm and GitHub Actions updates
+weekly, minor and patch grouped, seven days after their release.
+
 ## Code structure
 
 ```
@@ -152,6 +280,9 @@ src/
                   factors, profile, paths, formatting
   i18n/           languages, messages and their providers
   test/           test helpers and fakes
+e2e/              the Playwright test and its static server
+scripts/          build steps and checks, their logic in scripts/lib/
+semgrep/          the Semgrep rules and their samples
 ```
 
 A feature keeps what it owns in `components/`, `hooks/` and `lib/`; its
@@ -192,8 +323,6 @@ with.
 
 Other conventions:
 
-- Roles are compared through `src/lib/roles.ts` (`hasRoleAtLeast`), never with
-  a hand-written list.
 - Commits follow Conventional Commits, checked by commitlint
   (`commitlint.config.mjs`).
 - pnpm only; never commit a `package-lock.json`.
