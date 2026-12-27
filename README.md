@@ -49,7 +49,10 @@ cp .env.example .env.local
 pnpm run dev
 ```
 
-The development server listens on <http://localhost:3000>.
+The development server listens on <http://localhost:3000>. Security keys and
+passkeys only work there, on `localhost`: WebAuthn binds them to the host name,
+and the local Supabase Auth expects that one, not `127.0.0.1` nor another local
+name.
 
 ### Environment
 
@@ -96,8 +99,10 @@ check, coverage and the build before a push.
 - **Sign-in** with Google or with an email and a password, email confirmation
   enforced. The methods offered are declared in `src/lib/auth-methods.ts`,
   and the one used last on this device is listed first.
-- **Two-factor authentication**, TOTP, optional, offered once after signing up
-  and managed from `/settings`.
+- **Two-factor authentication**, optional: an authenticator app (TOTP), or a
+  security key or passkey (WebAuthn), offered once after signing up and managed
+  from `/settings`, where each second factor can be removed. Signing in asks
+  for one of them, and an account that has both chooses which.
 - **One base currency**, picked in `/settings`.
 - **Your own data**: `/settings` offers to erase your data — sign-in trace and
   what sign-in providers sent — while keeping the account, or to delete the

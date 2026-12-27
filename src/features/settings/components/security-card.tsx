@@ -1,50 +1,49 @@
+/*
+ * The second factors of the account: the authenticator app and the security
+ * keys or passkeys it has, each one removable, and the ways to add one.
+ */
 "use client";
 
-import { Loader2Icon, ShieldCheckIcon, ShieldIcon } from "lucide-react";
+import { ShieldCheckIcon, ShieldIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import { toast } from "sonner";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
+  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { SecondFactorList } from "@/features/settings/components/second-factor-list";
+import { SecurityKeyDialog } from "@/features/settings/components/security-key-dialog";
 import { TwoFactorDialog } from "@/features/settings/components/two-factor-dialog";
 import { useAuth } from "@/hooks/use-auth";
-import { useToastError } from "@/i18n/use-toast-error";
-import { removeTotpFactors } from "@/lib/mfa/totp";
+import { useVerifiedFactors } from "@/hooks/use-verified-factors";
 import { cn } from "@/lib/utils";
 
-export type SecurityCardProps = { isMfaEnabled: boolean };
-
-export function SecurityCard({
-  isMfaEnabled,
-}: SecurityCardProps): React.JSX.Element {
+export function SecurityCard(): React.JSX.Element {
   const t = useTranslations("settings.security");
-  const toastError = useToastError();
   const { refreshProfile } = useAuth();
-  const [isDisabling, setIsDisabling] = React.useState(false);
-  const [isSetupOpen, setIsSetupOpen] = React.useState(false);
+  const factors = useVerifiedFactors();
+  const [isTotpSetupOpen, setIsTotpSetupOpen] = React.useState(false);
+  const isOn = factors.rows.length > 0;
+  const hasTotp = factors.rows.some((factor) => factor.factor_type === "totp");
+  const Icon = isOn ? ShieldCheckIcon : ShieldIcon;
+  const { refresh } = factors;
 
-  async function handleTurnOff(): Promise<void> {
-    setIsDisabling(true);
-    try {
-      await removeTotpFactors();
-      toast.success(t("turnedOff"));
-      refreshProfile();
-    } catch (error) {
-      toastError("turnOffTwoFactor", error);
-    } finally {
-      setIsDisabling(false);
-    }
+  const handleFactorsChange = React.useCallback(() => {
+    void refresh();
+    refreshProfile();
+  }, [refresh, refreshProfile]);
+
+  function handleTotpSetupClose(): void {
+    setIsTotpSetupOpen(false);
+    handleFactorsChange();
   }
-
-  const Icon = isMfaEnabled ? ShieldCheckIcon : ShieldIcon;
 
   return (
     <Card>
@@ -53,39 +52,33 @@ export function SecurityCard({
           <Icon
             className={cn(
               "size-4",
-              isMfaEnabled ? "text-primary" : "text-muted-foreground",
+              isOn ? "text-primary" : "text-muted-foreground",
             )}
             aria-hidden
           />
           {t("title")}
-          {isMfaEnabled ? <Badge variant="secondary">{t("on")}</Badge> : null}
+          {isOn ? <Badge variant="secondary">{t("on")}</Badge> : null}
         </CardTitle>
         <CardDescription>
-          {isMfaEnabled ? t("onDescription") : t("offDescription")}
+          {isOn ? t("onDescription") : t("offDescription")}
         </CardDescription>
       </CardHeader>
 
-      <CardFooter className="justify-end gap-2">
-        {isMfaEnabled ? (
-          <>
-            <Button
-              variant="outline"
-              onClick={() => void handleTurnOff()}
-              disabled={isDisabling}
-            >
-              {isDisabling ? <Loader2Icon className="animate-spin" /> : null}
-              {t("turnOff")}
-            </Button>
-            <Button variant="outline" onClick={() => setIsSetupOpen(true)}>
-              {t("replace")}
-            </Button>
-          </>
-        ) : (
-          <Button onClick={() => setIsSetupOpen(true)}>{t("setUp")}</Button>
-        )}
+      <CardContent>
+        <SecondFactorList factors={factors} onRemoved={handleFactorsChange} />
+      </CardContent>
+
+      <CardFooter className="flex-wrap justify-end gap-2">
+        <Button variant="outline" onClick={() => setIsTotpSetupOpen(true)}>
+          {hasTotp ? t("replace") : t("setUp")}
+        </Button>
+        <SecurityKeyDialog onAdded={handleFactorsChange} />
       </CardFooter>
 
-      <TwoFactorDialog isOpen={isSetupOpen} onOpenChange={setIsSetupOpen} />
+      <TwoFactorDialog
+        isOpen={isTotpSetupOpen}
+        onOpenChange={handleTotpSetupClose}
+      />
     </Card>
   );
 }

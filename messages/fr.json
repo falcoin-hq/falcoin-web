@@ -12,7 +12,9 @@
     "emailInvalid": "Saisissez une adresse e-mail valide",
     "passwordRequired": "Saisissez votre mot de passe",
     "passwordsDiffer": "Les deux mots de passe ne correspondent pas",
-    "currencyRequired": "Choisissez une devise"
+    "currencyRequired": "Choisissez une devise",
+    "factorNameRequired": "Donnez-lui un nom",
+    "factorNameTooLong": "Trop long (60 caractères maximum)"
   },
   "errors": {
     "forbidden": "Votre compte ne permet pas cette action.",
@@ -38,7 +40,14 @@
     "usernameMismatch": "Le nom d'utilisateur saisi ne correspond pas à ce compte.",
     "superadminProtected": "Un compte superadmin ne peut pas être supprimé depuis l'application.",
     "serviceNotConfigured": "Le service n'est pas encore entièrement configuré. Réessayez plus tard.",
-    "serviceFailed": "Le service n'a pas pu aller au bout. Réessayez dans un instant."
+    "serviceFailed": "Le service n'a pas pu aller au bout. Réessayez dans un instant.",
+    "securityKeyCancelled": "Votre clé de sécurité ou votre passkey n'a pas répondu, ou la demande a été annulée. Réessayez.",
+    "securityKeyAlreadyAdded": "Cette clé de sécurité ou cette passkey fait déjà partie de vos seconds facteurs.",
+    "securityKeyWrongAddress": "Les clés de sécurité et les passkeys ne peuvent pas être utilisées à cette adresse.",
+    "securityKeysUnavailable": "Les clés de sécurité et les passkeys ne sont pas disponibles pour le moment.",
+    "factorNameTaken": "L'un de vos seconds facteurs porte déjà ce nom. Choisissez-en un autre.",
+    "tooManyFactors": "Votre compte a déjà autant de seconds facteurs qu'il peut en avoir. Retirez-en un d'abord.",
+    "challengeExpired": "Cela a pris trop de temps. Réessayez."
   },
   "toasts": {
     "auth": {
@@ -54,7 +63,8 @@
     "eraseData": "Impossible d'effacer vos données",
     "deleteOwnAccount": "Impossible de supprimer votre compte",
     "saveProfile": "Impossible d'enregistrer le profil",
-    "turnOffTwoFactor": "Impossible de désactiver la double authentification"
+    "addSecurityKey": "Impossible d'ajouter la clé de sécurité ou la passkey",
+    "removeFactor": "Impossible de retirer le second facteur"
   },
   "language": {
     "label": "Langue",
@@ -116,8 +126,15 @@
       "title": "Double authentification",
       "description": "Ouvrez votre application d'authentification et saisissez le code affiché.",
       "verify": "Vérifier",
-      "lost": "Vous avez perdu votre application d'authentification ?",
-      "signOut": "Se déconnecter et contacter le support"
+      "lost": "Vous avez perdu votre second facteur ?",
+      "signOut": "Se déconnecter et contacter le support",
+      "keyDescription": "Utilisez votre clé de sécurité ou votre passkey pour terminer la connexion.",
+      "useKey": "Utiliser votre clé de sécurité ou votre passkey",
+      "useNamedKey": "Utiliser {name}",
+      "useApp": "Utiliser plutôt votre application d'authentification",
+      "useKeyInstead": "Utiliser plutôt une clé de sécurité ou une passkey",
+      "noFactor": "Aucun second facteur n'a été trouvé pour ce compte.",
+      "retry": "Réessayer"
     },
     "rejection": {
       "access_denied": {
@@ -258,12 +275,26 @@
     "security": {
       "title": "Double authentification",
       "on": "Activée",
-      "onDescription": "La connexion demande un code de votre application d'authentification en plus de votre mot de passe.",
-      "offDescription": "Ajoutez un code d'application d'authentification en plus de votre mot de passe. La configuration prend environ une minute.",
-      "turnOff": "Désactiver",
+      "onDescription": "La connexion demande l'un de vos seconds facteurs en plus de votre mot de passe.",
+      "offDescription": "Ajoutez une application d'authentification, une clé de sécurité ou une passkey en plus de votre mot de passe. La configuration prend environ une minute.",
       "replace": "Changer d'application",
-      "setUp": "Configurer la double authentification",
-      "turnedOff": "Double authentification désactivée"
+      "setUp": "Ajouter une application d'authentification",
+      "addKey": "Ajouter une clé de sécurité ou une passkey",
+      "factors": "Vos seconds facteurs",
+      "added": "Ajouté le {date}",
+      "retry": "Réessayer",
+      "kinds": {
+        "totp": "Application d'authentification",
+        "webauthn": "Clé de sécurité ou passkey"
+      },
+      "remove": {
+        "trigger": "Retirer {name}",
+        "title": "Retirer ce second facteur ?",
+        "detail": "{name} ne sera plus accepté à la connexion. Si c'est votre dernier second facteur, la connexion ne demandera plus que votre mot de passe.",
+        "cancel": "Le garder",
+        "confirm": "Retirer",
+        "removed": "Second facteur retiré"
+      }
     },
     "danger": {
       "title": "Zone dangereuse",
@@ -429,5 +460,15 @@
   },
   "requireAuth": {
     "configMissing": "Configuration manquante"
+  },
+  "securityKey": {
+    "title": "Ajouter une clé de sécurité ou une passkey",
+    "description": "Utilisez une clé physique comme une YubiKey, ou une passkey gardée par votre téléphone, votre ordinateur ou votre gestionnaire de mots de passe. Votre navigateur vous demande de confirmer.",
+    "name": "Nom",
+    "nameHint": "Pour la distinguer de vos autres seconds facteurs, par exemple « YubiKey » ou « Ordinateur du travail ».",
+    "unsupported": "Ce navigateur ne peut pas utiliser de clé de sécurité ni de passkey.",
+    "cancel": "Annuler",
+    "add": "Ajouter",
+    "added": "Clé de sécurité ou passkey ajoutée"
   }
 }

@@ -35,7 +35,7 @@ export function SettingsPage(): React.JSX.Element {
             userId={profile.id}
             baseCurrencyId={profile.base_currency_id}
           />
-          <SecurityCard isMfaEnabled={profile.mfa_enabled} />
+          <SecurityCard />
           <DangerCard username={profile.username} isSuperadmin={isSuperadmin} />
         </div>
 

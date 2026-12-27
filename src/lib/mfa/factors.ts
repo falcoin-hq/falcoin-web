@@ -6,6 +6,8 @@ import type { Factor } from "@supabase/supabase-js";
 
 import { getSupabase } from "@/lib/supabase";
 
+export type SecondFactor = Factor;
+
 async function listFactors(): Promise<Factor[]> {
   const { data, error } = await getSupabase().auth.mfa.listFactors();
 
@@ -14,7 +16,7 @@ async function listFactors(): Promise<Factor[]> {
   return data.all;
 }
 
-export async function listVerifiedFactors(): Promise<Factor[]> {
+export async function listVerifiedFactors(): Promise<SecondFactor[]> {
   const factors = await listFactors();
 
   return factors.filter((factor) => factor.status === "verified");

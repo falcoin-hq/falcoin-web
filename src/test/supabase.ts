@@ -108,6 +108,7 @@ function createAuth() {
       enroll: answered(),
       challengeAndVerify: answered(),
       unenroll: answered(),
+      webauthn: { register: answered(), authenticate: answered() },
     },
   };
 }

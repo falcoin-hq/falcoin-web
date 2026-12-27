@@ -11,7 +11,6 @@
 import {
   discardUnverifiedFactors,
   listVerifiedFactors,
-  removeFactor,
 } from "@/lib/mfa/factors";
 import { getSupabase } from "@/lib/supabase";
 
@@ -107,10 +106,4 @@ export async function verifyTotpChallenge(
   });
 
   if (error) throw error;
-}
-
-export async function removeTotpFactors(): Promise<void> {
-  for (const factorId of await verifiedTotpFactorIds()) {
-    await removeFactor(factorId);
-  }
 }

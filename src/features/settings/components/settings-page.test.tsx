@@ -12,13 +12,11 @@ vi.mock(
   async () => (await import("@/test/supabase")).supabaseModule,
 );
 
-const disableTotp = vi.fn();
 const update = vi.fn();
 const toastError = vi.fn();
 const success = vi.fn();
 
 vi.mock("@/lib/mfa/totp", () => ({
-  removeTotpFactors: () => disableTotp(),
   startTotpEnrolment: vi.fn(() => new Promise(() => {})),
   confirmTotpEnrolment: vi.fn(),
 }));
@@ -37,7 +35,6 @@ vi.mock("sonner", () => ({
 }));
 
 beforeEach(() => {
-  disableTotp.mockResolvedValue(undefined);
   update.mockResolvedValue(undefined);
   respond("currencies", { data: CURRENCIES, error: null });
 });
@@ -99,53 +96,21 @@ describe("the settings page", () => {
     );
   });
 
-  it("offers two-factor to an account without it", async () => {
+  it("offers the second factors of the account", async () => {
     renderWithAuth(<SettingsPage />);
     const security = card("Two-factor authentication");
 
-    expect(security).toHaveTextContent(/It takes about a minute to set up/);
-    await userEvent.click(
-      within(security).getByRole("button", { name: "Set up two-factor" }),
-    );
+    expect(security).toHaveTextContent(/a security key or a passkey/);
     expect(
-      await screen.findByRole("heading", { name: "Set up two-factor" }),
+      await within(security).findByRole("button", {
+        name: "Add an authenticator app",
+      }),
     ).toBeInTheDocument();
-  });
-
-  it("turns two-factor off, or replaces the authenticator", async () => {
-    const { auth } = renderWithAuth(<SettingsPage />, {
-      profile: profile({ mfa_enabled: true }),
-    });
-    const security = card("Two-factor authentication");
-    expect(within(security).getByText("On")).toBeInTheDocument();
-
-    await userEvent.click(
-      within(security).getByRole("button", { name: "Turn off" }),
-    );
-    await waitFor(() => expect(auth.refreshProfile).toHaveBeenCalled());
-    expect(success).toHaveBeenCalledWith("Two-factor turned off");
-
-    await userEvent.click(
-      within(security).getByRole("button", { name: "Replace authenticator" }),
-    );
-    expect(await screen.findByRole("dialog")).toBeInTheDocument();
-  });
-
-  it("reports a factor that would not go", async () => {
-    disableTotp.mockRejectedValueOnce(new Error("refused"));
-    renderWithAuth(<SettingsPage />, {
-      profile: profile({ mfa_enabled: true }),
-    });
-
-    await userEvent.click(screen.getByRole("button", { name: "Turn off" }));
-
-    await waitFor(() =>
-      expect(toastError).toHaveBeenCalledWith(
-        "turnOffTwoFactor",
-        expect.any(Error),
-      ),
-    );
-    expect(screen.getByRole("button", { name: "Turn off" })).toBeEnabled();
+    expect(
+      within(security).getByRole("button", {
+        name: "Add a security key or passkey",
+      }),
+    ).toBeInTheDocument();
   });
 
   it("lets a member erase their data or delete their account", () => {

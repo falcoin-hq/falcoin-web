@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   confirmTotpEnrolment,
-  removeTotpFactors,
   startTotpEnrolment,
   type TotpEnrolment,
   verifyTotpChallenge,
@@ -162,33 +161,5 @@ describe("verifyTotpChallenge", () => {
     await expect(verifyTotpChallenge("app", "000000")).rejects.toThrow(
       "invalid code",
     );
-  });
-});
-
-describe("removeTotpFactors", () => {
-  it("removes every verified app, and nothing else", async () => {
-    factors.push(
-      { id: "one", factor_type: "totp", status: "verified" },
-      { id: "two", factor_type: "totp", status: "verified" },
-      { id: "key", factor_type: "webauthn", status: "verified" },
-    );
-
-    await removeTotpFactors();
-
-    expect(calls.unenroll).toEqual(["one", "two"]);
-  });
-
-  it("stops at the first app that refuses to go", async () => {
-    factors.push(
-      { id: "one", factor_type: "totp", status: "verified" },
-      { id: "two", factor_type: "totp", status: "verified" },
-    );
-    mfa.unenroll.mockResolvedValueOnce({
-      data: null,
-      error: new Error("refused"),
-    });
-
-    await expect(removeTotpFactors()).rejects.toThrow("refused");
-    expect(mfa.unenroll).toHaveBeenCalledTimes(1);
   });
 });
