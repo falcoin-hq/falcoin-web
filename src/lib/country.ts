@@ -5,52 +5,51 @@
  * anything with it. Outside Cloudflare the request fails and the country stays
  * unknown.
  */
+import { readStoredValue, storeValue } from "@/lib/browser-storage";
+import { z } from "@/lib/zod";
+
 const CACHE_KEY = "app.country";
 
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
 
-type Cached = { code: string; at: number };
+const countryCodeSchema = z.string().regex(/^[A-Z]{2}$/);
 
-function storage(): Storage | null {
+const cachedCountrySchema = z.object({
+  code: countryCodeSchema,
+  at: z.number(),
+});
+
+function parseJson(raw: string): unknown {
   try {
-    return typeof window === "undefined" ? null : window.localStorage;
+    return JSON.parse(raw);
   } catch {
     return null;
   }
 }
 
 function readCache(): string | null {
-  const raw = storage()?.getItem(CACHE_KEY);
+  const raw = readStoredValue(CACHE_KEY);
   if (!raw) return null;
 
-  try {
-    const parsed = JSON.parse(raw) as Cached;
-    const fresh = Date.now() - parsed.at < CACHE_TTL_MS;
-    return fresh && isCountryCode(parsed.code) ? parsed.code : null;
-  } catch {
-    return null;
-  }
+  const cached = cachedCountrySchema.safeParse(parseJson(raw));
+  if (!cached.success) return null;
+
+  const isFresh = Date.now() - cached.data.at < CACHE_TTL_MS;
+  return isFresh ? cached.data.code : null;
 }
 
 function writeCache(code: string): void {
-  const entry: Cached = { code, at: Date.now() };
-  storage()?.setItem(CACHE_KEY, JSON.stringify(entry));
-}
-
-function isCountryCode(value: unknown): value is string {
-  return typeof value === "string" && /^[A-Z]{2}$/.test(value);
+  storeValue(CACHE_KEY, JSON.stringify({ code, at: Date.now() }));
 }
 
 export function parseTrace(body: string): string | null {
-  for (const line of body.split("\n")) {
-    const [key, value] = line.split("=");
-    if (key?.trim() === "loc") {
-      const code = value?.trim().toUpperCase();
-      if (isCountryCode(code) && code !== "XX") return code;
-      return null;
-    }
-  }
-  return null;
+  const line = body
+    .split("\n")
+    .map((entry) => entry.split("="))
+    .find(([key]) => key?.trim() === "loc");
+  const code = countryCodeSchema.safeParse(line?.[1]?.trim().toUpperCase());
+
+  return code.success && code.data !== "XX" ? code.data : null;
 }
 
 export async function detectCountry(): Promise<string | null> {
@@ -71,8 +70,4 @@ export async function detectCountry(): Promise<string | null> {
   } catch {
     return null;
   }
-}
-
-export function clearCountryCache(): void {
-  storage()?.removeItem(CACHE_KEY);
 }

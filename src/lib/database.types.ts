@@ -46,57 +46,19 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "accounts": {
+            "audit_log": {
                   Row: {
-                    "created_at": string,"exchange_code": string | null,"id": string,"name": string,"network_code": string | null,"source": string | null,"type": string,"updated_at": string,"user_id": string
+                    "action": string,"actor_id": string,"created_at": string,"details": NonNullable<Json>,"id": number,"target_id": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"exchange_code"?: string | null,"id"?: string,"name": string,"network_code"?: string | null,"source"?: string | null,"type": string,"updated_at"?: string,"user_id": string
+                    "action": string,"actor_id": string,"created_at"?: string,"details"?: NonNullable<Json>,"id"?: never,"target_id"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"exchange_code"?: string | null,"id"?: string,"name"?: string,"network_code"?: string | null,"source"?: string | null,"type"?: string,"updated_at"?: string,"user_id"?: string
+                    "action"?: string,"actor_id"?: string,"created_at"?: string,"details"?: NonNullable<Json>,"id"?: never,"target_id"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
-                    {
-      foreignKeyName: "accounts_exchange_code_fkey"
-      columns: ["exchange_code"]
-isOneToOne: false
-      referencedRelation: "exchanges"
-      referencedColumns: ["code"]
-    },{
-      foreignKeyName: "accounts_network_code_fkey"
-      columns: ["network_code"]
-isOneToOne: false
-      referencedRelation: "networks"
-      referencedColumns: ["code"]
-    }
-                  ]
-                },"addresses": {
-                  Row: {
-                    "account_id": string,"address": string,"created_at": string,"id": string,"label": string | null,"network_code": string,"updated_at": string,"user_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "account_id": string,"address": string,"created_at"?: string,"id"?: string,"label"?: string | null,"network_code": string,"updated_at"?: string,"user_id": string
-                  }
-                  Update: {
-                    "account_id"?: string,"address"?: string,"created_at"?: string,"id"?: string,"label"?: string | null,"network_code"?: string,"updated_at"?: string,"user_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "addresses_account_id_user_id_fkey"
-      columns: ["account_id","user_id"]
-isOneToOne: false
-      referencedRelation: "accounts"
-      referencedColumns: ["id","user_id"]
-    },{
-      foreignKeyName: "addresses_network_code_fkey"
-      columns: ["network_code"]
-isOneToOne: false
-      referencedRelation: "networks"
-      referencedColumns: ["code"]
-    }
+                    
                   ]
                 },"currencies": {
                   Row: {
@@ -145,32 +107,6 @@ isOneToOne: true
                   }
                   Relationships: [
                     
-                  ]
-                },"holdings": {
-                  Row: {
-                    "account_id": string,"amount": number,"created_at": string,"currency_id": number,"id": string,"is_liquid": boolean,"name": string | null,"updated_at": string,"user_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "account_id": string,"amount": number,"created_at"?: string,"currency_id": number,"id"?: string,"is_liquid"?: boolean,"name"?: string | null,"updated_at"?: string,"user_id": string
-                  }
-                  Update: {
-                    "account_id"?: string,"amount"?: number,"created_at"?: string,"currency_id"?: number,"id"?: string,"is_liquid"?: boolean,"name"?: string | null,"updated_at"?: string,"user_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "holdings_account_id_user_id_fkey"
-      columns: ["account_id","user_id"]
-isOneToOne: false
-      referencedRelation: "accounts"
-      referencedColumns: ["id","user_id"]
-    },{
-      foreignKeyName: "holdings_currency_id_fkey"
-      columns: ["currency_id"]
-isOneToOne: false
-      referencedRelation: "currencies"
-      referencedColumns: ["id"]
-    }
                   ]
                 },"networks": {
                   Row: {
@@ -226,91 +162,14 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
-                },"transactions": {
-                  Row: {
-                    "account_id": string,"counterparty_account_id": string | null,"created_at": string,"external_id": string | null,"fee_amount": number | null,"fee_currency_id": number | null,"from_address": string | null,"id": string,"network_code": string | null,"note": string | null,"occurred_at": string,"received_amount": number | null,"received_currency_id": number | null,"sent_amount": number | null,"sent_currency_id": number | null,"to_address": string | null,"tx_hash": string | null,"type_code": string,"updated_at": string,"user_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "account_id": string,"counterparty_account_id"?: string | null,"created_at"?: string,"external_id"?: string | null,"fee_amount"?: number | null,"fee_currency_id"?: number | null,"from_address"?: string | null,"id"?: string,"network_code"?: string | null,"note"?: string | null,"occurred_at": string,"received_amount"?: number | null,"received_currency_id"?: number | null,"sent_amount"?: number | null,"sent_currency_id"?: number | null,"to_address"?: string | null,"tx_hash"?: string | null,"type_code"?: string,"updated_at"?: string,"user_id": string
-                  }
-                  Update: {
-                    "account_id"?: string,"counterparty_account_id"?: string | null,"created_at"?: string,"external_id"?: string | null,"fee_amount"?: number | null,"fee_currency_id"?: number | null,"from_address"?: string | null,"id"?: string,"network_code"?: string | null,"note"?: string | null,"occurred_at"?: string,"received_amount"?: number | null,"received_currency_id"?: number | null,"sent_amount"?: number | null,"sent_currency_id"?: number | null,"to_address"?: string | null,"tx_hash"?: string | null,"type_code"?: string,"updated_at"?: string,"user_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "transactions_account_id_user_id_fkey"
-      columns: ["account_id","user_id"]
-isOneToOne: false
-      referencedRelation: "accounts"
-      referencedColumns: ["id","user_id"]
-    },{
-      foreignKeyName: "transactions_counterparty_account_id_user_id_fkey"
-      columns: ["counterparty_account_id","user_id"]
-isOneToOne: false
-      referencedRelation: "accounts"
-      referencedColumns: ["id","user_id"]
-    },{
-      foreignKeyName: "transactions_fee_currency_id_fkey"
-      columns: ["fee_currency_id"]
-isOneToOne: false
-      referencedRelation: "currencies"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "transactions_network_code_fkey"
-      columns: ["network_code"]
-isOneToOne: false
-      referencedRelation: "networks"
-      referencedColumns: ["code"]
-    },{
-      foreignKeyName: "transactions_received_currency_id_fkey"
-      columns: ["received_currency_id"]
-isOneToOne: false
-      referencedRelation: "currencies"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "transactions_sent_currency_id_fkey"
-      columns: ["sent_currency_id"]
-isOneToOne: false
-      referencedRelation: "currencies"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "transactions_type_code_fkey"
-      columns: ["type_code"]
-isOneToOne: false
-      referencedRelation: "transaction_types"
-      referencedColumns: ["code"]
-    }
-                  ]
                 }
           }
           Views: {
             [_ in never]: never
           }
           Functions: {
-            "account_is_synchronised":
-{ Args: { "account_source": string,"account_type": string }; Returns: boolean
-                           },
-"address_is_valid":
-{ Args: { "address": string,"network": string }; Returns: boolean
-                           },
-"browser_of":
+            "browser_of":
 { Args: { "user_agent": string }; Returns: string
-                           },
-"can_access_finances":
-{ Args: { "owner_id": string }; Returns: boolean
-                           },
-"can_access_row":
-{ Args: { "owner_id": string }; Returns: boolean
-                           },
-"can_manage_accounts":
-{ Args: Record<PropertyKey, never>; Returns: boolean
-                           },
-"can_write_row":
-{ Args: { "owner_id": string }; Returns: boolean
-                           },
-"current_app_role":
-{ Args: Record<PropertyKey, never>; Returns: string
                            },
 "default_base_currency":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -330,29 +189,23 @@ isOneToOne: false
 "generate_username":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
-"has_role_at_least":
-{ Args: { "required": string }; Returns: boolean
-                           },
 "identity_claims_only":
 { Args: { "claims": Json }; Returns: Json
                            },
 "is_owner":
 { Args: { "owner_id": string }; Returns: boolean
                            },
+"list_audit_log":
+{ Args: { "action_name": string,"actor": string,"page_limit": number,"page_offset": number }; Returns: Json
+                           },
+"list_users":
+{ Args: { "ascending": boolean,"page_limit": number,"page_offset": number,"search": string,"sort_column": string }; Returns: Json
+                           },
 "mfa_is_satisfied":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "operating_system_of":
 { Args: { "user_agent": string }; Returns: string
-                           },
-"owner_is_superadmin":
-{ Args: { "owner_id": string }; Returns: boolean
-                           },
-"role_of":
-{ Args: { "owner_id": string }; Returns: string
-                           },
-"role_rank":
-{ Args: { "role_name": string }; Returns: number
                            },
 "session_is_trusted":
 { Args: Record<PropertyKey, never>; Returns: boolean

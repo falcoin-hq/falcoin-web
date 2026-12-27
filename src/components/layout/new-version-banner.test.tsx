@@ -4,14 +4,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { NewVersionBanner } from "@/components/layout/new-version-banner";
 
-let available = false;
+let isAvailable = false;
 
 vi.mock("@/hooks/use-new-version", () => ({
-  useNewVersion: () => available,
+  useNewVersion: () => isAvailable,
 }));
 
 afterEach(() => {
-  available = false;
+  isAvailable = false;
   vi.unstubAllGlobals();
 });
 
@@ -22,7 +22,7 @@ describe("the new version banner", () => {
   });
 
   it("offers to reload once a new build is out", async () => {
-    available = true;
+    isAvailable = true;
     const reload = vi.fn();
     const location = window.location;
     Object.defineProperty(window, "location", {

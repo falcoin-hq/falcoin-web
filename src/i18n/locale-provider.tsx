@@ -6,69 +6,38 @@
  */
 "use client";
 
-import * as React from "react";
 import { NextIntlClientProvider } from "next-intl";
+import * as React from "react";
 
-import { useAuth } from "@/components/auth/auth-provider";
-import { Spinner } from "@/components/spinner";
-import { loadMessages, type Messages } from "@/i18n/load-messages";
+import { Spinner } from "@/components/ui/spinner";
+import { useAuth } from "@/hooks/use-auth";
+import { LocaleContext } from "@/i18n/locale-context";
 import type { Locale } from "@/i18n/locales";
 import { resolveLocale } from "@/i18n/resolve-locale";
 import { readSavedLocale, saveLocale } from "@/i18n/saved-locale";
-import { getSupabase } from "@/lib/supabase";
+import { useAccountLocaleSync } from "@/i18n/use-account-locale-sync";
+import { useLoadedMessages } from "@/i18n/use-loaded-messages";
 
-export type LocaleContextValue = {
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
-};
+export type LocaleProviderProps = { children: React.ReactNode };
 
-export const LocaleContext = React.createContext<LocaleContextValue | null>(
-  null,
-);
-
-function browserLanguages(): readonly string[] {
-  return navigator.languages;
-}
-
-export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const { session, loading } = useAuth();
-  const accountLocale = session?.user.user_metadata.locale as unknown;
-  const signedIn = Boolean(session);
-
+export function LocaleProvider({
+  children,
+}: LocaleProviderProps): React.JSX.Element {
+  const { session } = useAuth();
   const [chosen, setChosen] = React.useState<Locale | null>(null);
   const resolved =
     chosen ??
     resolveLocale({
-      accountLocale,
+      accountLocale: session?.user.user_metadata["locale"],
       savedLocale: readSavedLocale(),
-      browserLanguages: browserLanguages(),
+      browserLanguages: navigator.languages,
     });
-
-  const [loaded, setLoaded] = React.useState<{
-    locale: Locale;
-    messages: Messages;
-  } | null>(null);
-
-  React.useEffect(() => {
-    let active = true;
-    void loadMessages(resolved).then((messages) => {
-      if (active) setLoaded({ locale: resolved, messages });
-    });
-    return () => {
-      active = false;
-    };
-  }, [resolved]);
+  const loaded = useLoadedMessages(resolved);
+  useAccountLocaleSync(resolved);
 
   React.useEffect(() => {
     document.documentElement.lang = resolved;
   }, [resolved]);
-
-  React.useEffect(() => {
-    if (loading || !signedIn || accountLocale === resolved) return;
-    void getSupabase()
-      .auth.updateUser({ data: { locale: resolved } })
-      .catch(() => undefined);
-  }, [loading, signedIn, accountLocale, resolved]);
 
   const setLocale = React.useCallback((locale: Locale) => {
     saveLocale(locale);
@@ -93,12 +62,4 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
       </NextIntlClientProvider>
     </LocaleContext.Provider>
   );
-}
-
-export function useLocale(): LocaleContextValue {
-  const context = React.useContext(LocaleContext);
-  if (!context) {
-    throw new Error("useLocale must be used inside a <LocaleProvider>.");
-  }
-  return context;
 }

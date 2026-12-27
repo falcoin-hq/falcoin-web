@@ -1,22 +1,20 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import type * as React from "react";
 
-import { Markdown } from "@/components/public/markdown";
+import { PublicDocument } from "@/features/public/components/public-document";
 import {
-  alternates,
-  localeParam,
+  documentMetadata,
   type LocalePageProps,
+  localeParam,
 } from "@/i18n/public-page";
-import { readPublicDoc } from "@/lib/public-docs";
 
-export async function generateMetadata({ params }: LocalePageProps) {
-  const locale = await localeParam(params);
-  const t = await getTranslations({ locale, namespace: "public.privacy" });
-  return { title: t("metaTitle"), alternates: alternates(locale, "privacy/") };
-}
+export const generateMetadata = documentMetadata("public.privacy", "privacy/");
 
-export default async function PrivacyPage({ params }: LocalePageProps) {
+export default async function PrivacyRoute({
+  params,
+}: LocalePageProps): Promise<React.JSX.Element> {
   const locale = await localeParam(params);
   setRequestLocale(locale);
 
-  return <Markdown source={await readPublicDoc(locale, "privacy")} />;
+  return <PublicDocument locale={locale} doc="privacy" />;
 }

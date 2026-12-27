@@ -3,11 +3,12 @@ import userEvent from "@testing-library/user-event";
 import { useTranslations } from "next-intl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { AuthContext } from "@/components/auth/auth-provider";
-import { LocaleProvider, useLocale } from "@/i18n/locale-provider";
+import { LocaleProvider } from "@/i18n/locale-provider";
+import { useLocale } from "@/i18n/use-locale";
+import { AuthContext } from "@/lib/auth-context";
+import { frMessage } from "@/test/intl";
 import { authValue, session } from "@/test/render";
 import { fakeSupabase } from "@/test/supabase";
-import { frMessage } from "@/test/intl";
 
 vi.mock(
   "@/lib/supabase",
@@ -92,7 +93,7 @@ describe("LocaleProvider", () => {
 
   it("does not touch the account while the session is still loading", async () => {
     browserSpeaks("fr");
-    renderProvider(authValue({ loading: true }));
+    renderProvider(authValue({ isLoading: true }));
 
     await screen.findByText(frMessage("login.description"));
     expect(fakeSupabase.auth.updateUser).not.toHaveBeenCalled();

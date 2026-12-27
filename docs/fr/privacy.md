@@ -16,9 +16,9 @@ responsable des données personnelles décrites ici. Contact :
 
 | Donnée | Pourquoi | Conservation |
 | --- | --- | --- |
-| Votre moyen de connexion : une adresse email, l'email de votre compte Google ou une adresse de wallet | Créer votre compte et vous permettre de vous connecter | Tant que votre compte existe |
+| Votre moyen de connexion : une adresse e-mail, l'adresse e-mail de votre compte Google ou une adresse de portefeuille | Créer votre compte et vous permettre de vous connecter | Tant que votre compte existe |
 | Un nom d'utilisateur généré | Désigner votre compte dans l'application | Tant que votre compte existe |
-| La langue de votre compte | Afficher l'application et envoyer les emails dans votre langue | Tant que votre compte existe |
+| La langue de votre compte | Afficher l'application et envoyer les e-mails dans votre langue | Tant que votre compte existe |
 | De votre dernière connexion : adresse IP, User-Agent du navigateur, pays déclaré par votre navigateur et heure | Statistiques agrégées, et protection du service contre les abus | Jusqu'à ce que votre connexion suivante les remplace, ou que vous les effaciez |
 | Adresses IP des requêtes vers notre proxy d'exchanges | Protection du service contre les abus | Trois mois |
 | Votre offre, ainsi que la taille et les dates de vos données chiffrées | Faire fonctionner le service et ses limites | Tant que votre compte existe |
@@ -46,7 +46,7 @@ transmettre à personne.
   européenne.
 - **Cloudflare** (hébergement, réseau, protection contre les attaques).
 - **Google**, uniquement si vous choisissez de vous connecter avec Google.
-- **Brevo**, pour envoyer les emails nécessaires à votre compte (liens de
+- **Brevo**, pour envoyer les e-mails nécessaires à votre compte (liens de
   connexion, confirmations).
 
 Nous ne vendons aucune donnée, n'affichons aucune publicité et n'utilisons
@@ -60,7 +60,8 @@ leur traitement et en demander une copie, en écrivant à
 pouvez à tout moment :
 
 - **effacer vos données** : votre trace de connexion (IP, User-Agent, pays) et
-  vos comptes suivis sont supprimés, et votre compte est conservé ;
+  ce que votre méthode de connexion a envoyé à votre sujet sont supprimés, et
+  votre compte est conservé ;
 - **supprimer votre compte** : tout ce qui y est rattaché est supprimé.
 
 Vous pouvez aussi adresser une réclamation à l'autorité de protection des
@@ -69,7 +70,7 @@ données (en France, la CNIL).
 ## Protéger davantage votre vie privée
 
 Un VPN masque votre adresse IP et votre pays, une extension qui modifie votre
-User-Agent masque votre appareil et votre navigateur, et un alias email garde
+User-Agent masque votre appareil et votre navigateur, et un alias e-mail garde
 votre vraie adresse pour vous. Voir le [centre de sécurité](../security/).
 
 ## Modifications

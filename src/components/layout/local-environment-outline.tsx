@@ -4,16 +4,22 @@ import * as React from "react";
 
 import { isLocalEnvironment } from "@/lib/environment";
 
-const subscribeToNothing = () => () => {};
+function subscribeToNothing(): () => void {
+  return () => undefined;
+}
 
-export function LocalEnvironmentOutline() {
-  const local = React.useSyncExternalStore(
+function isNeverLocalOnTheServer(): boolean {
+  return false;
+}
+
+export function LocalEnvironmentOutline(): React.JSX.Element | null {
+  const isLocal = React.useSyncExternalStore(
     subscribeToNothing,
     isLocalEnvironment,
-    () => false,
+    isNeverLocalOnTheServer,
   );
 
-  if (!local) return null;
+  if (!isLocal) return null;
 
   return (
     <div

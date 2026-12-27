@@ -5,6 +5,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import i18next from "eslint-plugin-i18next";
 
 import falcoinComments from "./eslint-rules/comments.mjs";
+import { conventions } from "./eslint-rules/conventions.mjs";
 
 export default defineConfig([
   ...nextVitals,
@@ -17,6 +18,7 @@ export default defineConfig([
     ".wrangler/**",
     "next-env.d.ts",
     "src/lib/database.types.ts",
+    "semgrep/**",
   ]),
   {
     files: ["**/*.{ts,tsx,mts,mjs,js}"],
@@ -43,6 +45,25 @@ export default defineConfig([
             exclude: ["t", "t\\.rich", "t\\.has", "register", "names"],
           },
           words: { exclude: ["Falcoin", "[^\\p{L}]+"] },
+        },
+      ],
+    },
+  },
+  ...conventions,
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/lib/zod.ts"],
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "zod",
+              message:
+                "Import z from @/lib/zod: it turns off the JIT compiler, whose new Function the Content Security Policy blocks.",
+            },
+          ],
         },
       ],
     },

@@ -1,16 +1,6 @@
 {
   "common": {
-    "select": "Sélectionner…",
-    "search": "Rechercher…",
-    "cancel": "Annuler",
-    "save": "Enregistrer",
-    "delete": "Supprimer",
-    "edit": "Modifier",
-    "close": "Fermer",
-    "back": "Retour",
-    "continue": "Continuer",
-    "retry": "Réessayer",
-    "none": "—"
+    "close": "Fermer"
   },
   "validation": {
     "invalid": "Cette valeur n'est pas valide.",
@@ -19,48 +9,45 @@
     "usernameCharacters": "Lettres, chiffres et tiret bas uniquement",
     "passwordTooShort": "Au moins 8 caractères",
     "passwordTooLong": "Trop long (72 caractères maximum)",
-    "emailInvalid": "Saisissez une adresse email valide",
+    "emailInvalid": "Saisissez une adresse e-mail valide",
     "passwordRequired": "Saisissez votre mot de passe",
     "passwordsDiffer": "Les deux mots de passe ne correspondent pas",
-    "accountNameRequired": "Donnez-lui un nom que vous reconnaîtrez",
-    "tooLong120": "Trop long (120 caractères maximum)",
-    "tooLong500": "Trop long (500 caractères maximum)",
-    "exchangeRequired": "Choisissez un exchange",
-    "networkRequired": "Choisissez un réseau",
-    "walletAddressRequired": "Saisissez l'adresse du wallet",
-    "addressInvalid": "Ce n'est pas une adresse de ce réseau",
-    "addressRequired": "Saisissez l'adresse",
-    "amountRequired": "Saisissez un montant",
-    "amountDecimals": "Un montant positif, avec au plus {value} décimales",
-    "amountWhole": "Un montant entier positif",
     "currencyRequired": "Choisissez une devise",
-    "assetNameRequired": "Indiquez ce qu'est cet actif",
-    "accountRequired": "Choisissez un compte",
-    "categoryRequired": "Choisissez une catégorie",
-    "dateRequired": "Saisissez la date",
-    "amountSideRequired": "Saisissez ce qui a été envoyé, reçu, ou les deux",
-    "counterpartySame": "L'autre côté doit être un compte différent"
+    "factorNameRequired": "Donnez-lui un nom",
+    "factorNameTooLong": "Trop long (60 caractères maximum)"
   },
   "errors": {
     "forbidden": "Votre compte ne permet pas cette action.",
     "duplicate": "Un enregistrement avec cette valeur existe déjà.",
     "usernameTaken": "Ce nom d'utilisateur est déjà pris. Essayez-en un autre.",
-    "addressAlreadyOnAccount": "Cette adresse est déjà sur ce compte.",
     "stillReferenced": "Cet enregistrement est encore utilisé ailleurs.",
     "notAllowed": "L'une des valeurs n'est pas autorisée.",
     "sessionExpired": "Votre session a expiré. Reconnectez-vous.",
-    "invalidCredentials": "Email ou mot de passe incorrect.",
-    "emailNotConfirmed": "Confirmez d'abord votre adresse email : le lien est dans votre boîte de réception.",
+    "invalidCredentials": "E-mail ou mot de passe incorrect.",
+    "emailNotConfirmed": "Confirmez d'abord votre adresse e-mail : le lien est dans votre boîte de réception.",
     "userBanned": "Ce compte a été bloqué.",
-    "emailExists": "Un compte existe déjà pour cette adresse email.",
+    "emailExists": "Un compte existe déjà pour cette adresse e-mail.",
     "weakPassword": "Choisissez un mot de passe plus solide.",
-    "tooManyEmails": "Trop d'emails envoyés. Attendez une minute avant de réessayer.",
+    "tooManyEmails": "Trop d'e-mails envoyés. Attendez une minute avant de réessayer.",
     "tooManyRequests": "Trop de tentatives. Attendez une minute avant de réessayer.",
-    "walletRefused": "La signature de votre wallet n'a pas été acceptée. Réessayez.",
+    "walletRefused": "La signature de votre portefeuille n'a pas été acceptée. Réessayez.",
     "codeRefused": "Ce code n'a pas été accepté.",
     "network": "Le service est injoignable. Vérifiez votre connexion et réessayez.",
     "unknownCode": "Une erreur est survenue (code {code}). Réessayez, et prévenez-nous si elle persiste.",
-    "unexpected": "Une erreur est survenue. Réessayez, et prévenez-nous si elle persiste."
+    "unexpected": "Une erreur est survenue. Réessayez, et prévenez-nous si elle persiste.",
+    "requestRefused": "Le service a refusé la requête (code {code}). Rechargez la page et réessayez.",
+    "accountNotFound": "Ce compte n'existe plus.",
+    "usernameMismatch": "Le nom d'utilisateur saisi ne correspond pas à ce compte.",
+    "accountProtected": "Ce compte ne peut pas être supprimé depuis l'application.",
+    "serviceNotConfigured": "Le service n'est pas encore entièrement configuré. Réessayez plus tard.",
+    "serviceFailed": "Le service n'a pas pu aller au bout. Réessayez dans un instant.",
+    "securityKeyCancelled": "Votre clé de sécurité ou votre passkey n'a pas répondu, ou la demande a été annulée. Réessayez.",
+    "securityKeyAlreadyAdded": "Cette clé de sécurité ou cette passkey fait déjà partie de vos seconds facteurs.",
+    "securityKeyWrongAddress": "Les clés de sécurité et les passkeys ne peuvent pas être utilisées à cette adresse.",
+    "securityKeysUnavailable": "Les clés de sécurité et les passkeys ne sont pas disponibles pour le moment.",
+    "factorNameTaken": "L'un de vos seconds facteurs porte déjà ce nom. Choisissez-en un autre.",
+    "tooManyFactors": "Votre compte a déjà autant de seconds facteurs qu'il peut en avoir. Retirez-en un d'abord.",
+    "challengeExpired": "Cela a pris trop de temps. Réessayez."
   },
   "toasts": {
     "auth": {
@@ -69,28 +56,15 @@
       "signOut": "La déconnexion a échoué"
     },
     "signIn": "La connexion a échoué",
-    "sendEmail": "Impossible d'envoyer l'email",
+    "sendEmail": "Impossible d'envoyer l'e-mail",
     "setPassword": "Impossible de définir le nouveau mot de passe",
     "startTwoFactor": "Impossible de démarrer la configuration",
     "savePreferences": "Impossible d'enregistrer les préférences",
     "eraseData": "Impossible d'effacer vos données",
     "deleteOwnAccount": "Impossible de supprimer votre compte",
-    "saveAccount": "Impossible d'enregistrer le compte",
-    "addAccount": "Impossible d'ajouter le compte",
-    "saveAsset": "Impossible d'enregistrer l'actif",
-    "addAsset": "Impossible d'ajouter l'actif",
-    "saveAddress": "Impossible d'enregistrer l'adresse",
-    "addAddress": "Impossible d'ajouter l'adresse",
-    "recategorizeTransaction": "Impossible de recatégoriser la transaction",
-    "saveTransaction": "Impossible d'enregistrer la transaction",
-    "addTransaction": "Impossible d'ajouter la transaction",
     "saveProfile": "Impossible d'enregistrer le profil",
-    "turnOffTwoFactor": "Impossible de désactiver la double authentification",
-    "deleteAccount": "Impossible de supprimer le compte",
-    "deleteAsset": "Impossible de supprimer l'actif",
-    "deleteAddress": "Impossible de supprimer l'adresse",
-    "copyAddress": "Impossible de copier l'adresse",
-    "deleteTransaction": "Impossible de supprimer la transaction"
+    "addSecurityKey": "Impossible d'ajouter la clé de sécurité ou la passkey",
+    "removeFactor": "Impossible de retirer le second facteur"
   },
   "language": {
     "label": "Langue",
@@ -102,13 +76,13 @@
       "continue": "Continuer avec Google"
     },
     "wallet": {
-      "continue": "Continuer avec un wallet",
-      "confirmInWallet": "Confirmez dans votre wallet…",
+      "continue": "Continuer avec un portefeuille",
+      "confirmInWallet": "Confirmez dans votre portefeuille…",
       "statement": "Connexion à Falcoin. Cette demande ne déclenche aucune transaction sur la blockchain et ne coûte aucun frais.",
-      "choose": "Choisissez un wallet",
-      "noneTitle": "Aucun wallet trouvé dans ce navigateur",
-      "noneDetail": "Se connecter avec un wallet nécessite une extension de wallet Ethereum, comme MetaMask ou Rabby. Installez-en une, puis réessayez.",
-      "findOne": "Trouver un wallet",
+      "choose": "Choisissez un portefeuille",
+      "noneTitle": "Aucun portefeuille trouvé dans ce navigateur",
+      "noneDetail": "Se connecter avec un portefeuille nécessite une extension de portefeuille Ethereum, comme MetaMask ou Rabby. Installez-en une, puis réessayez.",
+      "findOne": "Trouver un portefeuille",
       "searchAgain": "Chercher à nouveau"
     },
     "methods": {
@@ -116,23 +90,23 @@
         "name": "Google"
       },
       "web3": {
-        "name": "Wallet"
+        "name": "Portefeuille"
       },
       "email": {
-        "name": "Email"
+        "name": "E-mail"
       }
     }
   },
   "login": {
     "title": "Falcoin",
     "description": "Connectez-vous pour continuer.",
-    "forgotDescription": "Nous vous enverrons par email un lien pour définir un nouveau mot de passe.",
+    "forgotDescription": "Nous vous enverrons par e-mail un lien pour définir un nouveau mot de passe.",
     "configMissing": "Il manque sa configuration à cette version.",
     "lastUsed": "Utilisé la dernière fois",
     "or": "ou",
     "noAccount": "Pas encore de compte ?",
     "createOne": "Créez-en un",
-    "email": "Email",
+    "email": "Adresse e-mail",
     "password": "Mot de passe",
     "signIn": "Se connecter",
     "forgotPassword": "Mot de passe oublié ?",
@@ -152,8 +126,15 @@
       "title": "Double authentification",
       "description": "Ouvrez votre application d'authentification et saisissez le code affiché.",
       "verify": "Vérifier",
-      "lost": "Vous avez perdu votre application d'authentification ?",
-      "signOut": "Se déconnecter et contacter le support"
+      "lost": "Vous avez perdu votre second facteur ?",
+      "signOut": "Se déconnecter et contacter le support",
+      "keyDescription": "Utilisez votre clé de sécurité ou votre passkey pour terminer la connexion.",
+      "useKey": "Utiliser votre clé de sécurité ou votre passkey",
+      "useNamedKey": "Utiliser {name}",
+      "useApp": "Utiliser plutôt votre application d'authentification",
+      "useKeyInstead": "Utiliser plutôt une clé de sécurité ou une passkey",
+      "noFactor": "Aucun second facteur n'a été trouvé pour ce compte.",
+      "retry": "Réessayer"
     },
     "rejection": {
       "access_denied": {
@@ -166,7 +147,7 @@
       },
       "otp_expired": {
         "title": "Ce lien a expiré",
-        "detail": "Les liens envoyés par email ont une courte durée de vie. Demandez-en un nouveau."
+        "detail": "Les liens envoyés par e-mail ont une courte durée de vie. Demandez-en un nouveau."
       },
       "other": {
         "title": "La connexion a échoué",
@@ -205,85 +186,19 @@
     "settings": "Réglages",
     "signOut": "Se déconnecter",
     "mainNavigation": "Principal",
-    "roles": {
-      "member": "Membre",
-      "admin": "Admin",
-      "superadmin": "Superadmin"
-    },
     "nav": {
-      "home": "Accueil",
-      "accounts": "Comptes",
-      "addresses": "Adresses",
-      "transactions": "Transactions"
+      "home": "Accueil"
     },
     "newVersion": {
       "available": "Une nouvelle version de l'application est disponible.",
       "refresh": "Actualiser"
     }
   },
-  "accounts": {
-    "types": {
-      "bank": {
-        "label": "Banque",
-        "hint": "Contient des devises fiat : un compte courant, un livret d'épargne."
-      },
-      "crypto": {
-        "label": "Crypto",
-        "hint": "Contient des cryptos, saisies à la main ou synchronisées."
-      },
-      "other": {
-        "label": "Autre",
-        "hint": "Contient tout ce qui se valorise en fiat : parts de SCPI, une voiture, un prêt."
-      }
-    },
-    "sources": {
-      "manual": {
-        "label": "Manuel",
-        "hint": "Non synchronisé. Vous ajoutez vous-même ses tokens."
-      },
-      "exchange": {
-        "label": "Exchange",
-        "hint": "Soldes et historique récupérés depuis l'exchange, en lecture seule."
-      },
-      "onchain": {
-        "label": "Wallet on-chain",
-        "hint": "Tokens et historique lus sur la blockchain, depuis son adresse."
-      }
-    }
-  },
-  "confirmDelete": {
-    "trigger": "Supprimer {label}",
-    "title": "Supprimer {label} ?",
-    "cancel": "Annuler",
-    "confirm": "Supprimer"
-  },
   "currencyPicker": {
     "placeholder": "Rechercher une devise…",
     "show": "Afficher les devises",
     "empty": "Aucune devise ne correspond.",
     "delisted": "plus cotée"
-  },
-  "money": {
-    "priceOf": "prix du {date}",
-    "noRate": "pas encore de cours",
-    "noRateFor": "{label} · pas encore de cours"
-  },
-  "balances": {
-    "total": "Patrimoine total",
-    "bank": "Solde bancaire",
-    "crypto": "Solde crypto",
-    "other": "Autres actifs",
-    "liquid": "Liquide",
-    "nonLiquid": "Non liquide",
-    "unpriced": "{count, plural, one {# actif n'a pas encore de cours et n'est pas compté} other {# actifs n'ont pas encore de cours et ne sont pas comptés}}"
-  },
-  "rates": {
-    "unreadable": "Les taux de change n'ont pas pu être lus ({reason}) : les montants sont affichés dans leur propre devise et exclus des totaux.",
-    "fiatAt": "fiat aux taux BCE du {date}",
-    "noFiat": "pas encore de taux fiat",
-    "cryptoAt": "crypto aux prix du {date}",
-    "noCrypto": "pas encore de prix crypto",
-    "converted": "Converti : {fiat} ; {crypto}. Un montant sans cours est affiché dans sa propre devise et exclu des totaux."
   },
   "preferences": {
     "title": "Préférences",
@@ -299,9 +214,8 @@
     "title": "Effacer vos données",
     "description": "Votre compte reste ouvert et vous pouvez continuer à vous connecter. Ce qu'il sait de vous est effacé :",
     "signInTrace": "Où et comment vous vous êtes connecté pour la dernière fois : appareil, navigateur, adresse IP et pays.",
-    "trackedAccounts": "Chaque compte que vous suivez : son contenu, ses adresses et ses transactions.",
     "providerData": "Ce que votre méthode de connexion a envoyé à votre sujet.",
-    "kept": "Deux choses restent : votre nom d'utilisateur, pour que l'application puisse encore vous désigner (modifiez-le ci-dessus s'il en dit trop), et votre moyen de connexion, comme votre adresse email ou votre wallet.",
+    "kept": "Deux choses restent : votre nom d'utilisateur, pour que l'application puisse encore vous désigner (modifiez-le ci-dessus s'il en dit trop), et votre moyen de connexion, comme votre adresse e-mail ou votre portefeuille.",
     "cancel": "Annuler",
     "confirm": "Effacer mes données",
     "erased": "Vos données ont été effacées",
@@ -323,145 +237,6 @@
     "cancel": "Annuler",
     "continue": "Continuer"
   },
-  "accountDialog": {
-    "renamed": "Compte renommé",
-    "added": "{name} ajouté",
-    "renameTitle": "Renommer le compte",
-    "addTitle": "Ajouter un compte",
-    "renameDescription": "{type}. La nature d'un compte ne peut pas changer : supprimez-le et ajoutez-en un nouveau.",
-    "addDescription": "Un compte contient des actifs : vous les ajoutez une fois le compte créé.",
-    "type": "Type",
-    "source": "Source",
-    "name": "Nom",
-    "nameHint": {
-      "bank": "Comment vous le reconnaîtrez, par exemple « Compte courant Boursorama ».",
-      "crypto": "Comment vous le reconnaîtrez, par exemple « Ledger » ou « Binance principal ».",
-      "other": "Comment vous le reconnaîtrez, par exemple « Immobilier »."
-    },
-    "exchange": "Exchange",
-    "exchangeHint": "La clé API en lecture seule sera demandée quand la synchronisation sera disponible.",
-    "network": "Réseau",
-    "address": "Adresse",
-    "addressHint": "Adresse publique uniquement. Ne collez jamais une clé privée ou une phrase de récupération où que ce soit.",
-    "cancel": "Annuler",
-    "save": "Enregistrer",
-    "add": "Ajouter le compte"
-  },
-  "holdingDialog": {
-    "updated": "Actif mis à jour",
-    "added": "Actif ajouté",
-    "editTitle": "Modifier l'actif",
-    "addTitle": "Ajouter un actif",
-    "inAccount": "Dans {account}.",
-    "whatItIs": "De quoi s'agit-il",
-    "label": "Libellé",
-    "whatItIsHint": "Par exemple « Parts de SCPI », « Voiture ».",
-    "labelHint": "Facultatif, par exemple « Épargne de précaution ».",
-    "amount": {
-      "bank": {
-        "label": "Solde",
-        "hint": "Ce que le compte contient aujourd'hui dans cette devise."
-      },
-      "crypto": {
-        "label": "Quantité",
-        "hint": "Le nombre de tokens, pas ce qu'ils valent."
-      },
-      "other": {
-        "label": "Valeur",
-        "hint": "Ce que cela vaut aujourd'hui, au mieux de votre estimation."
-      }
-    },
-    "currency": "Devise",
-    "liquid": "Liquide",
-    "liquidHint": "Peut être dépensé rapidement. Décochez pour un dépôt à terme, des tokens bloqués ou stakés, de l'immobilier.",
-    "cancel": "Annuler",
-    "save": "Enregistrer",
-    "add": "Ajouter l'actif"
-  },
-  "addressDialog": {
-    "updated": "Adresse mise à jour",
-    "added": "Adresse ajoutée",
-    "editTitle": "Modifier l'adresse",
-    "addTitle": "Ajouter une adresse",
-    "editDescription": "Seul le libellé peut changer : une autre adresse est une nouvelle adresse.",
-    "addDescription": "Les adresses qui vous appartiennent aident à reconnaître les transferts entre vos propres comptes.",
-    "account": "Compte",
-    "network": "Réseau",
-    "walletNetworkHint": "Un wallet ne contient que des adresses de son propre réseau.",
-    "address": "Adresse",
-    "addressHint": "Adresse publique uniquement. Ne collez jamais une clé privée ou une phrase de récupération où que ce soit.",
-    "label": "Libellé",
-    "labelHint": "Facultatif, par exemple « Adresse de dépôt ».",
-    "cancel": "Annuler",
-    "save": "Enregistrer",
-    "add": "Ajouter l'adresse",
-    "noCryptoAccount": "Les adresses appartiennent à un compte crypto. Ajoutez-en un depuis la page Comptes d'abord."
-  },
-  "transactionDialog": {
-    "none": "Aucun",
-    "title": {
-      "create": "Ajouter une transaction",
-      "edit": "Modifier la transaction",
-      "recategorize": "Recatégoriser"
-    },
-    "recategorizeDescription": "Cette transaction vient d'un compte synchronisé : ses montants sont ceux de la source. Ce qu'elle représentait, et où elle est allée, c'est à vous de le dire.",
-    "manualDescription": "Pour un compte que vous remplissez à la main. Les comptes synchronisés apportent les leurs.",
-    "cancel": "Annuler",
-    "save": "Enregistrer",
-    "add": "Ajouter la transaction",
-    "recategorized": "Transaction recatégorisée",
-    "updated": "Transaction mise à jour",
-    "added": "Transaction ajoutée",
-    "noManualAccount": "Les transactions se saisissent sur les comptes que vous remplissez à la main. Les comptes synchronisés apporteront les leurs.",
-    "account": "Compte",
-    "date": "Date",
-    "sides": {
-      "sent": "Envoyé",
-      "received": "Reçu",
-      "fee": "Frais",
-      "sentCurrency": "Devise envoyée",
-      "receivedCurrency": "Devise reçue",
-      "feeCurrency": "Devise des frais"
-    },
-    "category": "Catégorie",
-    "otherSide": "Autre côté",
-    "otherSideHint": "Quand elle est allée vers un autre de vos comptes, ou en vient.",
-    "note": "Note"
-  },
-  "transactionTypes": {
-    "fiat_deposit": "Dépôt fiat",
-    "fiat_withdrawal": "Retrait fiat",
-    "buy": "Achat",
-    "sell": "Vente",
-    "trade": "Échange",
-    "self_transfer": "Transfert interne",
-    "transfer_in": "Transfert entrant",
-    "transfer_out": "Transfert sortant",
-    "staking_reward": "Récompense de staking",
-    "interest": "Intérêts",
-    "airdrop": "Airdrop",
-    "mining_reward": "Récompense de minage",
-    "payment_received": "Paiement reçu",
-    "payment_sent": "Paiement",
-    "gift_received": "Don reçu",
-    "gift_sent": "Don envoyé",
-    "fee": "Frais",
-    "loss": "Perte",
-    "uncategorized": "Non catégorisé"
-  },
-  "accountsTable": {
-    "name": "Nom",
-    "type": "Type",
-    "assets": "Actifs",
-    "value": "Valeur",
-    "added": "Ajouté",
-    "actions": "Actions",
-    "notSynced": "Pas encore synchronisé",
-    "empty": "Vide",
-    "liquidPart": "dont {amount} liquide",
-    "allLiquid": "Entièrement liquide",
-    "withoutRate": "{count, plural, one { · # sans cours} other { · # sans cours}}"
-  },
   "home": {
     "welcome": "Bienvenue, {name}",
     "description": "Tout ce que vous possédez, compte par compte, dans une seule devise.",
@@ -469,13 +244,12 @@
       "title": "Votre compte",
       "description": "Comment Falcoin vous connaît.",
       "username": "Nom d'utilisateur",
-      "email": "Email",
+      "email": "Adresse e-mail",
       "since": "Membre depuis"
     },
     "start": {
       "title": "Pour commencer",
       "description": "Construisez l'image de ce que vous possédez.",
-      "accounts": "Ajoutez vos <link>comptes</link> bancaires, crypto et autres, puis les actifs que chacun contient.",
       "currency": "Choisissez la devise d'affichage de tous les montants dans vos <link>réglages</link>."
     }
   },
@@ -485,128 +259,56 @@
     "description": "Votre compte, votre façon de vous connecter, et ce qui se passe si vous partez.",
     "profile": {
       "title": "Profil",
-      "description": "Votre nom d'utilisateur est la façon dont l'application vous désigne. Votre adresse email ou votre wallet dépend de votre méthode de connexion.",
+      "description": "Votre nom d'utilisateur est la façon dont l'application vous désigne. Votre adresse e-mail ou votre portefeuille dépend de votre méthode de connexion.",
       "save": "Enregistrer",
       "updated": "Profil mis à jour"
     },
     "language": {
       "title": "Langue",
-      "description": "La langue de l'application et des emails que nous vous envoyons."
+      "description": "La langue de l'application et des e-mails que nous vous envoyons."
     },
     "security": {
       "title": "Double authentification",
       "on": "Activée",
-      "onDescription": "La connexion demande un code de votre application d'authentification en plus de votre mot de passe.",
-      "offDescription": "Ajoutez un code d'application d'authentification en plus de votre mot de passe. La configuration prend environ une minute.",
-      "turnOff": "Désactiver",
+      "onDescription": "La connexion demande l'un de vos seconds facteurs en plus de votre mot de passe.",
+      "offDescription": "Ajoutez une application d'authentification, une clé de sécurité ou une passkey en plus de votre mot de passe. La configuration prend environ une minute.",
       "replace": "Changer d'application",
-      "setUp": "Configurer la double authentification",
-      "turnedOff": "Double authentification désactivée"
+      "setUp": "Ajouter une application d'authentification",
+      "addKey": "Ajouter une clé de sécurité ou une passkey",
+      "factors": "Vos seconds facteurs",
+      "added": "Ajouté le {date}",
+      "retry": "Réessayer",
+      "kinds": {
+        "totp": "Application d'authentification",
+        "webauthn": "Clé de sécurité ou passkey"
+      },
+      "remove": {
+        "trigger": "Retirer {name}",
+        "title": "Retirer ce second facteur ?",
+        "detail": "{name} ne sera plus accepté à la connexion. Si c'est votre dernier second facteur, la connexion ne demandera plus que votre mot de passe.",
+        "cancel": "Le garder",
+        "confirm": "Retirer",
+        "removed": "Second facteur retiré"
+      }
     },
     "danger": {
       "title": "Zone dangereuse",
       "description": "Aucune de ces actions ne peut être annulée, et aucune n'a de délai de grâce.",
       "eraseTitle": "Effacer mes données",
-      "eraseDetail": "Efface votre trace de connexion, vos comptes suivis et ce que votre méthode de connexion nous a transmis. Votre compte et votre nom d'utilisateur restent.",
+      "eraseDetail": "Efface votre trace de connexion et ce que votre méthode de connexion nous a transmis. Votre compte et votre nom d'utilisateur restent.",
       "deleteTitle": "Supprimer mon compte",
-      "deleteDetail": "Supprime le compte et tout ce qui y est rattaché. Personne ne peut le restaurer.",
-      "deleteSuperadmin": "Un compte superadmin ne peut pas être supprimé depuis l'application. Son rôle ne se change que dans la base de données."
+      "deleteDetail": "Supprime le compte et tout ce qui y est rattaché. Personne ne peut le restaurer."
     },
     "facts": {
       "title": "Compte",
       "description": "Des faits, pas des réglages.",
-      "email": "Email",
+      "email": "Adresse e-mail",
       "since": "Membre depuis",
-      "emailConfirmed": "Email confirmé",
+      "emailConfirmed": "E-mail confirmé",
       "notYet": "Pas encore",
       "lastSignIn": "Dernière connexion",
       "methods": "Méthodes de connexion"
     }
-  },
-  "accountsPage": {
-    "title": "Comptes",
-    "description": "Tout ce qui contient une part de ce que vous possédez, en {currency}.",
-    "add": "Ajouter un compte",
-    "search": "Rechercher un compte…",
-    "empty": "Aucun compte pour l'instant. Ajoutez le premier pour commencer à construire l'image.",
-    "noResult": "Aucun résultat pour cette recherche.",
-    "rename": "Renommer {name}",
-    "deleteDescription": "Le compte est retiré de votre liste, avec ses actifs, ses adresses et ses transactions.",
-    "deleted": "{name} supprimé"
-  },
-  "accountView": {
-    "notFound": "Compte introuvable",
-    "notFoundDetail": "Il a peut-être été supprimé, ou il ne vous appartient pas.",
-    "accountDeleted": "{name} supprimé",
-    "assetDeleted": "Actif supprimé",
-    "rename": "Renommer",
-    "deleteAccountDescription": "Le compte est retiré de votre liste, avec ses actifs, ses adresses et ses transactions.",
-    "value": "Valeur du compte",
-    "unpriced": "{count, plural, one {# sans cours, non compté} other {# sans cours, non comptés}}",
-    "assets": "Actifs",
-    "addAsset": "Ajouter un actif",
-    "synchronised": "Synchronisé depuis sa source. Les actifs apparaîtront quand la synchronisation sera disponible.",
-    "emptyManual": "Rien dans ce compte pour l'instant. Ajoutez son premier actif.",
-    "emptySynchronised": "Rien de synchronisé pour l'instant.",
-    "asset": "Actif",
-    "liquidity": "Liquidité",
-    "assetValue": "Valeur",
-    "actions": "Actions",
-    "addresses": "Adresses",
-    "addAddress": "Ajouter une adresse",
-    "noAddress": "Aucune adresse pour l'instant. Chaque adresse enregistrée est un transfert de plus que l'application peut reconnaître comme le vôtre.",
-    "seeTransactions": "Voir ses transactions",
-    "back": "Comptes",
-    "liquid": "Liquide",
-    "nonLiquid": "Non liquide",
-    "editAsset": "Modifier {name}",
-    "deleteAssetDescription": "L'actif est retiré de ce compte."
-  },
-  "addressesPage": {
-    "title": "Adresses",
-    "description": "Toutes les adresses crypto enregistrées, sur l'ensemble de vos comptes.",
-    "add": "Ajouter une adresse",
-    "search": "Rechercher une adresse…",
-    "allNetworks": "Tous les réseaux",
-    "empty": "Aucune adresse pour l'instant. Ajoutez-en une à un compte crypto, ou créez un wallet on-chain.",
-    "noResult": "Aucun résultat pour cette recherche.",
-    "address": "Adresse",
-    "network": "Réseau",
-    "account": "Compte",
-    "added": "Ajoutée",
-    "actions": "Actions",
-    "copy": "Copier l'adresse",
-    "editLabel": "Modifier le libellé",
-    "thisAddress": "cette adresse",
-    "deleteDescription": "Elle est retirée de son compte. Les transactions déjà enregistrées la conservent.",
-    "walletKeepsAddress": "Un wallet garde son adresse. Supprimez plutôt le wallet.",
-    "deleted": "Adresse supprimée",
-    "copied": "Adresse copiée"
-  },
-  "transactionsPage": {
-    "title": "Transactions",
-    "description": "Ce qui est entré et sorti de vos comptes, et ce que c'était.",
-    "add": "Ajouter une transaction",
-    "search": "Rechercher une transaction…",
-    "allAccounts": "Tous les comptes",
-    "allCategories": "Toutes les catégories",
-    "empty": "Aucune transaction pour l'instant. Ajoutez-en une à la main, ou attendez que les comptes synchronisés apportent les leurs.",
-    "noResult": "Aucun résultat pour ces filtres.",
-    "date": "Date",
-    "account": "Compte",
-    "category": "Catégorie",
-    "sent": "Envoyé",
-    "received": "Reçu",
-    "fee": "Frais (valeur actuelle)",
-    "feeTitle": "Converti aux cours du jour",
-    "actions": "Actions",
-    "editLabel": "Modifier la transaction",
-    "edit": "Modifier",
-    "recategorize": "Recatégoriser",
-    "thisTransaction": "cette transaction",
-    "deleteDescription": "Elle est retirée de l'historique du compte.",
-    "deleted": "Transaction supprimée",
-    "todayRates": "Les montants sont convertis aux cours du jour, pas à ceux du jour du mouvement : il n'y a pas encore d'historique des prix."
   },
   "public": {
     "shell": {
@@ -615,7 +317,8 @@
       "start": "Créer un compte",
       "signIn": "Se connecter",
       "security": "Centre de sécurité",
-      "privacy": "Politique de confidentialité"
+      "privacy": "Politique de confidentialité",
+      "sourceCode": "Code source"
     },
     "landing": {
       "metaTitle": "Falcoin : vos cryptos, vos clés, vos impôts",
@@ -690,7 +393,7 @@
         "privacyHint": "Laisser le moins possible sur qui vous êtes."
       },
       "wallet": {
-        "question": "Utilisez-vous déjà un wallet crypto, comme MetaMask ou Rabby ?",
+        "question": "Utilisez-vous déjà un portefeuille crypto, comme MetaMask ou Rabby ?",
         "yes": "Oui",
         "yesHint": "Une extension de navigateur ou une application sur cet appareil.",
         "no": "Non",
@@ -707,15 +410,15 @@
       "suggested": "Suggéré pour vous",
       "google": {
         "description": "Connectez-vous avec votre compte Google, en un clic.",
-        "privacy": "Google apprend que vous utilisez Falcoin. Nous recevons votre adresse email, et supprimons votre nom et votre photo."
+        "privacy": "Google apprend que vous utilisez Falcoin. Nous recevons votre adresse e-mail, et supprimons votre nom et votre photo."
       },
       "web3": {
-        "description": "Connectez-vous en signant un message avec un wallet Ethereum. Aucun email nécessaire.",
-        "privacy": "L'adresse de votre wallet est liée à votre compte, et son contenu est public sur la blockchain : utilisez un wallet dédié à Falcoin."
+        "description": "Connectez-vous en signant un message avec un portefeuille Ethereum. Aucun e-mail nécessaire.",
+        "privacy": "L'adresse de votre portefeuille est liée à votre compte, et son contenu est public sur la blockchain : utilisez un portefeuille dédié à Falcoin."
       },
       "email": {
-        "description": "Nous vous envoyons par email un lien pour créer votre compte, puis vous choisissez un mot de passe.",
-        "privacy": "Nous connaissons votre adresse email. Utilisez un alias, comme Masquer mon adresse e-mail, Firefox Relay ou SimpleLogin, pour garder la vraie pour vous."
+        "description": "Nous vous envoyons par e-mail un lien pour créer votre compte, puis vous choisissez un mot de passe.",
+        "privacy": "Nous connaissons votre adresse e-mail. Utilisez un alias, comme Masquer mon adresse e-mail, Firefox Relay ou SimpleLogin, pour garder la vraie pour vous."
       }
     },
     "finish": {
@@ -724,15 +427,15 @@
         "lead": "Google vous demande quel compte utiliser, puis vous ramène ici, connecté."
       },
       "web3": {
-        "title": "Connectez-vous avec votre wallet",
-        "lead": "Votre wallet vous demande de signer un message. Ce n'est pas une transaction, et cela ne coûte rien.",
-        "dedicated": "Utilisez un wallet dédié à Falcoin, jamais votre wallet principal : tout ce qu'une adresse contient et a fait est public, et deviendrait lié à votre compte."
+        "title": "Connectez-vous avec votre portefeuille",
+        "lead": "Votre portefeuille vous demande de signer un message. Ce n'est pas une transaction, et cela ne coûte rien.",
+        "dedicated": "Utilisez un portefeuille dédié à Falcoin, jamais votre portefeuille principal : tout ce qu'une adresse contient et a fait est public, et deviendrait lié à votre compte."
       },
       "email": {
-        "title": "Votre adresse email",
+        "title": "Votre adresse e-mail",
         "lead": "Nous vous envoyons un lien pour créer votre compte. Ensuite, vous choisissez votre mot de passe.",
-        "alias": "Astuce : un alias email créé uniquement pour Falcoin tient votre vraie adresse à l'écart de toute liste d'utilisateurs crypto.",
-        "label": "Email",
+        "alias": "Astuce : un alias e-mail créé uniquement pour Falcoin tient votre vraie adresse à l'écart de toute liste d'utilisateurs crypto.",
+        "label": "Adresse e-mail",
         "send": "M'envoyer le lien",
         "sentTitle": "Consultez votre boîte de réception",
         "sentDetail": "Un lien vous a été envoyé à {email}. Ouvrez-le sur cet appareil pour terminer la création de votre compte."
@@ -740,7 +443,7 @@
     },
     "password": {
       "title": "Choisissez votre mot de passe",
-      "lead": "Vous l'utiliserez avec votre adresse email pour vous connecter.",
+      "lead": "Vous l'utiliserez avec votre adresse e-mail pour vous connecter.",
       "onlySignsIn": "Ce mot de passe sert seulement à vous connecter. Vos données se déverrouillent à part, avec leur propre secret qui ne quitte jamais votre appareil.",
       "password": "Mot de passe",
       "hint": "Au moins 8 caractères.",
@@ -752,5 +455,15 @@
   },
   "requireAuth": {
     "configMissing": "Configuration manquante"
+  },
+  "securityKey": {
+    "title": "Ajouter une clé de sécurité ou une passkey",
+    "description": "Utilisez une clé physique comme une YubiKey, ou une passkey gardée par votre téléphone, votre ordinateur ou votre gestionnaire de mots de passe. Votre navigateur vous demande de confirmer.",
+    "name": "Nom",
+    "nameHint": "Pour la distinguer de vos autres seconds facteurs, par exemple « YubiKey » ou « Ordinateur du travail ».",
+    "unsupported": "Ce navigateur ne peut pas utiliser de clé de sécurité ni de passkey.",
+    "cancel": "Annuler",
+    "add": "Ajouter",
+    "added": "Clé de sécurité ou passkey ajoutée"
   }
 }

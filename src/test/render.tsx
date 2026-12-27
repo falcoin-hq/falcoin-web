@@ -1,18 +1,15 @@
 /*
- * Renders a component under a fake AuthContext, signed in as a member unless
+ * Renders a component under a fake AuthContext, signed in unless
  * the test says otherwise.
  */
-import * as React from "react";
-import { render } from "@testing-library/react";
 import type { Session } from "@supabase/supabase-js";
+import { render } from "@testing-library/react";
+import type * as React from "react";
 import { vi } from "vitest";
 
-import {
-  AuthContext,
-  type AuthContextValue,
-} from "@/components/auth/auth-provider";
-import { LocaleContext } from "@/i18n/locale-provider";
+import { LocaleContext } from "@/i18n/locale-context";
 import type { Locale } from "@/i18n/locales";
+import { AuthContext, type AuthContextValue } from "@/lib/auth-context";
 import { profile } from "@/test/fixtures";
 import { IntlWrapper } from "@/test/intl";
 
@@ -41,16 +38,14 @@ export function authValue(
   return {
     failure: null,
     dismissFailure: vi.fn(),
-    loading: false,
+    isLoading: false,
     session: current,
     user: current.user,
     profile: profile(),
-    role: "member",
     configError: null,
-    isSuperadmin: false,
-    passwordRecovery: false,
+    isPasswordRecovery: false,
     endPasswordRecovery: vi.fn(),
-    mfaChallengeRequired: false,
+    isMfaChallengeRequired: false,
     refreshProfile: vi.fn(),
     signOut: vi.fn(async () => undefined),
     ...overrides,
@@ -59,15 +54,17 @@ export function authValue(
 
 export const setLocale = vi.fn();
 
+type ProvidersProps = {
+  auth: AuthContextValue;
+  locale?: Locale;
+  children: React.ReactNode;
+};
+
 export function Providers({
   auth,
   locale = "en",
   children,
-}: {
-  auth: AuthContextValue;
-  locale?: Locale;
-  children: React.ReactNode;
-}) {
+}: ProvidersProps): React.JSX.Element {
   return (
     <AuthContext.Provider value={auth}>
       <LocaleContext.Provider value={{ locale, setLocale }}>
@@ -77,25 +74,23 @@ export function Providers({
   );
 }
 
+function renderWrapped(
+  ui: React.ReactElement,
+  wrapper: (props: { children: React.ReactNode }) => React.JSX.Element,
+) {
+  return render(ui, { wrapper });
+}
+
 export function renderWithAuth(
   ui: React.ReactElement,
   overrides: Partial<AuthContextValue> = {},
   locale: Locale = "en",
-) {
+): ReturnType<typeof renderWrapped> & { auth: AuthContextValue } {
   const value = authValue(overrides);
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <Providers auth={value} locale={locale}>
       {children}
     </Providers>
   );
-  return { auth: value, ...render(ui, { wrapper }) };
-}
-
-export function renderWithIntl(ui: React.ReactElement, locale: Locale = "en") {
-  const wrapper = ({ children }: { children: React.ReactNode }) => (
-    <LocaleContext.Provider value={{ locale, setLocale }}>
-      <IntlWrapper locale={locale}>{children}</IntlWrapper>
-    </LocaleContext.Provider>
-  );
-  return render(ui, { wrapper });
+  return { auth: value, ...renderWrapped(ui, wrapper) };
 }

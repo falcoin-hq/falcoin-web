@@ -1,16 +1,14 @@
-"use client";
+import type * as React from "react";
 
-import * as React from "react";
-
-import { OfferTwoFactor } from "@/components/auth/offer-two-factor";
-import { RequireAuth } from "@/components/auth/require-auth";
 import { AppShell } from "@/components/layout/app-shell";
+import { RequireAuth } from "@/features/auth/components/require-auth";
+import { OfferTwoFactor } from "@/features/settings/components/offer-two-factor";
 
-export default function BackOfficeLayout({
+export type SignedInLayoutProps = { children: React.ReactNode };
+
+export default function SignedInLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: SignedInLayoutProps): React.JSX.Element {
   return (
     <RequireAuth>
       <OfferTwoFactor />

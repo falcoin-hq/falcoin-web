@@ -18,10 +18,41 @@ describe("describeError", () => {
     ["over_request_rate_limit", "tooManyRequests"],
     ["web3_signature_invalid", "walletRefused"],
     ["mfa_verification_failed", "codeRefused"],
+    ["request.methodNotAllowed", "requestRefused"],
+    ["request.malformedBody", "requestRefused"],
+    ["request.invalidParameters", "requestRefused"],
+    ["auth.missingAuthorization", "sessionExpired"],
+    ["auth.invalidSession", "sessionExpired"],
+    ["users.notFound", "accountNotFound"],
+    ["users.usernameMismatch", "usernameMismatch"],
+    ["users.superadminProtected", "accountProtected"],
+    ["server.notConfigured", "serviceNotConfigured"],
+    ["server.failed", "serviceFailed"],
+    ["mfa_factor_name_conflict", "factorNameTaken"],
+    ["too_many_enrolled_mfa_factors", "tooManyFactors"],
+    ["mfa_challenge_expired", "challengeExpired"],
+    ["mfa_webauthn_enroll_not_enabled", "securityKeysUnavailable"],
+    ["mfa_webauthn_verify_not_enabled", "securityKeysUnavailable"],
+    ["ERROR_CEREMONY_ABORTED", "securityKeyCancelled"],
+    ["ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY", "securityKeyCancelled"],
+    ["ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED", "securityKeyAlreadyAdded"],
+    ["ERROR_INVALID_DOMAIN", "securityKeyWrongAddress"],
+    ["ERROR_INVALID_RP_ID", "securityKeyWrongAddress"],
   ])("maps %s to the %s message", (code, key) => {
     expect(describeError({ code, message: "server words" })).toEqual({
       key,
       code,
+    });
+  });
+
+  it("keeps the code of a function refusal it does not know, for support", () => {
+    expect(describeError({ code: "users.somethingNew" })).toEqual({
+      key: "unknownCode",
+      code: "users.somethingNew",
+    });
+    expect(describeError({ code: "http.502" })).toEqual({
+      key: "unknownCode",
+      code: "http.502",
     });
   });
 
@@ -33,13 +64,6 @@ describe("describeError", () => {
           'duplicate key value violates unique constraint "profiles_username_unique_idx"',
       }).key,
     ).toBe("usernameTaken");
-    expect(
-      describeError({
-        code: "23505",
-        message:
-          'duplicate key value violates unique constraint "addresses_account_id_network_code_address_key"',
-      }).key,
-    ).toBe("addressAlreadyOnAccount");
   });
 
   it("keeps the general wording for any other duplicate", () => {

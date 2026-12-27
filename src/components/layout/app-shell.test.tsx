@@ -4,27 +4,30 @@ import { describe, expect, it, vi } from "vitest";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { profile } from "@/test/fixtures";
+import { frMessage } from "@/test/intl";
 import { pathname } from "@/test/navigation";
 import { renderWithAuth, session, setLocale } from "@/test/render";
-import { frMessage } from "@/test/intl";
 
 vi.mock(
   "next/navigation",
   async () => (await import("@/test/navigation")).navigationModule,
 );
 
-const sidebar = (name = "Main") =>
-  screen.getAllByRole("navigation", { name })[1];
+function sidebar(name = "Main"): HTMLElement {
+  const [, side] = screen.getAllByRole("navigation", { name });
+  if (!side) throw new Error("No sidebar");
+  return side;
+}
 
 describe("the app shell", () => {
-  it("offers a member their own pages and nothing else", () => {
+  it("offers the signed-in person their own pages and nothing else", () => {
     renderWithAuth(<AppShell>content</AppShell>);
 
     expect(
       within(sidebar())
         .getAllByRole("link")
         .map((link) => link.textContent),
-    ).toEqual(["Home", "Accounts", "Addresses", "Transactions"]);
+    ).toEqual(["Home"]);
     expect(screen.getByText("content")).toBeInTheDocument();
   });
 
@@ -35,37 +38,34 @@ describe("the app shell", () => {
       within(sidebar(frMessage("layout.mainNavigation")))
         .getAllByRole("link")
         .map((link) => link.textContent),
-    ).toEqual(
-      ["home", "accounts", "addresses", "transactions"].map((key) =>
-        frMessage(`layout.nav.${key}`),
-      ),
-    );
+    ).toEqual([frMessage("layout.nav.home")]);
   });
 
-  it("marks the page being shown", () => {
-    pathname.current = "/accounts/view";
-    renderWithAuth(<AppShell>content</AppShell>);
-
+  it("marks the page being shown, and only that one", () => {
+    pathname.current = "/home";
+    const { unmount } = renderWithAuth(<AppShell>content</AppShell>);
     expect(
-      within(sidebar()).getByRole("link", { name: "Accounts" }),
+      within(sidebar()).getByRole("link", { name: "Home" }),
     ).toHaveAttribute("aria-current", "page");
+    unmount();
+
+    pathname.current = "/settings/";
+    renderWithAuth(<AppShell>content</AppShell>);
     expect(
       within(sidebar()).getByRole("link", { name: "Home" }),
     ).not.toHaveAttribute("aria-current");
   });
 
-  it("names the account by its username and its role", () => {
+  it("names the account by its username, without any role", () => {
     renderWithAuth(<AppShell>content</AppShell>);
 
     const menu = screen.getByRole("button", { name: "Account menu" });
-    expect(menu).toHaveTextContent("WittyFalcon4821");
-    expect(menu).toHaveTextContent("Member");
+    expect(menu).toHaveTextContent(/^WittyFalcon4821$/);
   });
 
   it("falls back on the email, then on a generic name, before the profile loads", () => {
     const { unmount } = renderWithAuth(<AppShell>content</AppShell>, {
       profile: null,
-      role: null,
     });
     expect(
       screen.getByRole("button", { name: "Account menu" }),
@@ -74,7 +74,6 @@ describe("the app shell", () => {
 
     renderWithAuth(<AppShell>content</AppShell>, {
       profile: null,
-      role: null,
       session: null,
       user: null,
     });

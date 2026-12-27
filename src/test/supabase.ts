@@ -31,7 +31,7 @@ const EMPTY: Result = { data: null, error: null };
 
 const tableResponders = new Map<string, Responder>();
 
-export const queries: Query[] = [];
+const queries: Query[] = [];
 
 export function respond(table: string, answer: Result | Responder): void {
   tableResponders.set(
@@ -108,6 +108,7 @@ function createAuth() {
       enroll: answered(),
       challengeAndVerify: answered(),
       unenroll: answered(),
+      webauthn: { register: answered(), authenticate: answered() },
     },
   };
 }
@@ -120,7 +121,7 @@ export const fakeSupabase = {
 };
 
 export const supabaseModule = {
-  getSupabase: () => fakeSupabase,
+  getSupabase: (): typeof fakeSupabase => fakeSupabase,
   isSupabaseConfigured: vi.fn(() => true),
 };
 

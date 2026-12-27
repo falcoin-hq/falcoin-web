@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { clearCountryCache, detectCountry, parseTrace } from "@/lib/country";
+import { detectCountry, parseTrace } from "@/lib/country";
 
 const TRACE = [
   "fl=123abc",
@@ -16,7 +16,6 @@ const TRACE = [
 
 beforeEach(() => {
   window.localStorage.clear();
-  clearCountryCache();
 });
 
 afterEach(() => {

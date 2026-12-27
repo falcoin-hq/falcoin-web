@@ -1,0 +1,12 @@
+[
+  {
+    "package": "caniuse-lite",
+    "license": "CC-BY-4.0",
+    "reason": "Browser support data, not code: read by browserslist and Next.js at build time to pick the output targets. None of it reaches the files served to the browser."
+  },
+  {
+    "package": "@img/sharp-libvips-*",
+    "license": "LGPL-3.0-or-later",
+    "reason": "The native libvips binary of sharp, an optional dependency of next used for image optimization. The static export turns image optimization off (images.unoptimized), so it never runs, and nothing of it is shipped in out/. The name ends with the platform, hence the wildcard."
+  }
+]

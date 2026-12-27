@@ -1,0 +1,15 @@
+rules:
+  - id: no-next-script
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      next/script is not used here. An inline script is blocked by the
+      Content Security Policy once the first page has loaded, since its hash
+      is not in that page's policy, and third-party scripts are not allowed.
+      Ship the code as a module instead.
+    pattern-either:
+      - pattern: import $NAME from "next/script"
+      - pattern: import { ... } from "next/script"
+      - pattern: import * as $NAME from "next/script"
+      - pattern: import("next/script")
+      - pattern: require("next/script")

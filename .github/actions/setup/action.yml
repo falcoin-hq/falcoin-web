@@ -1,0 +1,18 @@
+name: Set up Node.js and pnpm
+description: >-
+  Installs the Node.js version of .nvmrc and the pnpm version of the
+  packageManager field, then the locked dependencies without their install
+  scripts. No cache.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        package-manager-cache: false
+    - name: Enable the pinned pnpm
+      shell: bash
+      run: corepack enable && pnpm --version
+    - name: Install the locked dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile --ignore-scripts

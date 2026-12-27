@@ -1,0 +1,18 @@
+rules:
+  - id: no-console-in-workers
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      Workers never log: what they handle is decrypted data or a request to an
+      exchange, and a log line could carry it. Return an error to the caller
+      instead.
+    paths:
+      include:
+        - "src/workers/"
+        - "worker/"
+        - "workers/"
+        - "proxy/"
+        - "*worker.ts"
+        - "*worker.js"
+        - "*worker.mjs"
+    pattern: console.$METHOD(...)
