@@ -9,7 +9,7 @@
     "usernameCharacters": "Lettres, chiffres et tiret bas uniquement",
     "passwordTooShort": "Au moins 8 caractères",
     "passwordTooLong": "Trop long (72 caractères maximum)",
-    "emailInvalid": "Saisissez une adresse email valide",
+    "emailInvalid": "Saisissez une adresse e-mail valide",
     "passwordRequired": "Saisissez votre mot de passe",
     "passwordsDiffer": "Les deux mots de passe ne correspondent pas",
     "currencyRequired": "Choisissez une devise"
@@ -21,14 +21,14 @@
     "stillReferenced": "Cet enregistrement est encore utilisé ailleurs.",
     "notAllowed": "L'une des valeurs n'est pas autorisée.",
     "sessionExpired": "Votre session a expiré. Reconnectez-vous.",
-    "invalidCredentials": "Email ou mot de passe incorrect.",
-    "emailNotConfirmed": "Confirmez d'abord votre adresse email : le lien est dans votre boîte de réception.",
+    "invalidCredentials": "E-mail ou mot de passe incorrect.",
+    "emailNotConfirmed": "Confirmez d'abord votre adresse e-mail : le lien est dans votre boîte de réception.",
     "userBanned": "Ce compte a été bloqué.",
-    "emailExists": "Un compte existe déjà pour cette adresse email.",
+    "emailExists": "Un compte existe déjà pour cette adresse e-mail.",
     "weakPassword": "Choisissez un mot de passe plus solide.",
-    "tooManyEmails": "Trop d'emails envoyés. Attendez une minute avant de réessayer.",
+    "tooManyEmails": "Trop d'e-mails envoyés. Attendez une minute avant de réessayer.",
     "tooManyRequests": "Trop de tentatives. Attendez une minute avant de réessayer.",
-    "walletRefused": "La signature de votre wallet n'a pas été acceptée. Réessayez.",
+    "walletRefused": "La signature de votre portefeuille n'a pas été acceptée. Réessayez.",
     "codeRefused": "Ce code n'a pas été accepté.",
     "network": "Le service est injoignable. Vérifiez votre connexion et réessayez.",
     "unknownCode": "Une erreur est survenue (code {code}). Réessayez, et prévenez-nous si elle persiste.",
@@ -41,7 +41,7 @@
       "signOut": "La déconnexion a échoué"
     },
     "signIn": "La connexion a échoué",
-    "sendEmail": "Impossible d'envoyer l'email",
+    "sendEmail": "Impossible d'envoyer l'e-mail",
     "setPassword": "Impossible de définir le nouveau mot de passe",
     "startTwoFactor": "Impossible de démarrer la configuration",
     "savePreferences": "Impossible d'enregistrer les préférences",
@@ -60,13 +60,13 @@
       "continue": "Continuer avec Google"
     },
     "wallet": {
-      "continue": "Continuer avec un wallet",
-      "confirmInWallet": "Confirmez dans votre wallet…",
+      "continue": "Continuer avec un portefeuille",
+      "confirmInWallet": "Confirmez dans votre portefeuille…",
       "statement": "Connexion à Falcoin. Cette demande ne déclenche aucune transaction sur la blockchain et ne coûte aucun frais.",
-      "choose": "Choisissez un wallet",
-      "noneTitle": "Aucun wallet trouvé dans ce navigateur",
-      "noneDetail": "Se connecter avec un wallet nécessite une extension de wallet Ethereum, comme MetaMask ou Rabby. Installez-en une, puis réessayez.",
-      "findOne": "Trouver un wallet",
+      "choose": "Choisissez un portefeuille",
+      "noneTitle": "Aucun portefeuille trouvé dans ce navigateur",
+      "noneDetail": "Se connecter avec un portefeuille nécessite une extension de portefeuille Ethereum, comme MetaMask ou Rabby. Installez-en une, puis réessayez.",
+      "findOne": "Trouver un portefeuille",
       "searchAgain": "Chercher à nouveau"
     },
     "methods": {
@@ -74,23 +74,23 @@
         "name": "Google"
       },
       "web3": {
-        "name": "Wallet"
+        "name": "Portefeuille"
       },
       "email": {
-        "name": "Email"
+        "name": "E-mail"
       }
     }
   },
   "login": {
     "title": "Falcoin",
     "description": "Connectez-vous pour continuer.",
-    "forgotDescription": "Nous vous enverrons par email un lien pour définir un nouveau mot de passe.",
+    "forgotDescription": "Nous vous enverrons par e-mail un lien pour définir un nouveau mot de passe.",
     "configMissing": "Il manque sa configuration à cette version.",
     "lastUsed": "Utilisé la dernière fois",
     "or": "ou",
     "noAccount": "Pas encore de compte ?",
     "createOne": "Créez-en un",
-    "email": "Email",
+    "email": "Adresse e-mail",
     "password": "Mot de passe",
     "signIn": "Se connecter",
     "forgotPassword": "Mot de passe oublié ?",
@@ -124,7 +124,7 @@
       },
       "otp_expired": {
         "title": "Ce lien a expiré",
-        "detail": "Les liens envoyés par email ont une courte durée de vie. Demandez-en un nouveau."
+        "detail": "Les liens envoyés par e-mail ont une courte durée de vie. Demandez-en un nouveau."
       },
       "other": {
         "title": "La connexion a échoué",
@@ -165,8 +165,8 @@
     "mainNavigation": "Principal",
     "roles": {
       "member": "Membre",
-      "admin": "Admin",
-      "superadmin": "Superadmin"
+      "admin": "Administrateur",
+      "superadmin": "Super-administrateur"
     },
     "nav": {
       "home": "Accueil"
@@ -197,7 +197,7 @@
     "description": "Votre compte reste ouvert et vous pouvez continuer à vous connecter. Ce qu'il sait de vous est effacé :",
     "signInTrace": "Où et comment vous vous êtes connecté pour la dernière fois : appareil, navigateur, adresse IP et pays.",
     "providerData": "Ce que votre méthode de connexion a envoyé à votre sujet.",
-    "kept": "Deux choses restent : votre nom d'utilisateur, pour que l'application puisse encore vous désigner (modifiez-le ci-dessus s'il en dit trop), et votre moyen de connexion, comme votre adresse email ou votre wallet.",
+    "kept": "Deux choses restent : votre nom d'utilisateur, pour que l'application puisse encore vous désigner (modifiez-le ci-dessus s'il en dit trop), et votre moyen de connexion, comme votre adresse e-mail ou votre portefeuille.",
     "cancel": "Annuler",
     "confirm": "Effacer mes données",
     "erased": "Vos données ont été effacées",
@@ -226,7 +226,7 @@
       "title": "Votre compte",
       "description": "Comment Falcoin vous connaît.",
       "username": "Nom d'utilisateur",
-      "email": "Email",
+      "email": "Adresse e-mail",
       "since": "Membre depuis"
     },
     "start": {
@@ -241,13 +241,13 @@
     "description": "Votre compte, votre façon de vous connecter, et ce qui se passe si vous partez.",
     "profile": {
       "title": "Profil",
-      "description": "Votre nom d'utilisateur est la façon dont l'application vous désigne. Votre adresse email ou votre wallet dépend de votre méthode de connexion.",
+      "description": "Votre nom d'utilisateur est la façon dont l'application vous désigne. Votre adresse e-mail ou votre portefeuille dépend de votre méthode de connexion.",
       "save": "Enregistrer",
       "updated": "Profil mis à jour"
     },
     "language": {
       "title": "Langue",
-      "description": "La langue de l'application et des emails que nous vous envoyons."
+      "description": "La langue de l'application et des e-mails que nous vous envoyons."
     },
     "security": {
       "title": "Double authentification",
@@ -271,9 +271,9 @@
     "facts": {
       "title": "Compte",
       "description": "Des faits, pas des réglages.",
-      "email": "Email",
+      "email": "Adresse e-mail",
       "since": "Membre depuis",
-      "emailConfirmed": "Email confirmé",
+      "emailConfirmed": "E-mail confirmé",
       "notYet": "Pas encore",
       "lastSignIn": "Dernière connexion",
       "methods": "Méthodes de connexion"
@@ -361,7 +361,7 @@
         "privacyHint": "Laisser le moins possible sur qui vous êtes."
       },
       "wallet": {
-        "question": "Utilisez-vous déjà un wallet crypto, comme MetaMask ou Rabby ?",
+        "question": "Utilisez-vous déjà un portefeuille crypto, comme MetaMask ou Rabby ?",
         "yes": "Oui",
         "yesHint": "Une extension de navigateur ou une application sur cet appareil.",
         "no": "Non",
@@ -378,15 +378,15 @@
       "suggested": "Suggéré pour vous",
       "google": {
         "description": "Connectez-vous avec votre compte Google, en un clic.",
-        "privacy": "Google apprend que vous utilisez Falcoin. Nous recevons votre adresse email, et supprimons votre nom et votre photo."
+        "privacy": "Google apprend que vous utilisez Falcoin. Nous recevons votre adresse e-mail, et supprimons votre nom et votre photo."
       },
       "web3": {
-        "description": "Connectez-vous en signant un message avec un wallet Ethereum. Aucun email nécessaire.",
-        "privacy": "L'adresse de votre wallet est liée à votre compte, et son contenu est public sur la blockchain : utilisez un wallet dédié à Falcoin."
+        "description": "Connectez-vous en signant un message avec un portefeuille Ethereum. Aucun e-mail nécessaire.",
+        "privacy": "L'adresse de votre portefeuille est liée à votre compte, et son contenu est public sur la blockchain : utilisez un portefeuille dédié à Falcoin."
       },
       "email": {
-        "description": "Nous vous envoyons par email un lien pour créer votre compte, puis vous choisissez un mot de passe.",
-        "privacy": "Nous connaissons votre adresse email. Utilisez un alias, comme Masquer mon adresse e-mail, Firefox Relay ou SimpleLogin, pour garder la vraie pour vous."
+        "description": "Nous vous envoyons par e-mail un lien pour créer votre compte, puis vous choisissez un mot de passe.",
+        "privacy": "Nous connaissons votre adresse e-mail. Utilisez un alias, comme Masquer mon adresse e-mail, Firefox Relay ou SimpleLogin, pour garder la vraie pour vous."
       }
     },
     "finish": {
@@ -395,15 +395,15 @@
         "lead": "Google vous demande quel compte utiliser, puis vous ramène ici, connecté."
       },
       "web3": {
-        "title": "Connectez-vous avec votre wallet",
-        "lead": "Votre wallet vous demande de signer un message. Ce n'est pas une transaction, et cela ne coûte rien.",
-        "dedicated": "Utilisez un wallet dédié à Falcoin, jamais votre wallet principal : tout ce qu'une adresse contient et a fait est public, et deviendrait lié à votre compte."
+        "title": "Connectez-vous avec votre portefeuille",
+        "lead": "Votre portefeuille vous demande de signer un message. Ce n'est pas une transaction, et cela ne coûte rien.",
+        "dedicated": "Utilisez un portefeuille dédié à Falcoin, jamais votre portefeuille principal : tout ce qu'une adresse contient et a fait est public, et deviendrait lié à votre compte."
       },
       "email": {
-        "title": "Votre adresse email",
+        "title": "Votre adresse e-mail",
         "lead": "Nous vous envoyons un lien pour créer votre compte. Ensuite, vous choisissez votre mot de passe.",
-        "alias": "Astuce : un alias email créé uniquement pour Falcoin tient votre vraie adresse à l'écart de toute liste d'utilisateurs crypto.",
-        "label": "Email",
+        "alias": "Astuce : un alias e-mail créé uniquement pour Falcoin tient votre vraie adresse à l'écart de toute liste d'utilisateurs crypto.",
+        "label": "Adresse e-mail",
         "send": "M'envoyer le lien",
         "sentTitle": "Consultez votre boîte de réception",
         "sentDetail": "Un lien vous a été envoyé à {email}. Ouvrez-le sur cet appareil pour terminer la création de votre compte."
@@ -411,7 +411,7 @@
     },
     "password": {
       "title": "Choisissez votre mot de passe",
-      "lead": "Vous l'utiliserez avec votre adresse email pour vous connecter.",
+      "lead": "Vous l'utiliserez avec votre adresse e-mail pour vous connecter.",
       "onlySignsIn": "Ce mot de passe sert seulement à vous connecter. Vos données se déverrouillent à part, avec leur propre secret qui ne quitte jamais votre appareil.",
       "password": "Mot de passe",
       "hint": "Au moins 8 caractères.",

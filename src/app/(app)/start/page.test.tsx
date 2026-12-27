@@ -200,10 +200,13 @@ describe("the sign-up funnel", () => {
     await click(frMessage("start.welcome.next"));
     await click(frMessage("start.how.next"));
     await click(frMessage("start.questions.next"));
-    await click(/^Email/);
+    await click(new RegExp(`^${frMessage("auth.methods.email.name")}`));
 
-    expect(screen.getByText(/alias email/)).toBeInTheDocument();
-    await userEvent.type(screen.getByLabelText("Email"), " ada@example.test ");
+    expect(screen.getByText(/alias e-mail/)).toBeInTheDocument();
+    await userEvent.type(
+      screen.getByLabelText(frMessage("start.finish.email.label")),
+      " ada@example.test ",
+    );
     await click(frMessage("start.finish.email.send"));
 
     expect(await screen.findByRole("status")).toHaveTextContent(

@@ -77,15 +77,18 @@ the trailing slash the static export serves (`https://<domain>/login/`).
 | `pnpm run test:coverage` | Unit tests with coverage, failing below full coverage |
 | `pnpm run lint` | ESLint, including the comment rule below |
 | `pnpm run typecheck` | `tsc --noEmit` |
+| `pnpm run check:french` | Fails on French text outside the French messages and docs |
+| `pnpm run check:messages` | Checks the message files, see below |
 | `pnpm run format` | Prettier over the repository (`format:check` only reports) |
 | `pnpm run build` | Static export into `out/`, then `out/version.json` |
 | `pnpm run bundle` | Format check, lint, types, coverage and build, in that order |
 | `pnpm run preview` | Builds, then serves `out/` through wrangler on port 8787 |
 
 `pnpm run bundle` is the gate before pushing: it stops at the first problem.
-The Git hooks installed by lefthook run most of it for you — gitleaks,
-Prettier, ESLint, the type check and the tests on every commit, commitlint on
-the message, and coverage plus the build before a push.
+The Git hooks installed by lefthook run most of it for you, one after the
+other — gitleaks, ESLint with its fixes, Prettier, the French and message
+checks and the tests on every commit, commitlint on the message, and the type
+check, coverage and the build before a push.
 
 ## What the app does
 
@@ -98,6 +101,17 @@ the message, and coverage plus the build before a push.
 - **Your own data**: `/settings` offers to erase your data — sign-in trace and
   what sign-in providers sent — while keeping the account, or to delete the
   account outright after typing its username.
+
+## Messages
+
+Every user-facing string lives in `messages/en.json` and `messages/fr.json`.
+`pnpm run check:messages` (`scripts/check-messages.mjs`) fails unless both files
+hold the same keys, no message is empty or blank, every message is valid ICU
+with the same arguments and tags in both languages, and no French message is
+identical to its English one. A message with nothing to translate (digits,
+punctuation, an address) passes; a word that really is the same in French, such
+as a brand name, is listed in `messages/identical.json`, and that list has to
+stay exact.
 
 ## New-version banner
 
