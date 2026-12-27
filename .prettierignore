@@ -8,3 +8,6 @@ coverage/
 .wrangler/
 *.md
 *-local.yml
+test-results/
+playwright-report/
+blob-report/
