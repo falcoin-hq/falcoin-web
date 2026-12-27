@@ -54,8 +54,8 @@ You can access, correct and delete your data, object to its processing, and ask
 for a copy, by writing to [privacy@falcoin.app](mailto:privacy@falcoin.app).
 From your settings, you can at any time:
 
-- **erase your data**: your sign-in trace (IP, User-Agent, country) and your
-  tracked accounts are deleted, and your account is kept;
+- **erase your data**: your sign-in trace (IP, User-Agent, country) and what
+  your sign-in method sent about you are deleted, and your account is kept;
 - **delete your account**: everything attached to it is deleted.
 
 You can also lodge a complaint with your data protection authority (in France,

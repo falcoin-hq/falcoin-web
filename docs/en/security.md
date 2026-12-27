@@ -61,6 +61,8 @@ Falcoin.
 
 ## Recommendations
 
+- **Turn on a second factor** in your settings, preferably a security key or a
+  passkey: unlike a code, it cannot be phished.
 - **To hide where you connect from**, use a VPN: it replaces your IP address
   and your country.
 - **To hide what you connect with**, use a browser extension that changes your
