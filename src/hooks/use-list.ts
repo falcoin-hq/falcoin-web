@@ -1,52 +1,58 @@
+/*
+ * A list read once on mount and on demand, in one of three explicit states:
+ * isLoading, failed, or loaded (possibly empty).
+ */
 "use client";
 
 import * as React from "react";
 
 type ListState<Row> = {
   rows: Row[];
-  loading: boolean;
+  isLoading: boolean;
   error: unknown;
 };
 
-export function useList<Row>(
-  load: () => Promise<Row[]>,
-): ListState<Row> & { refresh: () => Promise<void> } {
+export type ListResult<Row> = ListState<Row> & {
+  refresh: () => Promise<void>;
+};
+
+function failedList<Row>(cause: unknown): ListState<Row> {
+  console.error("[app] list query failed:", cause);
+  return { rows: [], isLoading: false, error: cause };
+}
+
+export function useList<Row>(load: () => Promise<Row[]>): ListResult<Row> {
   const [state, setState] = React.useState<ListState<Row>>({
     rows: [],
-    loading: true,
+    isLoading: true,
     error: null,
   });
 
-  const failed = React.useCallback((cause: unknown): ListState<Row> => {
-    console.error("[app] list query failed:", cause);
-    return { rows: [], loading: false, error: cause };
-  }, []);
-
   React.useEffect(() => {
-    let active = true;
+    let isActive = true;
 
     load().then(
       (rows) => {
-        if (active) setState({ rows, loading: false, error: null });
+        if (isActive) setState({ rows, isLoading: false, error: null });
       },
       (cause: unknown) => {
-        if (active) setState(failed(cause));
+        if (isActive) setState(failedList(cause));
       },
     );
 
     return () => {
-      active = false;
+      isActive = false;
     };
-  }, [load, failed]);
+  }, [load]);
 
   const refresh = React.useCallback(async () => {
-    setState((current) => ({ ...current, loading: true }));
+    setState((current) => ({ ...current, isLoading: true }));
     try {
-      setState({ rows: await load(), loading: false, error: null });
+      setState({ rows: await load(), isLoading: false, error: null });
     } catch (cause) {
-      setState(failed(cause));
+      setState(failedList(cause));
     }
-  }, [load, failed]);
+  }, [load]);
 
   return { ...state, refresh };
 }

@@ -71,7 +71,8 @@ describe("checkMessageFiles", () => {
   });
 
   it("reports missing and extra keys", () => {
-    const { link: _link, ...rest } = FR;
+    const rest = { ...FR };
+    delete rest.link;
     expect(check({ ...rest, extra: "Encore" })).toEqual([
       "fr: link is missing",
       "fr: extra is not in en",

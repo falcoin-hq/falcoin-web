@@ -4,17 +4,20 @@ import { describe, expect, it, vi } from "vitest";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { profile } from "@/test/fixtures";
+import { frMessage } from "@/test/intl";
 import { pathname } from "@/test/navigation";
 import { renderWithAuth, session, setLocale } from "@/test/render";
-import { frMessage } from "@/test/intl";
 
 vi.mock(
   "next/navigation",
   async () => (await import("@/test/navigation")).navigationModule,
 );
 
-const sidebar = (name = "Main") =>
-  screen.getAllByRole("navigation", { name })[1];
+function sidebar(name = "Main"): HTMLElement {
+  const [, side] = screen.getAllByRole("navigation", { name });
+  if (!side) throw new Error("No sidebar");
+  return side;
+}
 
 describe("the app shell", () => {
   it("offers a member their own pages and nothing else", () => {

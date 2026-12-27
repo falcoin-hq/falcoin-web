@@ -2,15 +2,16 @@
 
 import { RefreshCwIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import type * as React from "react";
 
-import { useNewVersion } from "@/hooks/use-new-version";
 import { Button } from "@/components/ui/button";
+import { useNewVersion } from "@/hooks/use-new-version";
 
-export function NewVersionBanner() {
+export function NewVersionBanner(): React.JSX.Element | null {
   const t = useTranslations("layout.newVersion");
-  const available = useNewVersion();
+  const isAvailable = useNewVersion();
 
-  if (!available) return null;
+  if (!isAvailable) return null;
 
   return (
     <div

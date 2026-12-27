@@ -1,27 +1,25 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono as GeistMono } from "next/font/google";
+import type * as React from "react";
 
 import { LocalEnvironmentOutline } from "@/components/layout/local-environment-outline";
 import { Toaster } from "@/components/ui/sonner";
-
-import "@/app/globals.css";
 
 const sans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const mono = Geist_Mono({
+const mono = GeistMono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
-export function Document({
-  lang,
-  children,
-}: {
+export type DocumentProps = {
   lang: string;
   children: React.ReactNode;
-}) {
+};
+
+export function Document({ lang, children }: DocumentProps): React.JSX.Element {
   return (
     <html
       lang={lang}

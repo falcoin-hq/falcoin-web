@@ -8,17 +8,18 @@
 "use client";
 
 import * as React from "react";
+import { z } from "zod";
 
 const DEFAULT_POLL_MS = 10 * 60_000;
 
-type VersionPayload = { buildId: string };
+const versionSchema = z.object({ buildId: z.string() });
 
 async function fetchBuildId(): Promise<string | null> {
   try {
     const response = await fetch("/version.json", { cache: "no-store" });
     if (!response.ok) return null;
-    const payload = (await response.json()) as VersionPayload;
-    return typeof payload.buildId === "string" ? payload.buildId : null;
+    const version = versionSchema.safeParse(await response.json());
+    return version.success ? version.data.buildId : null;
   } catch {
     return null;
   }
@@ -26,7 +27,7 @@ async function fetchBuildId(): Promise<string | null> {
 
 export function useNewVersion(pollMs = DEFAULT_POLL_MS): boolean {
   const baseline = React.useRef<string | null>(null);
-  const [available, setAvailable] = React.useState(false);
+  const [isAvailable, setIsAvailable] = React.useState(false);
 
   const check = React.useCallback(async () => {
     const buildId = await fetchBuildId();
@@ -35,7 +36,7 @@ export function useNewVersion(pollMs = DEFAULT_POLL_MS): boolean {
     if (!baseline.current) {
       baseline.current = buildId;
     } else if (buildId !== baseline.current) {
-      setAvailable(true);
+      setIsAvailable(true);
     }
   }, []);
 
@@ -48,16 +49,16 @@ export function useNewVersion(pollMs = DEFAULT_POLL_MS): boolean {
       if (document.visibilityState === "visible") void check();
     }, pollMs);
 
-    function onVisible() {
+    function handleVisibilityChange(): void {
       if (document.visibilityState === "visible") void check();
     }
-    document.addEventListener("visibilitychange", onVisible);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       clearInterval(interval);
-      document.removeEventListener("visibilitychange", onVisible);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [check, pollMs]);
 
-  return available;
+  return isAvailable;
 }

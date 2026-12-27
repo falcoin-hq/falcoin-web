@@ -7,10 +7,7 @@ import {
   getAuthCallbackError,
   isPasswordRecoveryCallback,
 } from "@/lib/auth-callback";
-import {
-  readLastAuthMethod,
-  writeLastAuthMethod,
-} from "@/lib/auth/last-method";
+import { readStoredValue, storeValue } from "@/lib/browser-storage";
 import { detectCountry } from "@/lib/country";
 import { isLocalEnvironment } from "@/lib/environment";
 
@@ -24,9 +21,9 @@ describe("modules imported while prerendering, where there is no window", () => 
     expect(isLocalEnvironment()).toBe(false);
   });
 
-  it("remembers no sign-in method, and stores none", () => {
-    writeLastAuthMethod("google");
-    expect(readLastAuthMethod()).toBeNull();
+  it("stores nothing, and reads nothing back", () => {
+    storeValue("app.locale", "fr");
+    expect(readStoredValue("app.locale")).toBeNull();
   });
 });
 

@@ -79,9 +79,10 @@ the trailing slash the static export serves (`https://<domain>/login/`).
 | `pnpm run typecheck` | `tsc --noEmit` |
 | `pnpm run check:french` | Fails on French text outside the French messages and docs |
 | `pnpm run check:messages` | Checks the message files, see below |
+| `pnpm run check:unused` | Knip: no unused file, export or dependency |
 | `pnpm run format` | Prettier over the repository (`format:check` only reports) |
 | `pnpm run build` | Static export into `out/`, then `out/version.json` |
-| `pnpm run bundle` | Format check, lint, types, coverage and build, in that order |
+| `pnpm run bundle` | Format check, lint, French, messages, types, unused code, coverage and build, in that order |
 | `pnpm run preview` | Builds, then serves `out/` through wrangler on port 8787 |
 
 `pnpm run bundle` is the gate before pushing: it stops at the first problem.
@@ -93,7 +94,7 @@ check, coverage and the build before a push.
 ## What the app does
 
 - **Sign-in** with Google or with an email and a password, email confirmation
-  enforced. The methods offered are declared in `src/lib/auth/providers.ts`,
+  enforced. The methods offered are declared in `src/lib/auth-methods.ts`,
   and the one used last on this device is listed first.
 - **Two-factor authentication**, TOTP, optional, offered once after signing up
   and managed from `/settings`.
@@ -127,6 +128,42 @@ changes, a banner offers to reload.
 the content-hashed files under `_next/static/` as cacheable for a year. The
 poll is skipped under `next dev`, where `version.json` does not exist.
 
+## Code structure
+
+```
+src/
+  app/            routes only: each page renders one feature component
+  features/
+    auth/         sign-in, sign-up funnel, second-factor challenge, session
+    settings/     profile, language, base currency, two-factor, your data
+    home/         the signed-in home page
+    public/       the public pages under /en/ and /fr/
+  components/
+    ui/           presentation primitives (shadcn/ui on Base UI)
+    form/         form fields shared by the features
+    layout/       the app shell and the document
+  hooks/          hooks shared by the features (useAuth, useList, useRecord)
+  lib/            shared infrastructure: Supabase client, errors, second
+                  factors, profile, paths, formatting
+  i18n/           languages, messages and their providers
+  test/           test helpers and fakes
+```
+
+A feature keeps what it owns in `components/`, `hooks/` and `lib/`; its
+reads are in `lib/queries.ts` and its writes in `lib/repositories.ts`, and a
+component gets its data from a hook, never from Supabase. Dependencies go one
+way, `app` to `features` to the shared folders, and a feature never imports
+another one: what two features need lives in the shared folders.
+
+ESLint (`eslint-rules/conventions.mjs`) checks the rest on every commit: one
+component per file, named after it in kebab-case; named exports; props typed
+as `<Component>Props`; booleans named `is`, `has`, `can` or `should`; explicit
+return types; no `any`, non-null assertion or type assertion; size and
+complexity limits; sorted imports through the `@/` alias; no barrel file and
+no import cycle. TypeScript runs with `noUncheckedIndexedAccess` and
+`exactOptionalPropertyTypes`, and data crossing a boundary (a network answer,
+storage, the URL, a browser event) is parsed with zod before use.
+
 ## Conventions
 
 **Comments are a file header or nothing.** A file may open with a comment
@@ -141,8 +178,7 @@ ESLint directive comments are refused as well.
 or not, and the suite must cover all statements, branches, functions and lines.
 There are no `istanbul`, `v8` or `c8` ignore comments; when a branch cannot be
 reached, the code is changed so it no longer exists. The only files left out of
-coverage are the vendored shadcn/ui primitives, the generated database types,
-the layouts and the test helpers under `src/test/`.
+coverage are the tests themselves and the test helpers under `src/test/`.
 
 Tests are named after the behaviour they check. Pages and components are
 rendered with `renderWithAuth()` and a fake Supabase client from `src/test/`,
@@ -151,7 +187,6 @@ with.
 
 Other conventions:
 
-- Every page is a client component.
 - Roles are compared through `src/lib/roles.ts` (`hasRoleAtLeast`), never with
   a hand-written list.
 - Commits follow Conventional Commits, checked by commitlint

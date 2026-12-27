@@ -5,25 +5,25 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { LocalEnvironmentOutline } from "@/components/layout/local-environment-outline";
 
 vi.mock("@/lib/environment", () => ({
-  isLocalEnvironment: () => local,
+  isLocalEnvironment: () => isLocal,
 }));
 
-let local = false;
+let isLocal = false;
 
 afterEach(() => {
-  local = false;
+  isLocal = false;
 });
 
 describe("the local environment outline", () => {
   it("frames the viewport when the app runs on a dev machine", () => {
-    local = true;
+    isLocal = true;
     render(<LocalEnvironmentOutline />);
 
     expect(screen.getByTestId("local-environment-outline")).toBeInTheDocument();
   });
 
   it("stays away from any real environment", () => {
-    local = false;
+    isLocal = false;
     render(<LocalEnvironmentOutline />);
 
     expect(
@@ -32,7 +32,7 @@ describe("the local environment outline", () => {
   });
 
   it("never intercepts a click, being purely decorative", () => {
-    local = true;
+    isLocal = true;
     render(<LocalEnvironmentOutline />);
 
     const outline = screen.getByTestId("local-environment-outline");
@@ -41,7 +41,7 @@ describe("the local environment outline", () => {
   });
 
   it("stays hidden in the prerendered HTML, which knows no hostname", () => {
-    local = true;
+    isLocal = true;
     expect(renderToString(<LocalEnvironmentOutline />)).toBe("");
   });
 });

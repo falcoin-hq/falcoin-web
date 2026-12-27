@@ -3,7 +3,9 @@
  * on Postgres and GoTrue error codes and never on server text, which is in
  * English and names tables and constraints. The interface translates the key.
  */
-export type ErrorKey =
+import { z } from "zod";
+
+type ErrorKey =
   | "forbidden"
   | "duplicate"
   | "usernameTaken"
@@ -25,13 +27,15 @@ export type ErrorKey =
 
 export type DescribedError = { key: ErrorKey; code: string | null };
 
-type MaybeServerError = {
-  message?: unknown;
-  code?: unknown;
-  status?: unknown;
-};
+const serverErrorSchema = z
+  .object({
+    code: z.string().optional().catch(undefined),
+    message: z.string().optional().catch(undefined),
+    status: z.number().optional().catch(undefined),
+  })
+  .catch({});
 
-const KEY_OF_CODE: Record<string, ErrorKey> = {
+const KEY_OF_CODE: Partial<Record<string, ErrorKey>> = {
   "42501": "forbidden",
   "23503": "stillReferenced",
   "23514": "notAllowed",
@@ -48,7 +52,7 @@ const KEY_OF_CODE: Record<string, ErrorKey> = {
   mfa_verification_failed: "codeRefused",
 };
 
-const KEY_OF_DUPLICATE: Record<string, ErrorKey> = {
+const KEY_OF_DUPLICATE: Partial<Record<string, ErrorKey>> = {
   profiles_username_unique_idx: "usernameTaken",
 };
 
@@ -57,16 +61,16 @@ function duplicateOf(message: string | undefined): ErrorKey {
   return (constraint && KEY_OF_DUPLICATE[constraint]) || "duplicate";
 }
 
-export function describeError(error: unknown): DescribedError {
-  const candidate = (error ?? {}) as MaybeServerError;
-  const code = typeof candidate.code === "string" ? candidate.code : null;
-  const message =
-    typeof candidate.message === "string" ? candidate.message : undefined;
+function keyOfCode(code: string, message: string | undefined): ErrorKey {
+  if (code === "23505") return duplicateOf(message);
+  return KEY_OF_CODE[code] ?? "unknownCode";
+}
 
-  if (code === "23505") return { key: duplicateOf(message), code };
-  if (code && KEY_OF_CODE[code]) return { key: KEY_OF_CODE[code], code };
-  if (code) return { key: "unknownCode", code };
-  if (candidate.status === 429) return { key: "tooManyRequests", code: null };
+export function describeError(error: unknown): DescribedError {
+  const { code, message, status } = serverErrorSchema.parse(error);
+
+  if (code) return { key: keyOfCode(code, message), code };
+  if (status === 429) return { key: "tooManyRequests", code: null };
   if (error instanceof TypeError) return { key: "network", code: null };
 
   return { key: "unexpected", code: null };

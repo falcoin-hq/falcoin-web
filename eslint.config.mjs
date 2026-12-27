@@ -5,6 +5,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import i18next from "eslint-plugin-i18next";
 
 import falcoinComments from "./eslint-rules/comments.mjs";
+import { conventions } from "./eslint-rules/conventions.mjs";
 
 export default defineConfig([
   ...nextVitals,
@@ -47,6 +48,7 @@ export default defineConfig([
       ],
     },
   },
+  ...conventions,
   comments.recommended,
   {
     rules: { "@eslint-community/eslint-comments/no-use": "error" },

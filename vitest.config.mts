@@ -19,12 +19,10 @@ export default defineConfig({
       include: [
         "src/**/*.{ts,tsx}",
         "eslint-rules/comments.mjs",
+        "eslint-rules/export-name.mjs",
         "scripts/lib/**/*.mjs",
       ],
       exclude: [
-        "src/components/ui/**",
-        "src/lib/database.types.ts",
-        "src/app/**/layout.tsx",
         "src/**/*.test.{ts,tsx}",
         "src/test/**",
         "scripts/**/*.test.mjs",

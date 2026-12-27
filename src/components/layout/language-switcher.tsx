@@ -2,12 +2,17 @@
 
 import { LanguagesIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import type * as React from "react";
 
-import { useLocale } from "@/i18n/locale-provider";
 import { LOCALES } from "@/i18n/locales";
+import { useLocale } from "@/i18n/use-locale";
 import { cn } from "@/lib/utils";
 
-export function LanguageSwitcher({ className }: { className?: string }) {
+export type LanguageSwitcherProps = { className?: string };
+
+export function LanguageSwitcher({
+  className,
+}: LanguageSwitcherProps): React.JSX.Element {
   const t = useTranslations("language");
   const { locale, setLocale } = useLocale();
 

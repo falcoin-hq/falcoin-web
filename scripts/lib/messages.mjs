@@ -6,7 +6,7 @@
  */
 import { parse, TYPE } from "@formatjs/icu-messageformat-parser";
 
-export const REFERENCE_LOCALE = "en";
+const REFERENCE_LOCALE = "en";
 
 const NOTHING_TO_TRANSLATE = /^[\s\p{N}\p{P}\p{S}]*$/u;
 const URL_OR_EMAIL = /\b(?:https?:\/\/\S+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;

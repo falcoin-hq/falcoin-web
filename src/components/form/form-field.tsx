@@ -1,10 +1,18 @@
-"use client";
+import type * as React from "react";
 
-import * as React from "react";
-import { useTranslations } from "next-intl";
-
+import { FieldNote } from "@/components/form/field-note";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+
+export type FormFieldProps = {
+  label: string;
+  htmlFor: string;
+  error?: string | undefined;
+  message?: string | null | undefined;
+  hint?: string | undefined;
+  className?: string;
+  children: React.ReactNode;
+};
 
 export function FormField({
   label,
@@ -14,37 +22,12 @@ export function FormField({
   hint,
   className,
   children,
-}: {
-  label: string;
-  htmlFor: string;
-  error?: string;
-  message?: string;
-  hint?: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
+}: FormFieldProps): React.JSX.Element {
   return (
     <div className={cn("space-y-1.5", className)}>
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
-      {message || error ? (
-        <p className="text-xs text-destructive" role="alert">
-          {message ?? <ValidationMessage issue={error!} />}
-        </p>
-      ) : hint ? (
-        <p className="text-xs text-muted-foreground">{hint}</p>
-      ) : null}
+      <FieldNote error={error} message={message} hint={hint} />
     </div>
   );
-}
-
-type ValidationKey = Parameters<
-  ReturnType<typeof useTranslations<"validation">>
->[0];
-
-function ValidationMessage({ issue }: { issue: string }) {
-  const t = useTranslations("validation");
-  const key = issue as ValidationKey;
-
-  return t.has(key) ? t(key) : t("invalid");
 }

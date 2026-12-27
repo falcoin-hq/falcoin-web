@@ -1,6 +1,7 @@
+import "@/lib/auth-callback";
+
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-import "@/lib/auth-callback";
 import type { Database } from "@/lib/database.types";
 
 export type AppSupabaseClient = SupabaseClient<Database>;

@@ -32,7 +32,8 @@ function Badge({
   variant = "default",
   render,
   ...props
-}: useRender.ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
+}: useRender.ComponentProps<"span"> &
+  VariantProps<typeof badgeVariants>): React.JSX.Element {
   return useRender({
     defaultTagName: "span",
     props: mergeProps<"span">(
@@ -49,4 +50,4 @@ function Badge({
   });
 }
 
-export { Badge, badgeVariants };
+export { Badge };
