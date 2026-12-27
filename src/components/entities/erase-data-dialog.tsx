@@ -55,7 +55,6 @@ export function EraseDataDialog() {
 
         <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
           <li>{t("signInTrace")}</li>
-          <li>{t("trackedAccounts")}</li>
           <li>{t("providerData")}</li>
         </ul>
 

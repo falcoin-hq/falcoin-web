@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PreferencesCard } from "@/components/entities/preferences-card";
-import { CATALOG, currency } from "@/test/fixtures";
+import { CURRENCIES as LISTED, currency } from "@/test/fixtures";
 
 const setBaseCurrency = vi.fn();
 const toastError = vi.fn();
@@ -29,7 +29,7 @@ const KUNA = currency({
   name: "Croatian kuna",
   delisted_at: "2023-01-01T00:00:00Z",
 });
-const CURRENCIES = [...CATALOG.currencies, KUNA];
+const CURRENCIES = [...LISTED, KUNA];
 
 beforeEach(() => {
   setBaseCurrency.mockResolvedValue(undefined);

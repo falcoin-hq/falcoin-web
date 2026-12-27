@@ -4,14 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import {
-  ArrowLeftRightIcon,
-  LayoutDashboardIcon,
-  LogOutIcon,
-  MapPinIcon,
-  UserIcon,
-  WalletIcon,
-} from "lucide-react";
+import { LayoutDashboardIcon, LogOutIcon, UserIcon } from "lucide-react";
 
 import { useAuth } from "@/components/auth/auth-provider";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
@@ -28,7 +21,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
-type NavLabel = "home" | "accounts" | "addresses" | "transactions";
+type NavLabel = "home";
 
 type NavItem = {
   href: string;
@@ -38,9 +31,6 @@ type NavItem = {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: "/home/", label: "home", icon: LayoutDashboardIcon },
-  { href: "/accounts/", label: "accounts", icon: WalletIcon },
-  { href: "/addresses/", label: "addresses", icon: MapPinIcon },
-  { href: "/transactions/", label: "transactions", icon: ArrowLeftRightIcon },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {

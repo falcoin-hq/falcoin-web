@@ -1,17 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import {
-  accountsRepository,
-  addressesRepository,
-  holdingsRepository,
-  profilesRepository,
-  transactionsRepository,
-} from "@/lib/repositories";
-import type { TransactionFormValues } from "@/lib/schemas";
+import { profilesRepository } from "@/lib/repositories";
 import {
   fakeSupabase,
   hasStep,
-  queries,
   queriesOn,
   respond,
   type Query,
@@ -33,20 +25,6 @@ const sent = (query: Query) => {
 afterEach(() => {
   vi.restoreAllMocks();
 });
-
-const TRANSACTION: TransactionFormValues = {
-  account_id: "account-1",
-  type_code: "uncategorized",
-  occurred_at: "2026-09-26T14:30",
-  sent_amount: "1 234,5",
-  sent_currency_id: "1",
-  received_amount: "",
-  received_currency_id: "",
-  fee_amount: " ",
-  fee_currency_id: "",
-  counterparty_account_id: "",
-  note: "  ",
-};
 
 type Write = {
   name: string;
@@ -80,140 +58,6 @@ const writes: Write[] = [
     run: () => profilesRepository.update("user-1", { username: " Ada " }),
     expected: { username: "Ada" },
   },
-  {
-    name: "accountsRepository.rename",
-    table: "accounts",
-    run: () => accountsRepository.rename("account-1", " Savings "),
-    expected: { name: "Savings" },
-  },
-  {
-    name: "accountsRepository.remove",
-    table: "accounts",
-    run: () => accountsRepository.remove("account-1"),
-  },
-  {
-    name: "holdingsRepository.create",
-    table: "holdings",
-    run: () =>
-      holdingsRepository.create("user-1", "account-1", {
-        name: "",
-        currency_id: "31",
-        amount: "0,25",
-        is_liquid: true,
-      }),
-    expected: {
-      user_id: "user-1",
-      account_id: "account-1",
-      name: null,
-      currency_id: 31,
-      amount: 0.25,
-      is_liquid: true,
-    },
-  },
-  {
-    name: "holdingsRepository.update",
-    table: "holdings",
-    run: () =>
-      holdingsRepository.update("holding-1", {
-        name: "Property fund",
-        currency_id: "1",
-        amount: "1000",
-        is_liquid: false,
-      }),
-    expected: {
-      name: "Property fund",
-      currency_id: 1,
-      amount: 1000,
-      is_liquid: false,
-    },
-  },
-  {
-    name: "holdingsRepository.remove",
-    table: "holdings",
-    run: () => holdingsRepository.remove("holding-1"),
-  },
-  {
-    name: "addressesRepository.create",
-    table: "addresses",
-    run: () =>
-      addressesRepository.create("user-1", {
-        account_id: "account-1",
-        network_code: "ethereum",
-        address: " 0xABCDEF ",
-        label: "",
-      }),
-    expected: {
-      user_id: "user-1",
-      account_id: "account-1",
-      network_code: "ethereum",
-      address: "0xabcdef",
-      label: null,
-    },
-  },
-  {
-    name: "addressesRepository.relabel",
-    table: "addresses",
-    run: () => addressesRepository.relabel("address-1", " Cold "),
-    expected: { label: "Cold" },
-  },
-  {
-    name: "addressesRepository.remove",
-    table: "addresses",
-    run: () => addressesRepository.remove("address-1"),
-  },
-  {
-    name: "transactionsRepository.create",
-    table: "transactions",
-    run: () => transactionsRepository.create("user-1", TRANSACTION),
-    expected: {
-      user_id: "user-1",
-      account_id: "account-1",
-      type_code: "uncategorized",
-      occurred_at: new Date("2026-09-26T14:30").toISOString(),
-      sent_amount: 1234.5,
-      sent_currency_id: 1,
-      received_amount: null,
-      received_currency_id: null,
-      fee_amount: null,
-      fee_currency_id: null,
-      counterparty_account_id: null,
-      note: null,
-    },
-  },
-  {
-    name: "transactionsRepository.update",
-    table: "transactions",
-    run: () =>
-      transactionsRepository.update("transaction-1", {
-        ...TRANSACTION,
-        counterparty_account_id: "account-2",
-        note: "Rent",
-      }),
-    expected: expect.objectContaining({
-      counterparty_account_id: "account-2",
-      note: "Rent",
-    }),
-  },
-  {
-    name: "transactionsRepository.recategorize",
-    table: "transactions",
-    run: () =>
-      transactionsRepository.recategorize("transaction-1", {
-        type_code: "self_transfer",
-        counterparty_account_id: "",
-        note: "Moved",
-      }),
-    expected: {
-      type_code: "self_transfer",
-      counterparty_account_id: null,
-      note: "Moved",
-    },
-  },
-  {
-    name: "transactionsRepository.remove",
-    table: "transactions",
-    run: () => transactionsRepository.remove("transaction-1"),
-  },
 ];
 
 describe("the table writes", () => {
@@ -234,105 +78,6 @@ describe("the table writes", () => {
       await expect(write.run()).rejects.toThrow("refused");
     });
   }
-});
-
-describe("accountsRepository.create", () => {
-  const base = {
-    name: " Main ",
-    exchange_code: "binance",
-    network_code: "ethereum",
-    address: " 0xABC ",
-  };
-
-  it("drops the crypto columns from a bank account", async () => {
-    respond("accounts", { data: { id: "new" }, error: null });
-
-    await expect(
-      accountsRepository.create("user-1", {
-        ...base,
-        type: "bank",
-        source: "exchange",
-      }),
-    ).resolves.toBe("new");
-
-    expect(sent(queriesOn("accounts")[0])).toEqual({
-      user_id: "user-1",
-      name: "Main",
-      type: "bank",
-      source: null,
-      exchange_code: null,
-      network_code: null,
-    });
-    expect(queriesOn("addresses")).toHaveLength(0);
-  });
-
-  it("keeps the exchange of an exchange account, and nothing else", async () => {
-    respond("accounts", { data: { id: "new" }, error: null });
-
-    await accountsRepository.create("user-1", {
-      ...base,
-      type: "crypto",
-      source: "exchange",
-    });
-
-    expect(sent(queriesOn("accounts")[0])).toMatchObject({
-      source: "exchange",
-      exchange_code: "binance",
-      network_code: null,
-    });
-  });
-
-  it("files the address of a wallet alongside it", async () => {
-    respond("accounts", { data: { id: "new" }, error: null });
-
-    await expect(
-      accountsRepository.create("user-1", {
-        ...base,
-        type: "crypto",
-        source: "onchain",
-      }),
-    ).resolves.toBe("new");
-
-    expect(sent(queriesOn("accounts")[0])).toMatchObject({
-      exchange_code: null,
-      network_code: "ethereum",
-    });
-    expect(sent(queriesOn("addresses")[0])).toEqual({
-      user_id: "user-1",
-      account_id: "new",
-      network_code: "ethereum",
-      address: "0xabc",
-    });
-  });
-
-  it("removes the wallet again when its address is refused", async () => {
-    respond("accounts", { data: { id: "new" }, error: null });
-    respond("addresses", { data: null, error: new Error("bad address") });
-
-    await expect(
-      accountsRepository.create("user-1", {
-        ...base,
-        type: "crypto",
-        source: "onchain",
-      }),
-    ).rejects.toThrow("bad address");
-
-    const removal = queriesOn("accounts")[1];
-    expect(hasStep(removal, "delete")).toBeDefined();
-    expect(hasStep(removal, "eq")).toEqual(["eq", "id", "new"]);
-  });
-
-  it("throws what the database refused", async () => {
-    respond("accounts", refused);
-    await expect(
-      accountsRepository.create("user-1", {
-        ...base,
-        type: "bank",
-        source: "manual",
-      }),
-    ).rejects.toThrow("refused");
-    expect(queries).toHaveLength(1);
-  });
 });
 
 describe("the Edge Function calls", () => {

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import SettingsPage from "@/app/(app)/(signed-in)/settings/page";
-import { CATALOG, profile } from "@/test/fixtures";
+import { CURRENCIES, profile } from "@/test/fixtures";
 import { renderWithAuth, session } from "@/test/render";
 import { respond } from "@/test/supabase";
 
@@ -42,7 +42,7 @@ vi.mock("sonner", () => ({
 beforeEach(() => {
   disableTotp.mockResolvedValue(undefined);
   update.mockResolvedValue(undefined);
-  respond("currencies", { data: CATALOG.currencies, error: null });
+  respond("currencies", { data: CURRENCIES, error: null });
 });
 
 const card = (title: string) =>
@@ -156,7 +156,7 @@ describe("the settings page", () => {
     const danger = card("Danger zone");
 
     expect(danger).toHaveTextContent(
-      /Clears your sign-in trace, your tracked accounts and what your sign-in method told us/,
+      /Clears your sign-in trace and what your sign-in method told us/,
     );
     expect(danger).not.toHaveTextContent(/phone|your name/i);
     expect(

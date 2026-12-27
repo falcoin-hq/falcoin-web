@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Combobox } from "@base-ui/react/combobox";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
 
-import { currencyLabel } from "@/lib/accounts";
+import { currencyLabel } from "@/lib/currencies";
 import type { Currency } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 

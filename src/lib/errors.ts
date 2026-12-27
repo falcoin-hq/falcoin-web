@@ -7,7 +7,6 @@ export type ErrorKey =
   | "forbidden"
   | "duplicate"
   | "usernameTaken"
-  | "addressAlreadyOnAccount"
   | "stillReferenced"
   | "notAllowed"
   | "sessionExpired"
@@ -51,7 +50,6 @@ const KEY_OF_CODE: Record<string, ErrorKey> = {
 
 const KEY_OF_DUPLICATE: Record<string, ErrorKey> = {
   profiles_username_unique_idx: "usernameTaken",
-  addresses_account_id_network_code_address_key: "addressAlreadyOnAccount",
 };
 
 function duplicateOf(message: string | undefined): ErrorKey {

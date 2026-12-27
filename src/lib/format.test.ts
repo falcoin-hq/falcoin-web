@@ -1,35 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { displayText, formatDate, formatDateTime } from "@/lib/format";
-
-describe("formatDate", () => {
-  it("writes the month in the reader's language", () => {
-    expect(formatDate("2026-08-05", "fr-FR")).toBe(
-      new Intl.DateTimeFormat("fr-FR", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }).format(new Date(Date.UTC(2026, 7, 5))),
-    );
-    expect(formatDate("2026-08-05", "fr-FR")).not.toBe(
-      formatDate("2026-08-05", "en-GB"),
-    );
-  });
-
-  it("formats a date column", () => {
-    expect(formatDate("2026-08-05", "en-GB")).toBe("05 Aug 2026");
-  });
-
-  it("does not slip a day west of UTC", () => {
-    expect(formatDate("2026-01-01", "en-GB")).toBe("01 Jan 2026");
-  });
-
-  it("falls back on an em dash for empty or malformed input", () => {
-    expect(formatDate(null, "en-GB")).toBe("—");
-    expect(formatDate("", "en-GB")).toBe("—");
-    expect(formatDate("not-a-date", "en-GB")).toBe("—");
-  });
-});
+import { displayText, formatDateTime } from "@/lib/format";
 
 describe("formatDateTime", () => {
   it("refuses an unparsable timestamp", () => {

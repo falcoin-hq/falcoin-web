@@ -1,5 +1,5 @@
 /*
- * Dates and amounts in the reader's language. Each formatter takes the locale,
+ * Dates and text in the reader's language. Each formatter takes the locale,
  * and useFormat() binds it to the active one.
  */
 const EMPTY = "—";
@@ -10,16 +10,6 @@ function dateFormatter(locale: string) {
     month: "short",
     year: "numeric",
   });
-}
-
-export function formatDate(
-  value: string | null | undefined,
-  locale: string,
-): string {
-  if (!value) return EMPTY;
-  const [year, month, day] = value.slice(0, 10).split("-").map(Number);
-  if (!year || !month || !day) return EMPTY;
-  return dateFormatter(locale).format(new Date(Date.UTC(year, month - 1, day)));
 }
 
 export function formatDateTime(

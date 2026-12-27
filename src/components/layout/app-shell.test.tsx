@@ -24,7 +24,7 @@ describe("the app shell", () => {
       within(sidebar())
         .getAllByRole("link")
         .map((link) => link.textContent),
-    ).toEqual(["Home", "Accounts", "Addresses", "Transactions"]);
+    ).toEqual(["Home"]);
     expect(screen.getByText("content")).toBeInTheDocument();
   });
 
@@ -35,20 +35,19 @@ describe("the app shell", () => {
       within(sidebar(frMessage("layout.mainNavigation")))
         .getAllByRole("link")
         .map((link) => link.textContent),
-    ).toEqual(
-      ["home", "accounts", "addresses", "transactions"].map((key) =>
-        frMessage(`layout.nav.${key}`),
-      ),
-    );
+    ).toEqual([frMessage("layout.nav.home")]);
   });
 
-  it("marks the page being shown", () => {
-    pathname.current = "/accounts/view";
-    renderWithAuth(<AppShell>content</AppShell>);
-
+  it("marks the page being shown, and only that one", () => {
+    pathname.current = "/home";
+    const { unmount } = renderWithAuth(<AppShell>content</AppShell>);
     expect(
-      within(sidebar()).getByRole("link", { name: "Accounts" }),
+      within(sidebar()).getByRole("link", { name: "Home" }),
     ).toHaveAttribute("aria-current", "page");
+    unmount();
+
+    pathname.current = "/settings/";
+    renderWithAuth(<AppShell>content</AppShell>);
     expect(
       within(sidebar()).getByRole("link", { name: "Home" }),
     ).not.toHaveAttribute("aria-current");

@@ -1,16 +1,6 @@
 {
   "common": {
-    "select": "Sélectionner…",
-    "search": "Rechercher…",
-    "cancel": "Annuler",
-    "save": "Enregistrer",
-    "delete": "Supprimer",
-    "edit": "Modifier",
-    "close": "Fermer",
-    "back": "Retour",
-    "continue": "Continuer",
-    "retry": "Réessayer",
-    "none": "—"
+    "close": "Fermer"
   },
   "validation": {
     "invalid": "Cette valeur n'est pas valide.",
@@ -22,30 +12,12 @@
     "emailInvalid": "Saisissez une adresse email valide",
     "passwordRequired": "Saisissez votre mot de passe",
     "passwordsDiffer": "Les deux mots de passe ne correspondent pas",
-    "accountNameRequired": "Donnez-lui un nom que vous reconnaîtrez",
-    "tooLong120": "Trop long (120 caractères maximum)",
-    "tooLong500": "Trop long (500 caractères maximum)",
-    "exchangeRequired": "Choisissez un exchange",
-    "networkRequired": "Choisissez un réseau",
-    "walletAddressRequired": "Saisissez l'adresse du wallet",
-    "addressInvalid": "Ce n'est pas une adresse de ce réseau",
-    "addressRequired": "Saisissez l'adresse",
-    "amountRequired": "Saisissez un montant",
-    "amountDecimals": "Un montant positif, avec au plus {value} décimales",
-    "amountWhole": "Un montant entier positif",
-    "currencyRequired": "Choisissez une devise",
-    "assetNameRequired": "Indiquez ce qu'est cet actif",
-    "accountRequired": "Choisissez un compte",
-    "categoryRequired": "Choisissez une catégorie",
-    "dateRequired": "Saisissez la date",
-    "amountSideRequired": "Saisissez ce qui a été envoyé, reçu, ou les deux",
-    "counterpartySame": "L'autre côté doit être un compte différent"
+    "currencyRequired": "Choisissez une devise"
   },
   "errors": {
     "forbidden": "Votre compte ne permet pas cette action.",
     "duplicate": "Un enregistrement avec cette valeur existe déjà.",
     "usernameTaken": "Ce nom d'utilisateur est déjà pris. Essayez-en un autre.",
-    "addressAlreadyOnAccount": "Cette adresse est déjà sur ce compte.",
     "stillReferenced": "Cet enregistrement est encore utilisé ailleurs.",
     "notAllowed": "L'une des valeurs n'est pas autorisée.",
     "sessionExpired": "Votre session a expiré. Reconnectez-vous.",
@@ -75,22 +47,8 @@
     "savePreferences": "Impossible d'enregistrer les préférences",
     "eraseData": "Impossible d'effacer vos données",
     "deleteOwnAccount": "Impossible de supprimer votre compte",
-    "saveAccount": "Impossible d'enregistrer le compte",
-    "addAccount": "Impossible d'ajouter le compte",
-    "saveAsset": "Impossible d'enregistrer l'actif",
-    "addAsset": "Impossible d'ajouter l'actif",
-    "saveAddress": "Impossible d'enregistrer l'adresse",
-    "addAddress": "Impossible d'ajouter l'adresse",
-    "recategorizeTransaction": "Impossible de recatégoriser la transaction",
-    "saveTransaction": "Impossible d'enregistrer la transaction",
-    "addTransaction": "Impossible d'ajouter la transaction",
     "saveProfile": "Impossible d'enregistrer le profil",
-    "turnOffTwoFactor": "Impossible de désactiver la double authentification",
-    "deleteAccount": "Impossible de supprimer le compte",
-    "deleteAsset": "Impossible de supprimer l'actif",
-    "deleteAddress": "Impossible de supprimer l'adresse",
-    "copyAddress": "Impossible de copier l'adresse",
-    "deleteTransaction": "Impossible de supprimer la transaction"
+    "turnOffTwoFactor": "Impossible de désactiver la double authentification"
   },
   "language": {
     "label": "Langue",
@@ -211,79 +169,18 @@
       "superadmin": "Superadmin"
     },
     "nav": {
-      "home": "Accueil",
-      "accounts": "Comptes",
-      "addresses": "Adresses",
-      "transactions": "Transactions"
+      "home": "Accueil"
     },
     "newVersion": {
       "available": "Une nouvelle version de l'application est disponible.",
       "refresh": "Actualiser"
     }
   },
-  "accounts": {
-    "types": {
-      "bank": {
-        "label": "Banque",
-        "hint": "Contient des devises fiat : un compte courant, un livret d'épargne."
-      },
-      "crypto": {
-        "label": "Crypto",
-        "hint": "Contient des cryptos, saisies à la main ou synchronisées."
-      },
-      "other": {
-        "label": "Autre",
-        "hint": "Contient tout ce qui se valorise en fiat : parts de SCPI, une voiture, un prêt."
-      }
-    },
-    "sources": {
-      "manual": {
-        "label": "Manuel",
-        "hint": "Non synchronisé. Vous ajoutez vous-même ses tokens."
-      },
-      "exchange": {
-        "label": "Exchange",
-        "hint": "Soldes et historique récupérés depuis l'exchange, en lecture seule."
-      },
-      "onchain": {
-        "label": "Wallet on-chain",
-        "hint": "Tokens et historique lus sur la blockchain, depuis son adresse."
-      }
-    }
-  },
-  "confirmDelete": {
-    "trigger": "Supprimer {label}",
-    "title": "Supprimer {label} ?",
-    "cancel": "Annuler",
-    "confirm": "Supprimer"
-  },
   "currencyPicker": {
     "placeholder": "Rechercher une devise…",
     "show": "Afficher les devises",
     "empty": "Aucune devise ne correspond.",
     "delisted": "plus cotée"
-  },
-  "money": {
-    "priceOf": "prix du {date}",
-    "noRate": "pas encore de cours",
-    "noRateFor": "{label} · pas encore de cours"
-  },
-  "balances": {
-    "total": "Patrimoine total",
-    "bank": "Solde bancaire",
-    "crypto": "Solde crypto",
-    "other": "Autres actifs",
-    "liquid": "Liquide",
-    "nonLiquid": "Non liquide",
-    "unpriced": "{count, plural, one {# actif n'a pas encore de cours et n'est pas compté} other {# actifs n'ont pas encore de cours et ne sont pas comptés}}"
-  },
-  "rates": {
-    "unreadable": "Les taux de change n'ont pas pu être lus ({reason}) : les montants sont affichés dans leur propre devise et exclus des totaux.",
-    "fiatAt": "fiat aux taux BCE du {date}",
-    "noFiat": "pas encore de taux fiat",
-    "cryptoAt": "crypto aux prix du {date}",
-    "noCrypto": "pas encore de prix crypto",
-    "converted": "Converti : {fiat} ; {crypto}. Un montant sans cours est affiché dans sa propre devise et exclu des totaux."
   },
   "preferences": {
     "title": "Préférences",
@@ -299,7 +196,6 @@
     "title": "Effacer vos données",
     "description": "Votre compte reste ouvert et vous pouvez continuer à vous connecter. Ce qu'il sait de vous est effacé :",
     "signInTrace": "Où et comment vous vous êtes connecté pour la dernière fois : appareil, navigateur, adresse IP et pays.",
-    "trackedAccounts": "Chaque compte que vous suivez : son contenu, ses adresses et ses transactions.",
     "providerData": "Ce que votre méthode de connexion a envoyé à votre sujet.",
     "kept": "Deux choses restent : votre nom d'utilisateur, pour que l'application puisse encore vous désigner (modifiez-le ci-dessus s'il en dit trop), et votre moyen de connexion, comme votre adresse email ou votre wallet.",
     "cancel": "Annuler",
@@ -323,145 +219,6 @@
     "cancel": "Annuler",
     "continue": "Continuer"
   },
-  "accountDialog": {
-    "renamed": "Compte renommé",
-    "added": "{name} ajouté",
-    "renameTitle": "Renommer le compte",
-    "addTitle": "Ajouter un compte",
-    "renameDescription": "{type}. La nature d'un compte ne peut pas changer : supprimez-le et ajoutez-en un nouveau.",
-    "addDescription": "Un compte contient des actifs : vous les ajoutez une fois le compte créé.",
-    "type": "Type",
-    "source": "Source",
-    "name": "Nom",
-    "nameHint": {
-      "bank": "Comment vous le reconnaîtrez, par exemple « Compte courant Boursorama ».",
-      "crypto": "Comment vous le reconnaîtrez, par exemple « Ledger » ou « Binance principal ».",
-      "other": "Comment vous le reconnaîtrez, par exemple « Immobilier »."
-    },
-    "exchange": "Exchange",
-    "exchangeHint": "La clé API en lecture seule sera demandée quand la synchronisation sera disponible.",
-    "network": "Réseau",
-    "address": "Adresse",
-    "addressHint": "Adresse publique uniquement. Ne collez jamais une clé privée ou une phrase de récupération où que ce soit.",
-    "cancel": "Annuler",
-    "save": "Enregistrer",
-    "add": "Ajouter le compte"
-  },
-  "holdingDialog": {
-    "updated": "Actif mis à jour",
-    "added": "Actif ajouté",
-    "editTitle": "Modifier l'actif",
-    "addTitle": "Ajouter un actif",
-    "inAccount": "Dans {account}.",
-    "whatItIs": "De quoi s'agit-il",
-    "label": "Libellé",
-    "whatItIsHint": "Par exemple « Parts de SCPI », « Voiture ».",
-    "labelHint": "Facultatif, par exemple « Épargne de précaution ».",
-    "amount": {
-      "bank": {
-        "label": "Solde",
-        "hint": "Ce que le compte contient aujourd'hui dans cette devise."
-      },
-      "crypto": {
-        "label": "Quantité",
-        "hint": "Le nombre de tokens, pas ce qu'ils valent."
-      },
-      "other": {
-        "label": "Valeur",
-        "hint": "Ce que cela vaut aujourd'hui, au mieux de votre estimation."
-      }
-    },
-    "currency": "Devise",
-    "liquid": "Liquide",
-    "liquidHint": "Peut être dépensé rapidement. Décochez pour un dépôt à terme, des tokens bloqués ou stakés, de l'immobilier.",
-    "cancel": "Annuler",
-    "save": "Enregistrer",
-    "add": "Ajouter l'actif"
-  },
-  "addressDialog": {
-    "updated": "Adresse mise à jour",
-    "added": "Adresse ajoutée",
-    "editTitle": "Modifier l'adresse",
-    "addTitle": "Ajouter une adresse",
-    "editDescription": "Seul le libellé peut changer : une autre adresse est une nouvelle adresse.",
-    "addDescription": "Les adresses qui vous appartiennent aident à reconnaître les transferts entre vos propres comptes.",
-    "account": "Compte",
-    "network": "Réseau",
-    "walletNetworkHint": "Un wallet ne contient que des adresses de son propre réseau.",
-    "address": "Adresse",
-    "addressHint": "Adresse publique uniquement. Ne collez jamais une clé privée ou une phrase de récupération où que ce soit.",
-    "label": "Libellé",
-    "labelHint": "Facultatif, par exemple « Adresse de dépôt ».",
-    "cancel": "Annuler",
-    "save": "Enregistrer",
-    "add": "Ajouter l'adresse",
-    "noCryptoAccount": "Les adresses appartiennent à un compte crypto. Ajoutez-en un depuis la page Comptes d'abord."
-  },
-  "transactionDialog": {
-    "none": "Aucun",
-    "title": {
-      "create": "Ajouter une transaction",
-      "edit": "Modifier la transaction",
-      "recategorize": "Recatégoriser"
-    },
-    "recategorizeDescription": "Cette transaction vient d'un compte synchronisé : ses montants sont ceux de la source. Ce qu'elle représentait, et où elle est allée, c'est à vous de le dire.",
-    "manualDescription": "Pour un compte que vous remplissez à la main. Les comptes synchronisés apportent les leurs.",
-    "cancel": "Annuler",
-    "save": "Enregistrer",
-    "add": "Ajouter la transaction",
-    "recategorized": "Transaction recatégorisée",
-    "updated": "Transaction mise à jour",
-    "added": "Transaction ajoutée",
-    "noManualAccount": "Les transactions se saisissent sur les comptes que vous remplissez à la main. Les comptes synchronisés apporteront les leurs.",
-    "account": "Compte",
-    "date": "Date",
-    "sides": {
-      "sent": "Envoyé",
-      "received": "Reçu",
-      "fee": "Frais",
-      "sentCurrency": "Devise envoyée",
-      "receivedCurrency": "Devise reçue",
-      "feeCurrency": "Devise des frais"
-    },
-    "category": "Catégorie",
-    "otherSide": "Autre côté",
-    "otherSideHint": "Quand elle est allée vers un autre de vos comptes, ou en vient.",
-    "note": "Note"
-  },
-  "transactionTypes": {
-    "fiat_deposit": "Dépôt fiat",
-    "fiat_withdrawal": "Retrait fiat",
-    "buy": "Achat",
-    "sell": "Vente",
-    "trade": "Échange",
-    "self_transfer": "Transfert interne",
-    "transfer_in": "Transfert entrant",
-    "transfer_out": "Transfert sortant",
-    "staking_reward": "Récompense de staking",
-    "interest": "Intérêts",
-    "airdrop": "Airdrop",
-    "mining_reward": "Récompense de minage",
-    "payment_received": "Paiement reçu",
-    "payment_sent": "Paiement",
-    "gift_received": "Don reçu",
-    "gift_sent": "Don envoyé",
-    "fee": "Frais",
-    "loss": "Perte",
-    "uncategorized": "Non catégorisé"
-  },
-  "accountsTable": {
-    "name": "Nom",
-    "type": "Type",
-    "assets": "Actifs",
-    "value": "Valeur",
-    "added": "Ajouté",
-    "actions": "Actions",
-    "notSynced": "Pas encore synchronisé",
-    "empty": "Vide",
-    "liquidPart": "dont {amount} liquide",
-    "allLiquid": "Entièrement liquide",
-    "withoutRate": "{count, plural, one { · # sans cours} other { · # sans cours}}"
-  },
   "home": {
     "welcome": "Bienvenue, {name}",
     "description": "Tout ce que vous possédez, compte par compte, dans une seule devise.",
@@ -475,7 +232,6 @@
     "start": {
       "title": "Pour commencer",
       "description": "Construisez l'image de ce que vous possédez.",
-      "accounts": "Ajoutez vos <link>comptes</link> bancaires, crypto et autres, puis les actifs que chacun contient.",
       "currency": "Choisissez la devise d'affichage de tous les montants dans vos <link>réglages</link>."
     }
   },
@@ -507,7 +263,7 @@
       "title": "Zone dangereuse",
       "description": "Aucune de ces actions ne peut être annulée, et aucune n'a de délai de grâce.",
       "eraseTitle": "Effacer mes données",
-      "eraseDetail": "Efface votre trace de connexion, vos comptes suivis et ce que votre méthode de connexion nous a transmis. Votre compte et votre nom d'utilisateur restent.",
+      "eraseDetail": "Efface votre trace de connexion et ce que votre méthode de connexion nous a transmis. Votre compte et votre nom d'utilisateur restent.",
       "deleteTitle": "Supprimer mon compte",
       "deleteDetail": "Supprime le compte et tout ce qui y est rattaché. Personne ne peut le restaurer.",
       "deleteSuperadmin": "Un compte superadmin ne peut pas être supprimé depuis l'application. Son rôle ne se change que dans la base de données."
@@ -522,91 +278,6 @@
       "lastSignIn": "Dernière connexion",
       "methods": "Méthodes de connexion"
     }
-  },
-  "accountsPage": {
-    "title": "Comptes",
-    "description": "Tout ce qui contient une part de ce que vous possédez, en {currency}.",
-    "add": "Ajouter un compte",
-    "search": "Rechercher un compte…",
-    "empty": "Aucun compte pour l'instant. Ajoutez le premier pour commencer à construire l'image.",
-    "noResult": "Aucun résultat pour cette recherche.",
-    "rename": "Renommer {name}",
-    "deleteDescription": "Le compte est retiré de votre liste, avec ses actifs, ses adresses et ses transactions.",
-    "deleted": "{name} supprimé"
-  },
-  "accountView": {
-    "notFound": "Compte introuvable",
-    "notFoundDetail": "Il a peut-être été supprimé, ou il ne vous appartient pas.",
-    "accountDeleted": "{name} supprimé",
-    "assetDeleted": "Actif supprimé",
-    "rename": "Renommer",
-    "deleteAccountDescription": "Le compte est retiré de votre liste, avec ses actifs, ses adresses et ses transactions.",
-    "value": "Valeur du compte",
-    "unpriced": "{count, plural, one {# sans cours, non compté} other {# sans cours, non comptés}}",
-    "assets": "Actifs",
-    "addAsset": "Ajouter un actif",
-    "synchronised": "Synchronisé depuis sa source. Les actifs apparaîtront quand la synchronisation sera disponible.",
-    "emptyManual": "Rien dans ce compte pour l'instant. Ajoutez son premier actif.",
-    "emptySynchronised": "Rien de synchronisé pour l'instant.",
-    "asset": "Actif",
-    "liquidity": "Liquidité",
-    "assetValue": "Valeur",
-    "actions": "Actions",
-    "addresses": "Adresses",
-    "addAddress": "Ajouter une adresse",
-    "noAddress": "Aucune adresse pour l'instant. Chaque adresse enregistrée est un transfert de plus que l'application peut reconnaître comme le vôtre.",
-    "seeTransactions": "Voir ses transactions",
-    "back": "Comptes",
-    "liquid": "Liquide",
-    "nonLiquid": "Non liquide",
-    "editAsset": "Modifier {name}",
-    "deleteAssetDescription": "L'actif est retiré de ce compte."
-  },
-  "addressesPage": {
-    "title": "Adresses",
-    "description": "Toutes les adresses crypto enregistrées, sur l'ensemble de vos comptes.",
-    "add": "Ajouter une adresse",
-    "search": "Rechercher une adresse…",
-    "allNetworks": "Tous les réseaux",
-    "empty": "Aucune adresse pour l'instant. Ajoutez-en une à un compte crypto, ou créez un wallet on-chain.",
-    "noResult": "Aucun résultat pour cette recherche.",
-    "address": "Adresse",
-    "network": "Réseau",
-    "account": "Compte",
-    "added": "Ajoutée",
-    "actions": "Actions",
-    "copy": "Copier l'adresse",
-    "editLabel": "Modifier le libellé",
-    "thisAddress": "cette adresse",
-    "deleteDescription": "Elle est retirée de son compte. Les transactions déjà enregistrées la conservent.",
-    "walletKeepsAddress": "Un wallet garde son adresse. Supprimez plutôt le wallet.",
-    "deleted": "Adresse supprimée",
-    "copied": "Adresse copiée"
-  },
-  "transactionsPage": {
-    "title": "Transactions",
-    "description": "Ce qui est entré et sorti de vos comptes, et ce que c'était.",
-    "add": "Ajouter une transaction",
-    "search": "Rechercher une transaction…",
-    "allAccounts": "Tous les comptes",
-    "allCategories": "Toutes les catégories",
-    "empty": "Aucune transaction pour l'instant. Ajoutez-en une à la main, ou attendez que les comptes synchronisés apportent les leurs.",
-    "noResult": "Aucun résultat pour ces filtres.",
-    "date": "Date",
-    "account": "Compte",
-    "category": "Catégorie",
-    "sent": "Envoyé",
-    "received": "Reçu",
-    "fee": "Frais (valeur actuelle)",
-    "feeTitle": "Converti aux cours du jour",
-    "actions": "Actions",
-    "editLabel": "Modifier la transaction",
-    "edit": "Modifier",
-    "recategorize": "Recatégoriser",
-    "thisTransaction": "cette transaction",
-    "deleteDescription": "Elle est retirée de l'historique du compte.",
-    "deleted": "Transaction supprimée",
-    "todayRates": "Les montants sont convertis aux cours du jour, pas à ceux du jour du mouvement : il n'y a pas encore d'historique des prix."
   },
   "public": {
     "shell": {

@@ -35,7 +35,7 @@ import { isAuthMethod } from "@/lib/auth/providers";
 import { displayText } from "@/lib/format";
 import { disableTotp } from "@/lib/mfa";
 import { useRecord } from "@/hooks/use-record";
-import { fetchAccountCatalog } from "@/lib/queries";
+import { fetchCurrencies } from "@/lib/queries";
 import { profilesRepository } from "@/lib/repositories";
 import { cn } from "@/lib/utils";
 import { profileSchema, type ProfileFormValues } from "@/lib/schemas";
@@ -43,7 +43,7 @@ import { profileSchema, type ProfileFormValues } from "@/lib/schemas";
 export default function SettingsPage() {
   const t = useTranslations("settings");
   const { profile, user, loading, isSuperadmin, refreshProfile } = useAuth();
-  const catalog = useRecord(fetchAccountCatalog);
+  const currencies = useRecord(fetchCurrencies);
 
   if (loading) {
     return <Spinner />;
@@ -64,7 +64,7 @@ export default function SettingsPage() {
           <PreferencesCard
             userId={profile.id}
             baseCurrency={profile.base_currency_id}
-            currencies={catalog.data?.currencies ?? []}
+            currencies={currencies.data ?? []}
             onSaved={refreshProfile}
           />
           <SecuritySection

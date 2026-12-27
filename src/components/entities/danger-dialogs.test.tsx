@@ -144,7 +144,7 @@ describe("the erase data dialog", () => {
 
     const dialog = await screen.findByRole("dialog");
     expect(dialog).toHaveTextContent(/device, browser, IP address and country/);
-    expect(dialog).toHaveTextContent(/Every account you track/);
+    expect(dialog).not.toHaveTextContent(/account you track/);
     expect(dialog).toHaveTextContent(/sign-in method sent about you/);
     expect(dialog).not.toHaveTextContent(/phone number|your name/i);
   });

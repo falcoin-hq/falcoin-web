@@ -1,9 +1,8 @@
 # falcoin-web
 
 The public web app of Falcoin V3, served at
-[v3.falcoin.app](https://v3.falcoin.app). It tracks what you own, account by
-account — bank accounts, crypto accounts and anything else holding value —
-and shows it all in the one currency you choose.
+[v3.falcoin.app](https://v3.falcoin.app): the sign-in, the account settings and
+the public pages.
 
 It is a Next.js App Router project in **static export** mode: `next build`
 produces plain files in `out/`, served by Cloudflare as static assets. There is
@@ -95,15 +94,10 @@ the message, and coverage plus the build before a push.
   and the one used last on this device is listed first.
 - **Two-factor authentication**, TOTP, optional, offered once after signing up
   and managed from `/settings`.
-- **Tracked accounts** at `/accounts`, each holding assets that are either
-  liquid or not, with `/addresses` and `/transactions` alongside.
-- **One base currency**, picked in `/settings`. Every amount is converted in the
-  browser (`src/lib/valuation.ts`) at the latest rates; an amount with no rate
-  is shown in its own currency and left out of the totals rather than counted
-  as zero.
-- **Your own data**: `/settings` offers to erase your data — sign-in trace,
-  tracked accounts and what sign-in providers sent — while keeping the account,
-  or to delete the account outright after typing its username.
+- **One base currency**, picked in `/settings`.
+- **Your own data**: `/settings` offers to erase your data — sign-in trace and
+  what sign-in providers sent — while keeping the account, or to delete the
+  account outright after typing its username.
 
 ## New-version banner
 
@@ -146,8 +140,6 @@ Other conventions:
 - Every page is a client component.
 - Roles are compared through `src/lib/roles.ts` (`hasRoleAtLeast`), never with
   a hand-written list.
-- Optional form fields are empty strings, turned into `NULL` in one place,
-  `src/lib/repositories.ts`.
 - Commits follow Conventional Commits, checked by commitlint
   (`commitlint.config.mjs`).
 - pnpm only; never commit a `package-lock.json`.

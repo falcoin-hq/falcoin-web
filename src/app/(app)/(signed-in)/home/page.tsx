@@ -54,15 +54,6 @@ export default function HomePage() {
           </CardHeader>
           <CardContent className="space-y-2 text-sm text-muted-foreground">
             <p>
-              {t.rich("start.accounts", {
-                link: (chunks) => (
-                  <Link href="/accounts/" className={LINK_CLASS}>
-                    {chunks}
-                  </Link>
-                ),
-              })}
-            </p>
-            <p>
               {t.rich("start.currency", {
                 link: (chunks) => (
                   <Link href="/settings/" className={LINK_CLASS}>

@@ -6,9 +6,9 @@ import {
   CurrencyPicker,
   matchesCurrency,
 } from "@/components/form/currency-picker";
-import { CATALOG, currency } from "@/test/fixtures";
+import { CURRENCIES, currency } from "@/test/fixtures";
 
-const cryptos = CATALOG.currencies.filter((entry) => entry.kind === "crypto");
+const cryptos = CURRENCIES.filter((entry) => entry.kind === "crypto");
 
 async function optionsAfterTyping(query: string) {
   await userEvent.type(screen.getByRole("combobox"), query);

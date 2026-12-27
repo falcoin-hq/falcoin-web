@@ -17,12 +17,9 @@ describe("the home page", () => {
     expect(screen.queryByText("Member")).not.toBeInTheDocument();
   });
 
-  it("points at the accounts and the settings", () => {
+  it("points at the settings", () => {
     renderWithAuth(<HomePage />);
 
-    expect(
-      screen.getByRole("link", { name: "accounts" }).getAttribute("href"),
-    ).toMatch(/^\/accounts\/?$/);
     expect(
       screen.getByRole("link", { name: "settings" }).getAttribute("href"),
     ).toMatch(/^\/settings\/?$/);

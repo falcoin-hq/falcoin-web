@@ -23,6 +23,9 @@ describe("useErrorMessage", () => {
     expect(result.current({ code: "XX000" })).toBe(
       frMessage("errors.unknownCode").replace("{code}", "XX000"),
     );
+    expect(result.current(new TypeError("Failed to fetch"))).toBe(
+      frMessage("errors.network"),
+    );
   });
 });
 

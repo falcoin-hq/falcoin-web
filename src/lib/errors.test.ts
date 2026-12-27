@@ -33,13 +33,6 @@ describe("describeError", () => {
           'duplicate key value violates unique constraint "profiles_username_unique_idx"',
       }).key,
     ).toBe("usernameTaken");
-    expect(
-      describeError({
-        code: "23505",
-        message:
-          'duplicate key value violates unique constraint "addresses_account_id_network_code_address_key"',
-      }).key,
-    ).toBe("addressAlreadyOnAccount");
   });
 
   it("keeps the general wording for any other duplicate", () => {

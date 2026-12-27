@@ -1,16 +1,6 @@
 {
   "common": {
-    "select": "Select…",
-    "search": "Search…",
-    "cancel": "Cancel",
-    "save": "Save",
-    "delete": "Delete",
-    "edit": "Edit",
-    "close": "Close",
-    "back": "Back",
-    "continue": "Continue",
-    "retry": "Try again",
-    "none": "—"
+    "close": "Close"
   },
   "validation": {
     "invalid": "This value is not valid.",
@@ -22,30 +12,12 @@
     "emailInvalid": "Enter a valid email address",
     "passwordRequired": "Enter your password",
     "passwordsDiffer": "The two passwords do not match",
-    "accountNameRequired": "Give it a name you will recognise",
-    "tooLong120": "Too long (120 characters max)",
-    "tooLong500": "Too long (500 characters max)",
-    "exchangeRequired": "Choose an exchange",
-    "networkRequired": "Choose a network",
-    "walletAddressRequired": "Enter the address of the wallet",
-    "addressInvalid": "This is not an address on that network",
-    "addressRequired": "Enter the address",
-    "amountRequired": "Enter an amount",
-    "amountDecimals": "A positive amount, with at most {value} decimals",
-    "amountWhole": "A positive whole amount",
-    "currencyRequired": "Choose a currency",
-    "assetNameRequired": "Say what this asset is",
-    "accountRequired": "Choose an account",
-    "categoryRequired": "Choose a category",
-    "dateRequired": "Enter the date",
-    "amountSideRequired": "Enter what was sent, received, or both",
-    "counterpartySame": "The other side has to be a different account"
+    "currencyRequired": "Choose a currency"
   },
   "errors": {
     "forbidden": "Your account does not allow this action.",
     "duplicate": "A record with this value already exists.",
     "usernameTaken": "This username is already taken. Try another one.",
-    "addressAlreadyOnAccount": "This address is already on this account.",
     "stillReferenced": "This record is still used somewhere else.",
     "notAllowed": "One of the values is not allowed.",
     "sessionExpired": "Your session expired. Sign in again.",
@@ -75,22 +47,8 @@
     "savePreferences": "Could not save the preferences",
     "eraseData": "Could not erase your data",
     "deleteOwnAccount": "Could not delete your account",
-    "saveAccount": "Could not save the account",
-    "addAccount": "Could not add the account",
-    "saveAsset": "Could not save the asset",
-    "addAsset": "Could not add the asset",
-    "saveAddress": "Could not save the address",
-    "addAddress": "Could not add the address",
-    "recategorizeTransaction": "Could not recategorise the transaction",
-    "saveTransaction": "Could not save the transaction",
-    "addTransaction": "Could not add the transaction",
     "saveProfile": "Could not save the profile",
-    "turnOffTwoFactor": "Could not turn two-factor off",
-    "deleteAccount": "Could not delete the account",
-    "deleteAsset": "Could not delete the asset",
-    "deleteAddress": "Could not delete the address",
-    "copyAddress": "Could not copy the address",
-    "deleteTransaction": "Could not delete the transaction"
+    "turnOffTwoFactor": "Could not turn two-factor off"
   },
   "language": {
     "label": "Language",
@@ -211,79 +169,18 @@
       "superadmin": "Superadmin"
     },
     "nav": {
-      "home": "Home",
-      "accounts": "Accounts",
-      "addresses": "Addresses",
-      "transactions": "Transactions"
+      "home": "Home"
     },
     "newVersion": {
       "available": "A new version of the app is available.",
       "refresh": "Refresh"
     }
   },
-  "accounts": {
-    "types": {
-      "bank": {
-        "label": "Bank",
-        "hint": "Holds fiat currencies: a current account, a savings account."
-      },
-      "crypto": {
-        "label": "Crypto",
-        "hint": "Holds crypto currencies, typed in or synchronised."
-      },
-      "other": {
-        "label": "Other",
-        "hint": "Holds anything valued in fiat: property fund shares, a car, a loan."
-      }
-    },
-    "sources": {
-      "manual": {
-        "label": "Manual",
-        "hint": "Not synchronised. You add its tokens yourself."
-      },
-      "exchange": {
-        "label": "Exchange",
-        "hint": "Balances and history fetched from the exchange, read-only."
-      },
-      "onchain": {
-        "label": "On-chain wallet",
-        "hint": "Tokens and history read from the chain, from its address."
-      }
-    }
-  },
-  "confirmDelete": {
-    "trigger": "Delete {label}",
-    "title": "Delete {label}?",
-    "cancel": "Cancel",
-    "confirm": "Delete"
-  },
   "currencyPicker": {
     "placeholder": "Search a currency…",
     "show": "Show currencies",
     "empty": "No currency matches.",
     "delisted": "delisted"
-  },
-  "money": {
-    "priceOf": "price of {date}",
-    "noRate": "no rate yet",
-    "noRateFor": "{label} · no rate yet"
-  },
-  "balances": {
-    "total": "Total wealth",
-    "bank": "Bank balance",
-    "crypto": "Crypto balance",
-    "other": "Other balance",
-    "liquid": "Liquid",
-    "nonLiquid": "Non-liquid",
-    "unpriced": "{count, plural, one {# asset has no rate yet and is not counted} other {# assets have no rate yet and are not counted}}"
-  },
-  "rates": {
-    "unreadable": "The exchange rates could not be read ({reason}): amounts are shown in their own currency and left out of the totals.",
-    "fiatAt": "fiat at the ECB rates of {date}",
-    "noFiat": "no fiat rate yet",
-    "cryptoAt": "crypto at the prices of {date}",
-    "noCrypto": "no crypto price yet",
-    "converted": "Converted: {fiat}; {crypto}. An amount with no rate is shown in its own currency and left out of the totals."
   },
   "preferences": {
     "title": "Preferences",
@@ -299,7 +196,6 @@
     "title": "Erase your data",
     "description": "Your account stays open and you can keep signing in. What it knows about you is cleared:",
     "signInTrace": "Where and how you last signed in: device, browser, IP address and country.",
-    "trackedAccounts": "Every account you track: what they hold, their addresses and their transactions.",
     "providerData": "What your sign-in method sent about you.",
     "kept": "Two things stay: your username, so the app still has something to call you (change it above if it says too much), and the way you sign in, such as your email address or your wallet.",
     "cancel": "Cancel",
@@ -323,145 +219,6 @@
     "cancel": "Cancel",
     "continue": "Continue"
   },
-  "accountDialog": {
-    "renamed": "Account renamed",
-    "added": "{name} added",
-    "renameTitle": "Rename account",
-    "addTitle": "Add an account",
-    "renameDescription": "{type}. What an account is cannot change: delete it and add a new one instead.",
-    "addDescription": "An account holds assets: you add them once it exists.",
-    "type": "Type",
-    "source": "Source",
-    "name": "Name",
-    "nameHint": {
-      "bank": "How you will recognise it, for example “Current account at Boursorama”.",
-      "crypto": "How you will recognise it, for example “Ledger” or “Binance main”.",
-      "other": "How you will recognise it, for example “Real estate”."
-    },
-    "exchange": "Exchange",
-    "exchangeHint": "The read-only API key is asked for once synchronisation is available.",
-    "network": "Network",
-    "address": "Address",
-    "addressHint": "Public address only. Never paste a private key or a seed phrase anywhere.",
-    "cancel": "Cancel",
-    "save": "Save",
-    "add": "Add account"
-  },
-  "holdingDialog": {
-    "updated": "Asset updated",
-    "added": "Asset added",
-    "editTitle": "Edit asset",
-    "addTitle": "Add an asset",
-    "inAccount": "In {account}.",
-    "whatItIs": "What it is",
-    "label": "Label",
-    "whatItIsHint": "For example “Shares in a property fund”, “Car”.",
-    "labelHint": "Optional, for example “Savings pot”.",
-    "amount": {
-      "bank": {
-        "label": "Balance",
-        "hint": "What the account holds in this currency today."
-      },
-      "crypto": {
-        "label": "Quantity",
-        "hint": "How many tokens, not what they are worth."
-      },
-      "other": {
-        "label": "Value",
-        "hint": "What it is worth today, as best you can tell."
-      }
-    },
-    "currency": "Currency",
-    "liquid": "Liquid",
-    "liquidHint": "Could be spent soon. Untick it for a term deposit, locked or staked tokens, property.",
-    "cancel": "Cancel",
-    "save": "Save",
-    "add": "Add asset"
-  },
-  "addressDialog": {
-    "updated": "Address updated",
-    "added": "Address added",
-    "editTitle": "Edit address",
-    "addTitle": "Add an address",
-    "editDescription": "Only the label can change: a different address is a new one.",
-    "addDescription": "Addresses you own help recognise transfers between your own accounts.",
-    "account": "Account",
-    "network": "Network",
-    "walletNetworkHint": "A wallet only holds addresses on its own network.",
-    "address": "Address",
-    "addressHint": "Public address only. Never paste a private key or a seed phrase anywhere.",
-    "label": "Label",
-    "labelHint": "Optional, for example “Deposit address”.",
-    "cancel": "Cancel",
-    "save": "Save",
-    "add": "Add address",
-    "noCryptoAccount": "Addresses belong to a crypto account. Add one on the Accounts page first."
-  },
-  "transactionDialog": {
-    "none": "None",
-    "title": {
-      "create": "Add a transaction",
-      "edit": "Edit transaction",
-      "recategorize": "Recategorise"
-    },
-    "recategorizeDescription": "This transaction comes from a synchronised account: its amounts are the source's. What it was, and where it went, are yours to say.",
-    "manualDescription": "For an account you fill by hand. Synchronised accounts bring their own.",
-    "cancel": "Cancel",
-    "save": "Save",
-    "add": "Add transaction",
-    "recategorized": "Transaction recategorised",
-    "updated": "Transaction updated",
-    "added": "Transaction added",
-    "noManualAccount": "Transactions are typed in on accounts you fill by hand. Synchronised accounts will bring their own.",
-    "account": "Account",
-    "date": "Date",
-    "sides": {
-      "sent": "Sent",
-      "received": "Received",
-      "fee": "Fee",
-      "sentCurrency": "Sent currency",
-      "receivedCurrency": "Received currency",
-      "feeCurrency": "Fee currency"
-    },
-    "category": "Category",
-    "otherSide": "Other side",
-    "otherSideHint": "When it went to or came from another of your accounts.",
-    "note": "Note"
-  },
-  "transactionTypes": {
-    "fiat_deposit": "Fiat deposit",
-    "fiat_withdrawal": "Fiat withdrawal",
-    "buy": "Buy",
-    "sell": "Sell",
-    "trade": "Trade",
-    "self_transfer": "Own transfer",
-    "transfer_in": "Incoming transfer",
-    "transfer_out": "Outgoing transfer",
-    "staking_reward": "Staking reward",
-    "interest": "Interest",
-    "airdrop": "Airdrop",
-    "mining_reward": "Mining reward",
-    "payment_received": "Payment received",
-    "payment_sent": "Payment",
-    "gift_received": "Gift received",
-    "gift_sent": "Gift sent",
-    "fee": "Fee",
-    "loss": "Loss",
-    "uncategorized": "Uncategorized"
-  },
-  "accountsTable": {
-    "name": "Name",
-    "type": "Type",
-    "assets": "Assets",
-    "value": "Value",
-    "added": "Added",
-    "actions": "Actions",
-    "notSynced": "Not synced yet",
-    "empty": "Empty",
-    "liquidPart": "{amount} liquid",
-    "allLiquid": "All liquid",
-    "withoutRate": "{count, plural, one { · # without rate} other { · # without rate}}"
-  },
   "home": {
     "welcome": "Welcome, {name}",
     "description": "Everything you own, account by account, in one currency.",
@@ -475,7 +232,6 @@
     "start": {
       "title": "Get started",
       "description": "Build the picture of what you own.",
-      "accounts": "Add your bank, crypto and other <link>accounts</link>, then the assets each one holds.",
       "currency": "Choose the currency every amount is shown in from your <link>settings</link>."
     }
   },
@@ -507,7 +263,7 @@
       "title": "Danger zone",
       "description": "Neither of these can be undone, and neither has a grace period.",
       "eraseTitle": "Erase my data",
-      "eraseDetail": "Clears your sign-in trace, your tracked accounts and what your sign-in method told us. Your account and username stay.",
+      "eraseDetail": "Clears your sign-in trace and what your sign-in method told us. Your account and username stay.",
       "deleteTitle": "Delete my account",
       "deleteDetail": "Removes the account and everything attached to it. Nobody can bring it back.",
       "deleteSuperadmin": "A superadmin account cannot be deleted from the app. Its role is changed in the database only."
@@ -522,91 +278,6 @@
       "lastSignIn": "Last sign-in",
       "methods": "Sign-in methods"
     }
-  },
-  "accountsPage": {
-    "title": "Accounts",
-    "description": "Everything that holds part of what you own, in {currency}.",
-    "add": "Add account",
-    "search": "Search accounts…",
-    "empty": "No account yet. Add the first one to start building the picture.",
-    "noResult": "No result for this search.",
-    "rename": "Rename {name}",
-    "deleteDescription": "The account is removed from your list, with its assets, addresses and transactions.",
-    "deleted": "{name} deleted"
-  },
-  "accountView": {
-    "notFound": "Account not found",
-    "notFoundDetail": "It may have been deleted, or it is not yours to see.",
-    "accountDeleted": "{name} deleted",
-    "assetDeleted": "Asset deleted",
-    "rename": "Rename",
-    "deleteAccountDescription": "The account is removed from your list, with its assets, addresses and transactions.",
-    "value": "Account value",
-    "unpriced": "{count, plural, one {# without a rate, not counted} other {# without a rate, not counted}}",
-    "assets": "Assets",
-    "addAsset": "Add asset",
-    "synchronised": "Synchronised from its source. The assets appear once synchronisation is available.",
-    "emptyManual": "Nothing in this account yet. Add its first asset.",
-    "emptySynchronised": "Nothing synchronised yet.",
-    "asset": "Asset",
-    "liquidity": "Liquidity",
-    "assetValue": "Value",
-    "actions": "Actions",
-    "addresses": "Addresses",
-    "addAddress": "Add address",
-    "noAddress": "No address yet. Every address on file is one more transfer the app can recognise as yours.",
-    "seeTransactions": "See its transactions",
-    "back": "Accounts",
-    "liquid": "Liquid",
-    "nonLiquid": "Non-liquid",
-    "editAsset": "Edit {name}",
-    "deleteAssetDescription": "The asset is removed from this account."
-  },
-  "addressesPage": {
-    "title": "Addresses",
-    "description": "Every crypto address on file, across your accounts.",
-    "add": "Add address",
-    "search": "Search addresses…",
-    "allNetworks": "All networks",
-    "empty": "No address yet. Add one to a crypto account, or create an on-chain wallet.",
-    "noResult": "No result for this search.",
-    "address": "Address",
-    "network": "Network",
-    "account": "Account",
-    "added": "Added",
-    "actions": "Actions",
-    "copy": "Copy the address",
-    "editLabel": "Edit the label",
-    "thisAddress": "this address",
-    "deleteDescription": "It is removed from its account. Transactions already recorded keep it.",
-    "walletKeepsAddress": "A wallet keeps its address. Delete the wallet instead.",
-    "deleted": "Address deleted",
-    "copied": "Address copied"
-  },
-  "transactionsPage": {
-    "title": "Transactions",
-    "description": "What moved in and out of your accounts, and what it was.",
-    "add": "Add transaction",
-    "search": "Search transactions…",
-    "allAccounts": "All accounts",
-    "allCategories": "All categories",
-    "empty": "No transaction yet. Add one by hand, or wait for synchronised accounts to bring theirs.",
-    "noResult": "No result for these filters.",
-    "date": "Date",
-    "account": "Account",
-    "category": "Category",
-    "sent": "Sent",
-    "received": "Received",
-    "fee": "Fee (value today)",
-    "feeTitle": "Converted at today's rates",
-    "actions": "Actions",
-    "editLabel": "Edit the transaction",
-    "edit": "Edit",
-    "recategorize": "Recategorise",
-    "thisTransaction": "this transaction",
-    "deleteDescription": "It is removed from the account's history.",
-    "deleted": "Transaction deleted",
-    "todayRates": "Amounts are converted at today’s rates, not those of the day they moved: there is no price history yet."
   },
   "public": {
     "shell": {
