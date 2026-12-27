@@ -49,7 +49,6 @@ export function profile(fields: Partial<Profile> = {}): Profile {
     id: "user-1",
     username: "WittyFalcon4821",
     email: "ada@example.test",
-    role: "member",
     auth_providers: ["email"],
     base_currency_id: 1,
     email_confirmed_at: STAMP,

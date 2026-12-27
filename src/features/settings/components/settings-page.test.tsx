@@ -113,7 +113,7 @@ describe("the settings page", () => {
     ).toBeInTheDocument();
   });
 
-  it("lets a member erase their data or delete their account", () => {
+  it("lets the account erase its data or delete itself", () => {
     renderWithAuth(<SettingsPage />);
     const danger = card("Danger zone");
 
@@ -126,25 +126,6 @@ describe("the settings page", () => {
     ).toBeInTheDocument();
     expect(
       within(danger).getByRole("button", { name: "Delete my account" }),
-    ).toBeInTheDocument();
-  });
-
-  it("explains to a superadmin why the account cannot be deleted from here", () => {
-    renderWithAuth(<SettingsPage />, {
-      role: "superadmin",
-      isSuperadmin: true,
-      profile: profile({ role: "superadmin" }),
-    });
-    const danger = card("Danger zone");
-
-    expect(danger).toHaveTextContent(
-      /A superadmin account cannot be deleted from the app/,
-    );
-    expect(
-      within(danger).queryByRole("button", { name: "Delete my account" }),
-    ).not.toBeInTheDocument();
-    expect(
-      within(danger).getByRole("button", { name: "Erase my data" }),
     ).toBeInTheDocument();
   });
 
@@ -179,7 +160,6 @@ describe("the settings page", () => {
   it("fills the gaps in a profile that has not signed in yet", () => {
     renderWithAuth(<SettingsPage />, {
       user: null,
-      role: null,
       profile: profile({
         email: "profile@example.test",
         auth_providers: [],

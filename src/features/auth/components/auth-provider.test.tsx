@@ -79,14 +79,13 @@ describe("the auth provider", () => {
     expect(result.current.session).toBeNull();
     expect(result.current.user).toBeNull();
     expect(result.current.profile).toBeNull();
-    expect(result.current.role).toBeNull();
     expect(result.current.configError).toBeNull();
   });
 
   it("restores the session and reads the profile that goes with it", async () => {
     restores(session());
     respond("profiles", {
-      data: profile({ role: "superadmin" }),
+      data: profile(),
       error: null,
     });
     const { result } = renderAuth();
@@ -94,8 +93,6 @@ describe("the auth provider", () => {
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     expect(result.current.user?.id).toBe("user-1");
     expect(result.current.profile?.username).toBe("WittyFalcon4821");
-    expect(result.current.role).toBe("superadmin");
-    expect(result.current.isSuperadmin).toBe(true);
     expect(result.current.isMfaChallengeRequired).toBe(false);
   });
 

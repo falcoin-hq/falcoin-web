@@ -1,5 +1,5 @@
 /*
- * Renders a component under a fake AuthContext, signed in as a member unless
+ * Renders a component under a fake AuthContext, signed in unless
  * the test says otherwise.
  */
 import type { Session } from "@supabase/supabase-js";
@@ -42,9 +42,7 @@ export function authValue(
     session: current,
     user: current.user,
     profile: profile(),
-    role: "member",
     configError: null,
-    isSuperadmin: false,
     isPasswordRecovery: false,
     endPasswordRecovery: vi.fn(),
     isMfaChallengeRequired: false,

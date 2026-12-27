@@ -15,7 +15,7 @@ import { useAuth } from "@/hooks/use-auth";
 
 export function SettingsPage(): React.JSX.Element {
   const t = useTranslations("settings");
-  const { profile, user, isLoading, isSuperadmin } = useAuth();
+  const { profile, user, isLoading } = useAuth();
 
   if (isLoading) return <Spinner />;
 
@@ -36,7 +36,7 @@ export function SettingsPage(): React.JSX.Element {
             baseCurrencyId={profile.base_currency_id}
           />
           <SecurityCard />
-          <DangerCard username={profile.username} isSuperadmin={isSuperadmin} />
+          <DangerCard username={profile.username} />
         </div>
 
         <AccountFacts profile={profile} email={user?.email ?? profile.email} />

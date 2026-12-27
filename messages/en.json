@@ -38,7 +38,7 @@
     "requestRefused": "The service refused the request (code {code}). Reload the page and try again.",
     "accountNotFound": "This account no longer exists.",
     "usernameMismatch": "The username you typed does not match this account.",
-    "superadminProtected": "A superadmin account cannot be deleted from the app.",
+    "accountProtected": "This account cannot be deleted from the app.",
     "serviceNotConfigured": "The service is not fully set up yet. Try again later.",
     "serviceFailed": "The service could not finish this. Try again in a moment.",
     "securityKeyCancelled": "Your security key or passkey did not answer, or the request was cancelled. Try again.",
@@ -186,11 +186,6 @@
     "settings": "Settings",
     "signOut": "Sign out",
     "mainNavigation": "Main",
-    "roles": {
-      "member": "Member",
-      "admin": "Admin",
-      "superadmin": "Superadmin"
-    },
     "nav": {
       "home": "Home"
     },
@@ -302,8 +297,7 @@
       "eraseTitle": "Erase my data",
       "eraseDetail": "Clears your sign-in trace and what your sign-in method told us. Your account and username stay.",
       "deleteTitle": "Delete my account",
-      "deleteDetail": "Removes the account and everything attached to it. Nobody can bring it back.",
-      "deleteSuperadmin": "A superadmin account cannot be deleted from the app. Its role is changed in the database only."
+      "deleteDetail": "Removes the account and everything attached to it. Nobody can bring it back."
     },
     "facts": {
       "title": "Account",

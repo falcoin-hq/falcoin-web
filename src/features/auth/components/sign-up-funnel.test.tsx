@@ -32,7 +32,7 @@ vi.mock("@/features/auth/lib/wallet", () => ({
   signInWithWallet: (...args: unknown[]) => wallets.signInWithWallet(...args),
 }));
 
-const signedOut = { session: null, user: null, profile: null, role: null };
+const signedOut = { session: null, user: null, profile: null };
 
 const click = (name: string | RegExp) =>
   userEvent.click(screen.getByRole("button", { name }));

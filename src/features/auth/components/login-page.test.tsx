@@ -45,7 +45,7 @@ vi.mock("@/features/auth/lib/wallet", () => ({
   signInWithWallet: (...args: unknown[]) => wallets.signInWithWallet(...args),
 }));
 
-const signedOut = { session: null, user: null, profile: null, role: null };
+const signedOut = { session: null, user: null, profile: null };
 
 function wallet(name: string, icon = ""): DiscoveredWallet {
   return {

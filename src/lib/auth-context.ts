@@ -6,7 +6,6 @@ import type { Session, User } from "@supabase/supabase-js";
 import * as React from "react";
 
 import type { Profile } from "@/lib/profile";
-import type { AppRole } from "@/lib/roles";
 
 export type AuthFailure = {
   title: "restoreSession" | "loadProfile" | "signOut";
@@ -20,9 +19,7 @@ export type AuthContextValue = {
   session: Session | null;
   user: User | null;
   profile: Profile | null;
-  role: AppRole | null;
   configError: string | null;
-  isSuperadmin: boolean;
   isPasswordRecovery: boolean;
   endPasswordRecovery: () => void;
   isMfaChallengeRequired: boolean;

@@ -25,7 +25,7 @@ type ErrorKey =
   | "requestRefused"
   | "accountNotFound"
   | "usernameMismatch"
-  | "superadminProtected"
+  | "accountProtected"
   | "serviceNotConfigured"
   | "serviceFailed"
   | "securityKeyCancelled"
@@ -81,7 +81,7 @@ const KEY_OF_CODE: Partial<Record<string, ErrorKey>> = {
   "auth.invalidSession": "sessionExpired",
   "users.notFound": "accountNotFound",
   "users.usernameMismatch": "usernameMismatch",
-  "users.superadminProtected": "superadminProtected",
+  "users.superadminProtected": "accountProtected",
   "server.notConfigured": "serviceNotConfigured",
   "server.failed": "serviceFailed",
 };

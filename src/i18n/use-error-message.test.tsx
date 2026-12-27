@@ -27,7 +27,7 @@ describe("useErrorMessage", () => {
 describe("the messages of a refused Edge Function", () => {
   const CODES = [
     ["users.usernameMismatch", "usernameMismatch"],
-    ["users.superadminProtected", "superadminProtected"],
+    ["users.superadminProtected", "accountProtected"],
     ["users.notFound", "accountNotFound"],
     ["auth.invalidSession", "sessionExpired"],
     ["server.notConfigured", "serviceNotConfigured"],

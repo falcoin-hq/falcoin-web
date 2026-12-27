@@ -25,7 +25,7 @@ describe("describeError", () => {
     ["auth.invalidSession", "sessionExpired"],
     ["users.notFound", "accountNotFound"],
     ["users.usernameMismatch", "usernameMismatch"],
-    ["users.superadminProtected", "superadminProtected"],
+    ["users.superadminProtected", "accountProtected"],
     ["server.notConfigured", "serviceNotConfigured"],
     ["server.failed", "serviceFailed"],
     ["mfa_factor_name_conflict", "factorNameTaken"],

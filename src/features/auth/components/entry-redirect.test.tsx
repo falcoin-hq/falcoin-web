@@ -11,7 +11,7 @@ vi.mock(
   async () => (await import("@/test/navigation")).navigationModule,
 );
 
-const signedOut = { session: null, user: null, profile: null, role: null };
+const signedOut = { session: null, user: null, profile: null };
 
 describe("the entry page", () => {
   it("sends a signed-in visitor home", () => {

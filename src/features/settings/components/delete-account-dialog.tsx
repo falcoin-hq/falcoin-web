@@ -2,7 +2,7 @@
  * Deleting one's own account: type the username, then confirm once more on a
  * second screen with different words and buttons, so nothing here can be
  * finished by clicking twice in the same place. The Edge Function checks the
- * username again, and refuses a superadmin.
+ * username again, and may refuse an account it protects.
  */
 "use client";
 

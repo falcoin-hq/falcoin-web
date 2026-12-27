@@ -20,7 +20,7 @@ function sidebar(name = "Main"): HTMLElement {
 }
 
 describe("the app shell", () => {
-  it("offers a member their own pages and nothing else", () => {
+  it("offers the signed-in person their own pages and nothing else", () => {
     renderWithAuth(<AppShell>content</AppShell>);
 
     expect(
@@ -56,18 +56,16 @@ describe("the app shell", () => {
     ).not.toHaveAttribute("aria-current");
   });
 
-  it("names the account by its username and its role", () => {
+  it("names the account by its username, without any role", () => {
     renderWithAuth(<AppShell>content</AppShell>);
 
     const menu = screen.getByRole("button", { name: "Account menu" });
-    expect(menu).toHaveTextContent("WittyFalcon4821");
-    expect(menu).toHaveTextContent("Member");
+    expect(menu).toHaveTextContent(/^WittyFalcon4821$/);
   });
 
   it("falls back on the email, then on a generic name, before the profile loads", () => {
     const { unmount } = renderWithAuth(<AppShell>content</AppShell>, {
       profile: null,
-      role: null,
     });
     expect(
       screen.getByRole("button", { name: "Account menu" }),
@@ -76,7 +74,6 @@ describe("the app shell", () => {
 
     renderWithAuth(<AppShell>content</AppShell>, {
       profile: null,
-      role: null,
       session: null,
       user: null,
     });

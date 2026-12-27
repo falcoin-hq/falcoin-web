@@ -17,7 +17,6 @@ import {
   type AuthContextValue,
   type AuthFailure,
 } from "@/lib/auth-context";
-import { hasRoleAtLeast } from "@/lib/roles";
 
 export type AuthProviderProps = { children: React.ReactNode };
 
@@ -79,7 +78,6 @@ export function AuthProvider({
 
   const isWaitingForProfile =
     userId !== null && !secondFactor.isRequired && !own.isLoaded;
-  const role = own.profile?.role ?? null;
 
   const value = React.useMemo<AuthContextValue>(
     () => ({
@@ -90,9 +88,7 @@ export function AuthProvider({
       session: auth.session,
       user: auth.session?.user ?? null,
       profile: own.profile,
-      role,
       configError: isConfigured ? null : CONFIG_ERROR,
-      isSuperadmin: hasRoleAtLeast(role, "superadmin"),
       isPasswordRecovery: auth.isPasswordRecovery,
       endPasswordRecovery,
       isMfaChallengeRequired: secondFactor.isRequired,
@@ -110,7 +106,6 @@ export function AuthProvider({
       isWaitingForProfile,
       own.profile,
       own.refresh,
-      role,
       isConfigured,
       endPasswordRecovery,
       signOut,

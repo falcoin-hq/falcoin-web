@@ -95,9 +95,9 @@ describe("the delete account dialog", () => {
     ).toBeInTheDocument();
   });
 
-  it("reports a refusal, such as the one a superadmin gets, and stays", async () => {
+  it("reports a refusal, such as for a protected account, and stays", async () => {
     deleteOwnAccount.mockRejectedValueOnce(
-      new Error("A superadmin account cannot be deleted from the application."),
+      new Error("This account cannot be deleted from the app."),
     );
     renderWithAuth(<DeleteAccountDialog username="WittyFalcon4821" />);
     await openAndType("WittyFalcon4821");

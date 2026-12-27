@@ -14,7 +14,6 @@ describe("the home page", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("ada@example.test")).toBeInTheDocument();
     expect(screen.getByText(/Sep 26, 2026/)).toBeInTheDocument();
-    expect(screen.queryByText("Member")).not.toBeInTheDocument();
   });
 
   it("points at the settings", () => {
@@ -38,7 +37,7 @@ describe("the home page", () => {
   });
 
   it("shows dashes until the profile is known", () => {
-    renderWithAuth(<HomePage />, { profile: null, role: null, user: null });
+    renderWithAuth(<HomePage />, { profile: null, user: null });
 
     expect(
       screen.getByRole("heading", { name: "Welcome," }),

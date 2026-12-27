@@ -38,7 +38,7 @@
     "requestRefused": "Le service a refusé la requête (code {code}). Rechargez la page et réessayez.",
     "accountNotFound": "Ce compte n'existe plus.",
     "usernameMismatch": "Le nom d'utilisateur saisi ne correspond pas à ce compte.",
-    "superadminProtected": "Un compte superadmin ne peut pas être supprimé depuis l'application.",
+    "accountProtected": "Ce compte ne peut pas être supprimé depuis l'application.",
     "serviceNotConfigured": "Le service n'est pas encore entièrement configuré. Réessayez plus tard.",
     "serviceFailed": "Le service n'a pas pu aller au bout. Réessayez dans un instant.",
     "securityKeyCancelled": "Votre clé de sécurité ou votre passkey n'a pas répondu, ou la demande a été annulée. Réessayez.",
@@ -186,11 +186,6 @@
     "settings": "Réglages",
     "signOut": "Se déconnecter",
     "mainNavigation": "Principal",
-    "roles": {
-      "member": "Membre",
-      "admin": "Administrateur",
-      "superadmin": "Super-administrateur"
-    },
     "nav": {
       "home": "Accueil"
     },
@@ -302,8 +297,7 @@
       "eraseTitle": "Effacer mes données",
       "eraseDetail": "Efface votre trace de connexion et ce que votre méthode de connexion nous a transmis. Votre compte et votre nom d'utilisateur restent.",
       "deleteTitle": "Supprimer mon compte",
-      "deleteDetail": "Supprime le compte et tout ce qui y est rattaché. Personne ne peut le restaurer.",
-      "deleteSuperadmin": "Un compte superadmin ne peut pas être supprimé depuis l'application. Son rôle ne se change que dans la base de données."
+      "deleteDetail": "Supprime le compte et tout ce qui y est rattaché. Personne ne peut le restaurer."
     },
     "facts": {
       "title": "Compte",

@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl";
 import type * as React from "react";
 
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -22,7 +21,7 @@ import { SETTINGS_PATH } from "@/lib/paths";
 
 export function AccountMenu(): React.JSX.Element {
   const t = useTranslations("layout");
-  const { user, profile, role, signOut } = useAuth();
+  const { user, profile, signOut } = useAuth();
 
   return (
     <DropdownMenu>
@@ -33,7 +32,6 @@ export function AccountMenu(): React.JSX.Element {
         <span className="max-w-40 truncate">
           {profile?.username ?? user?.email ?? t("account")}
         </span>
-        {role ? <Badge variant="secondary">{t(`roles.${role}`)}</Badge> : null}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuGroup>

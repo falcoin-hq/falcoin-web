@@ -13,15 +13,9 @@ import {
 import { DeleteAccountDialog } from "@/features/settings/components/delete-account-dialog";
 import { EraseDataDialog } from "@/features/settings/components/erase-data-dialog";
 
-export type DangerCardProps = {
-  username: string;
-  isSuperadmin: boolean;
-};
+export type DangerCardProps = { username: string };
 
-export function DangerCard({
-  username,
-  isSuperadmin,
-}: DangerCardProps): React.JSX.Element {
+export function DangerCard({ username }: DangerCardProps): React.JSX.Element {
   const t = useTranslations("settings.danger");
 
   return (
@@ -43,11 +37,9 @@ export function DangerCard({
         <div className="flex items-center justify-between gap-4 pt-4">
           <div className="space-y-1">
             <p className="text-sm font-medium">{t("deleteTitle")}</p>
-            <p className="text-sm text-muted-foreground">
-              {isSuperadmin ? t("deleteSuperadmin") : t("deleteDetail")}
-            </p>
+            <p className="text-sm text-muted-foreground">{t("deleteDetail")}</p>
           </div>
-          {isSuperadmin ? null : <DeleteAccountDialog username={username} />}
+          <DeleteAccountDialog username={username} />
         </div>
       </CardContent>
     </Card>
