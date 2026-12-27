@@ -32,7 +32,13 @@
     "codeRefused": "Ce code n'a pas été accepté.",
     "network": "Le service est injoignable. Vérifiez votre connexion et réessayez.",
     "unknownCode": "Une erreur est survenue (code {code}). Réessayez, et prévenez-nous si elle persiste.",
-    "unexpected": "Une erreur est survenue. Réessayez, et prévenez-nous si elle persiste."
+    "unexpected": "Une erreur est survenue. Réessayez, et prévenez-nous si elle persiste.",
+    "requestRefused": "Le service a refusé la requête (code {code}). Rechargez la page et réessayez.",
+    "accountNotFound": "Ce compte n'existe plus.",
+    "usernameMismatch": "Le nom d'utilisateur saisi ne correspond pas à ce compte.",
+    "superadminProtected": "Un compte superadmin ne peut pas être supprimé depuis l'application.",
+    "serviceNotConfigured": "Le service n'est pas encore entièrement configuré. Réessayez plus tard.",
+    "serviceFailed": "Le service n'a pas pu aller au bout. Réessayez dans un instant."
   },
   "toasts": {
     "auth": {

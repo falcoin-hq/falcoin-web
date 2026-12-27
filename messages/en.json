@@ -32,7 +32,13 @@
     "network": "The service could not be reached. Check your connection and try again.",
     "unknownCode": "Something went wrong (code {code}). Try again, and tell us if it persists.",
     "unexpected": "Something went wrong. Try again, and tell us if it persists.",
-    "codeRefused": "That code was not accepted."
+    "codeRefused": "That code was not accepted.",
+    "requestRefused": "The service refused the request (code {code}). Reload the page and try again.",
+    "accountNotFound": "This account no longer exists.",
+    "usernameMismatch": "The username you typed does not match this account.",
+    "superadminProtected": "A superadmin account cannot be deleted from the app.",
+    "serviceNotConfigured": "The service is not fully set up yet. Try again later.",
+    "serviceFailed": "The service could not finish this. Try again in a moment."
   },
   "toasts": {
     "auth": {

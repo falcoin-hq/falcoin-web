@@ -18,10 +18,31 @@ describe("describeError", () => {
     ["over_request_rate_limit", "tooManyRequests"],
     ["web3_signature_invalid", "walletRefused"],
     ["mfa_verification_failed", "codeRefused"],
+    ["request.methodNotAllowed", "requestRefused"],
+    ["request.malformedBody", "requestRefused"],
+    ["request.invalidParameters", "requestRefused"],
+    ["auth.missingAuthorization", "sessionExpired"],
+    ["auth.invalidSession", "sessionExpired"],
+    ["users.notFound", "accountNotFound"],
+    ["users.usernameMismatch", "usernameMismatch"],
+    ["users.superadminProtected", "superadminProtected"],
+    ["server.notConfigured", "serviceNotConfigured"],
+    ["server.failed", "serviceFailed"],
   ])("maps %s to the %s message", (code, key) => {
     expect(describeError({ code, message: "server words" })).toEqual({
       key,
       code,
+    });
+  });
+
+  it("keeps the code of a function refusal it does not know, for support", () => {
+    expect(describeError({ code: "users.somethingNew" })).toEqual({
+      key: "unknownCode",
+      code: "users.somethingNew",
+    });
+    expect(describeError({ code: "http.502" })).toEqual({
+      key: "unknownCode",
+      code: "http.502",
     });
   });
 

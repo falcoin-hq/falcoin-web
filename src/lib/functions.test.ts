@@ -1,7 +1,12 @@
+import {
+  FunctionsFetchError,
+  FunctionsHttpError,
+  FunctionsRelayError,
+} from "@supabase/supabase-js";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
-import { invokeFunction } from "@/lib/functions";
+import { FunctionError, invokeFunction } from "@/lib/functions";
 import { fakeSupabase } from "@/test/supabase";
 
 vi.mock(
@@ -14,6 +19,14 @@ const CALL = {
   body: { username: "Ada" },
   schema: z.object({ user_id: z.string() }),
 };
+
+function failsWith(error: unknown): void {
+  fakeSupabase.functions.invoke.mockResolvedValueOnce({ data: null, error });
+}
+
+function answer(body: string, status: number): Response {
+  return new Response(body, { status });
+}
 
 describe("invokeFunction", () => {
   it("posts the body and hands back the parsed answer", async () => {
@@ -38,13 +51,43 @@ describe("invokeFunction", () => {
     await expect(invokeFunction(CALL)).rejects.toThrow();
   });
 
-  it("passes on the error of a refused call", async () => {
-    const refusal = new Error("non-2xx");
-    fakeSupabase.functions.invoke.mockResolvedValueOnce({
-      data: null,
-      error: refusal,
+  it("throws the code the function refused with", async () => {
+    failsWith(
+      new FunctionsHttpError(
+        answer(JSON.stringify({ error: "users.usernameMismatch" }), 400),
+      ),
+    );
+
+    const refusal = await invokeFunction(CALL).catch((error: unknown) => error);
+
+    expect(refusal).toBeInstanceOf(FunctionError);
+    expect(refusal).toMatchObject({ code: "users.usernameMismatch" });
+  });
+
+  it("throws the status of a reply that carries no code", async () => {
+    failsWith(new FunctionsRelayError(answer("<html>Bad gateway</html>", 502)));
+    await expect(invokeFunction(CALL)).rejects.toMatchObject({
+      code: "http.502",
     });
 
-    await expect(invokeFunction(CALL)).rejects.toBe(refusal);
+    failsWith(
+      new FunctionsHttpError(answer(JSON.stringify({ error: "" }), 500)),
+    );
+    await expect(invokeFunction(CALL)).rejects.toMatchObject({
+      code: "http.500",
+    });
+  });
+
+  it("throws a network failure when no answer came back", async () => {
+    failsWith(new FunctionsFetchError(new TypeError("Failed to fetch")));
+
+    await expect(invokeFunction(CALL)).rejects.toBeInstanceOf(TypeError);
+  });
+
+  it("passes on an error that is not a function error", async () => {
+    const unexpected = new Error("unexpected");
+    failsWith(unexpected);
+
+    await expect(invokeFunction(CALL)).rejects.toBe(unexpected);
   });
 });

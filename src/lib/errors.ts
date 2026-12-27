@@ -1,7 +1,8 @@
 /*
  * Turns whatever Supabase threw into a message key a person can act on, keyed
- * on Postgres and GoTrue error codes and never on server text, which is in
- * English and names tables and constraints. The interface translates the key.
+ * on the codes of Postgres, GoTrue and the Edge Functions and never on server
+ * text, which is in English and names tables and constraints. The interface
+ * translates the key; a code it does not know is shown as is, for support.
  */
 import { z } from "zod";
 
@@ -21,6 +22,12 @@ type ErrorKey =
   | "tooManyRequests"
   | "walletRefused"
   | "codeRefused"
+  | "requestRefused"
+  | "accountNotFound"
+  | "usernameMismatch"
+  | "superadminProtected"
+  | "serviceNotConfigured"
+  | "serviceFailed"
   | "network"
   | "unknownCode"
   | "unexpected";
@@ -50,6 +57,16 @@ const KEY_OF_CODE: Partial<Record<string, ErrorKey>> = {
   over_request_rate_limit: "tooManyRequests",
   web3_signature_invalid: "walletRefused",
   mfa_verification_failed: "codeRefused",
+  "request.methodNotAllowed": "requestRefused",
+  "request.malformedBody": "requestRefused",
+  "request.invalidParameters": "requestRefused",
+  "auth.missingAuthorization": "sessionExpired",
+  "auth.invalidSession": "sessionExpired",
+  "users.notFound": "accountNotFound",
+  "users.usernameMismatch": "usernameMismatch",
+  "users.superadminProtected": "superadminProtected",
+  "server.notConfigured": "serviceNotConfigured",
+  "server.failed": "serviceFailed",
 };
 
 const KEY_OF_DUPLICATE: Partial<Record<string, ErrorKey>> = {
