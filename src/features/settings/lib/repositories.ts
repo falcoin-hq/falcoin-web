@@ -2,11 +2,10 @@
  * The writes of the settings. Anything needing a privileged key is an Edge
  * Function call: a static export has no server to hide one in.
  */
-import { z } from "zod";
-
 import type { ProfileFormValues } from "@/features/settings/lib/schemas";
 import { invokeFunction } from "@/lib/functions";
 import { getSupabase } from "@/lib/supabase";
+import { z } from "@/lib/zod";
 
 async function updateOwnProfile(
   userId: string,

@@ -4,7 +4,7 @@
  * text, which is in English and names tables and constraints. The interface
  * translates the key; a code it does not know is shown as is, for support.
  */
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 type ErrorKey =
   | "forbidden"

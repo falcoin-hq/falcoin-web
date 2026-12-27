@@ -6,9 +6,9 @@
  * that never got an answer is thrown as a network failure.
  */
 import { FunctionsError } from "@supabase/supabase-js";
-import { z } from "zod";
 
 import { getSupabase } from "@/lib/supabase";
+import { z } from "@/lib/zod";
 
 type FunctionCall<Schema extends z.ZodType> = {
   name: string;

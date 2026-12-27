@@ -2,14 +2,13 @@
  * The reads of the settings, already filtered by RLS. Large tables are paged,
  * since PostgREST stops at max_rows without saying so.
  */
-import { z } from "zod";
-
 import {
   type Currency,
   CURRENCY_COLUMNS,
   currencyRowSchema,
 } from "@/features/settings/lib/currencies";
 import { getSupabase } from "@/lib/supabase";
+import { z } from "@/lib/zod";
 
 const PAGE_SIZE = 1000;
 

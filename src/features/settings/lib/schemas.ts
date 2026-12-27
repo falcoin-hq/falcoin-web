@@ -2,7 +2,7 @@
  * The settings forms. Every message is a key of the "validation" messages,
  * translated by FormField.
  */
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 export const profileFormSchema = z.object({
   username: z

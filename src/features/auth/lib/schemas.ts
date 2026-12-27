@@ -2,7 +2,7 @@
  * The sign-in and password forms. Every message is a key of the "validation"
  * messages, translated by FormField.
  */
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 const passwordSchema = z
   .string()

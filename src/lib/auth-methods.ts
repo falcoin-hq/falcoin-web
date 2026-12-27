@@ -2,7 +2,7 @@
  * The three ways into Falcoin, in the order the sign-up funnel offers them.
  * Labels and descriptions are message keys under "auth.methods".
  */
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 export const AUTH_METHODS = ["google", "web3", "email"] as const;
 

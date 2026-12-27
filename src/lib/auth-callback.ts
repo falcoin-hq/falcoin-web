@@ -4,7 +4,7 @@
  * snapshot of the URL when it is evaluated, before the client exists, so the
  * refusal and the recovery flow can still be read afterwards.
  */
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 const callbackErrorSchema = z.object({
   code: z.string().nullable(),

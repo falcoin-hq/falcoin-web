@@ -5,9 +5,9 @@
  * What a page receives from an extension is parsed before use.
  */
 import type { EthereumWallet } from "@supabase/supabase-js";
-import { z } from "zod";
 
 import { getSupabase } from "@/lib/supabase";
+import { z } from "@/lib/zod";
 
 const ANNOUNCE_EVENT = "eip6963:announceProvider";
 const REQUEST_EVENT = "eip6963:requestProvider";

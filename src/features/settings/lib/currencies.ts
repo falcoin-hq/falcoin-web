@@ -2,7 +2,7 @@
  * The currencies the base currency is picked from, as the app reads them,
  * and how the picker names and matches them.
  */
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 export const CURRENCY_COLUMNS =
   "id, key, kind, symbol, name, cmc_rank, delisted_at";

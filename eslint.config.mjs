@@ -49,6 +49,24 @@ export default defineConfig([
     },
   },
   ...conventions,
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/lib/zod.ts"],
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "zod",
+              message:
+                "Import z from @/lib/zod: it turns off the JIT compiler, whose new Function the Content Security Policy blocks.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   comments.recommended,
   {
     rules: { "@eslint-community/eslint-comments/no-use": "error" },

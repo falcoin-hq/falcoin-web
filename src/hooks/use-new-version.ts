@@ -8,7 +8,8 @@
 "use client";
 
 import * as React from "react";
-import { z } from "zod";
+
+import { z } from "@/lib/zod";
 
 const DEFAULT_POLL_MS = 10 * 60_000;
 

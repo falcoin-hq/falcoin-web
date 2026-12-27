@@ -5,9 +5,8 @@
  * anything with it. Outside Cloudflare the request fails and the country stays
  * unknown.
  */
-import { z } from "zod";
-
 import { readStoredValue, storeValue } from "@/lib/browser-storage";
+import { z } from "@/lib/zod";
 
 const CACHE_KEY = "app.country";
 

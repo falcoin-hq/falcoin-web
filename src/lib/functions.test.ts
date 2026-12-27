@@ -4,9 +4,9 @@ import {
   FunctionsRelayError,
 } from "@supabase/supabase-js";
 import { describe, expect, it, vi } from "vitest";
-import { z } from "zod";
 
 import { FunctionError, invokeFunction } from "@/lib/functions";
+import { z } from "@/lib/zod";
 import { fakeSupabase } from "@/test/supabase";
 
 vi.mock(
