@@ -187,8 +187,8 @@ jobs:
       - name: Scan the repository with the project rules
         run: semgrep scan --config semgrep/ --error --metrics=off --disable-version-check
 
-  summary:
-    name: CI Summary
+  ci-ok:
+    name: CI_OK
     if: always()
     needs:
       - lint

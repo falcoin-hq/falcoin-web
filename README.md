@@ -244,9 +244,9 @@ you can run locally:
 | Dependency review | GitHub's dependency review, failing on any known vulnerability |
 | CodeQL | CodeQL `security-extended` for JavaScript and TypeScript |
 | Semgrep project rules | `semgrep --test semgrep/`, then `semgrep scan --config semgrep/ --error` |
-| CI Summary | Fails unless every job above succeeded |
+| CI_OK | Fails unless every job above succeeded |
 
-**CI Summary** always runs and is the only check the branch rules need. In CI,
+**CI_OK** always runs and is the only check the branch rules need. In CI,
 gitleaks is downloaded at a pinned version and checked against its SHA-256
 before use.
 
