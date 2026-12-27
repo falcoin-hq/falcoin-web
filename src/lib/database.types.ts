@@ -195,6 +195,9 @@ isOneToOne: false
 "is_owner":
 { Args: { "owner_id": string }; Returns: boolean
                            },
+"list_audit_log":
+{ Args: { "action_name": string,"actor": string,"page_limit": number,"page_offset": number }; Returns: Json
+                           },
 "list_users":
 { Args: { "ascending": boolean,"page_limit": number,"page_offset": number,"search": string,"sort_column": string }; Returns: Json
                            },
