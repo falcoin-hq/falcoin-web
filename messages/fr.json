@@ -41,7 +41,15 @@
     "serviceFailed": "Le service n'a pas pu aller au bout. Réessayez dans un instant.",
     "factorNameTaken": "L'un de vos seconds facteurs porte déjà ce nom. Choisissez-en un autre.",
     "tooManyFactors": "Votre compte a déjà autant de seconds facteurs qu'il peut en avoir. Retirez-en un d'abord.",
-    "challengeExpired": "Cela a pris trop de temps. Réessayez."
+    "challengeExpired": "Cela a pris trop de temps. Réessayez.",
+    "secondFactorFirst": "Cette action demande votre second facteur : déconnectez-vous, puis reconnectez-vous en saisissant le code de votre application d'authentification.",
+    "passkeysUnavailable": "Les passkeys ne sont pas disponibles pour le moment.",
+    "passkeyUnknown": "Cette passkey n'ouvre aucun compte Falcoin. Connectez-vous autrement, puis ajoutez-la dans vos réglages.",
+    "passkeyRefused": "Votre passkey n'a pas été acceptée. Réessayez.",
+    "passkeyFailed": "Votre passkey n'a pas répondu. Réessayez.",
+    "passkeyAlreadyAdded": "Cette passkey est déjà enregistrée sur votre compte.",
+    "passkeyWrongAddress": "Les passkeys ne peuvent pas être utilisées à cette adresse.",
+    "tooManyPasskeys": "Votre compte a déjà autant de passkeys qu'il peut en avoir. Supprimez-en une d'abord."
   },
   "toasts": {
     "auth": {
@@ -77,6 +85,10 @@
       "noneDetail": "Se connecter avec un portefeuille nécessite une extension de portefeuille Ethereum, comme MetaMask ou Rabby. Installez-en une, puis réessayez.",
       "findOne": "Trouver un portefeuille",
       "searchAgain": "Chercher à nouveau"
+    },
+    "passkey": {
+      "continue": "Se connecter avec une passkey",
+      "unavailable": "Les passkeys ne sont pas disponibles sur cette page : votre navigateur ne les propose que sur une adresse sécurisée (https)."
     },
     "methods": {
       "google": {
@@ -146,15 +158,15 @@
   "twoFactor": {
     "codeLabel": "Code à six chiffres",
     "on": "La double authentification est activée",
-    "onDetail": "La connexion vous demandera désormais un code en plus de votre mot de passe. Gardez votre application d'authentification là où vous l'aurez encore si vous perdez cet appareil : si vous perdez les deux, contactez le support pour la désactiver. Il n'y a pas de codes de secours.",
+    "onDetail": "La connexion vous demandera désormais aussi un code, quelle que soit votre façon de vous connecter. Gardez votre application d'authentification là où vous l'aurez encore si vous perdez cet appareil : si vous perdez les deux, contactez le support pour la désactiver. Il n'y a pas de codes de secours.",
     "done": "Terminé",
     "welcomeTitle": "Protégez votre compte",
     "setupTitle": "Configurer la double authentification",
-    "welcomeDescription": "Ajoutez un code d'application d'authentification en plus de votre mot de passe. Cela prend environ une minute, et vous pouvez le faire plus tard depuis vos réglages.",
+    "welcomeDescription": "Ajoutez un code d'application d'authentification en plus de votre façon de vous connecter. Cela prend environ une minute, et vous pouvez le faire plus tard depuis vos réglages.",
     "setupDescription": "Scannez le code avec une application d'authentification, puis saisissez les six chiffres qu'elle affiche.",
     "qrAlt": "QR code pour votre application d'authentification",
     "howTitle": "Comment ça marche ?",
-    "howIntro": "Une application d'authentification transforme un secret partagé avec nous en un code à six chiffres qui change toutes les trente secondes. Nous demandons ce code à la connexion : connaître votre mot de passe ne suffit plus pour se connecter à votre place.",
+    "howIntro": "Une application d'authentification transforme un secret partagé avec nous en un code à six chiffres qui change toutes les trente secondes. Nous demandons ce code à la connexion : connaître votre mot de passe ou détenir votre passkey ne suffit plus pour se connecter à votre place.",
     "howInstall": "Installez une application d'authentification sur votre téléphone : Google Authenticator, Microsoft Authenticator et Authy sont gratuites, et n'importe laquelle convient. Si votre gestionnaire de mots de passe le propose, cela fonctionne aussi.",
     "howScan": "Ouvrez-la, choisissez d'ajouter un compte, puis scannez le code affiché sur cet écran avec l'appareil photo.",
     "howType": "Elle affichera un code à six chiffres pour ce site. Saisissez le code actuel ci-dessous.",

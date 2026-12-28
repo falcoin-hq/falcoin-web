@@ -50,10 +50,9 @@ cp .env.example .env.local
 pnpm run dev
 ```
 
-The development server listens on <http://localhost:3000>. Security keys and
-passkeys only work there, on `localhost`: WebAuthn binds them to the host name,
-and the local Supabase Auth expects that one, not `127.0.0.1` nor another local
-name. When the app runs on another machine, forward its ports (3000 and 54321)
+The development server listens on <http://localhost:3000>. Passkeys only work
+there, on `localhost`: WebAuthn binds them to the host name, and the local
+Supabase Auth expects that one, not `127.0.0.1` nor another local name. When the app runs on another machine, forward its ports (3000 and 54321)
 and open `localhost`.
 
 ### Environment
@@ -103,9 +102,10 @@ check, coverage and the build before a push.
 
 ## What the app does
 
-- **Sign-in** with Google or with an email and a password, email confirmation
-  enforced. The methods offered are declared in `src/lib/auth-methods.ts`,
-  and the one used last on this device is listed first.
+- **Sign-in** with Google, a wallet, a passkey or an email and a password,
+  email confirmation enforced. The ways to sign up are declared in
+  `src/lib/auth-methods.ts`; a passkey only signs in, once added from
+  `/settings`. The method used last on this device is pointed out.
 - **Two-factor authentication**, optional: an authenticator app (TOTP),
   offered once after signing up and managed from `/settings`, where it can be
   replaced or removed. Signing in then asks for its code.

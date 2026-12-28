@@ -97,6 +97,9 @@ function createAuth() {
     signUp: answered({ user: null, session: null }),
     signInWithOtp: answered({ user: null, session: null }),
     signInWithWeb3: answered({ user: null, session: null }),
+    signInWithPasskey: answered({ user: null, session: null }),
+    registerPasskey: answered(),
+    passkey: { list: answered([]), update: answered(), delete: answered() },
     resetPasswordForEmail: answered(),
     updateUser: answered(),
     mfa: {

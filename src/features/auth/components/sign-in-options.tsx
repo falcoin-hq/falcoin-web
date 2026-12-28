@@ -7,13 +7,14 @@ import type * as React from "react";
 import { GoogleSignIn } from "@/features/auth/components/google-sign-in";
 import { MethodRow } from "@/features/auth/components/method-row";
 import { OrSeparator } from "@/features/auth/components/or-separator";
+import { PasskeySignIn } from "@/features/auth/components/passkey-sign-in";
 import { SignInForm } from "@/features/auth/components/sign-in-form";
 import { WalletSignIn } from "@/features/auth/components/wallet-sign-in";
-import type { AuthMethod } from "@/lib/auth-methods";
+import type { SignInMethod } from "@/features/auth/lib/last-method";
 import { START_PATH } from "@/lib/paths";
 
 export type SignInOptionsProps = {
-  lastMethod: AuthMethod | null;
+  lastMethod: SignInMethod | null;
   onForgotPassword: () => void;
 };
 
@@ -31,6 +32,9 @@ export function SignInOptions({
         </MethodRow>
         <MethodRow isLastUsed={lastMethod === "web3"}>
           <WalletSignIn />
+        </MethodRow>
+        <MethodRow isLastUsed={lastMethod === "passkey"}>
+          <PasskeySignIn />
         </MethodRow>
       </div>
 

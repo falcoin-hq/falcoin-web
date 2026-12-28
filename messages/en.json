@@ -41,7 +41,15 @@
     "serviceFailed": "The service could not finish this. Try again in a moment.",
     "factorNameTaken": "One of your second factors already has this name. Choose another one.",
     "tooManyFactors": "Your account has as many second factors as it can hold. Remove one first.",
-    "challengeExpired": "This took too long. Try again."
+    "challengeExpired": "This took too long. Try again.",
+    "secondFactorFirst": "This needs your second factor: sign out, then sign in again and enter the code of your authenticator app.",
+    "passkeysUnavailable": "Passkeys are not available right now.",
+    "passkeyUnknown": "This passkey does not open any Falcoin account. Sign in another way, then add it in your settings.",
+    "passkeyRefused": "Your passkey was not accepted. Try again.",
+    "passkeyFailed": "Your passkey did not answer. Try again.",
+    "passkeyAlreadyAdded": "This passkey is already on your account.",
+    "passkeyWrongAddress": "Passkeys cannot be used on this address.",
+    "tooManyPasskeys": "Your account has as many passkeys as it can hold. Delete one first."
   },
   "toasts": {
     "auth": {
@@ -77,6 +85,10 @@
       "noneDetail": "Signing in with a wallet needs an Ethereum wallet extension, such as MetaMask or Rabby. Install one, then try again.",
       "findOne": "Find a wallet",
       "searchAgain": "Search again"
+    },
+    "passkey": {
+      "continue": "Sign in with a passkey",
+      "unavailable": "Passkeys are not available on this page: your browser only offers them on a secure (https) address."
     },
     "methods": {
       "google": {
@@ -146,15 +158,15 @@
   "twoFactor": {
     "codeLabel": "Six-digit code",
     "on": "Two-factor is on",
-    "onDetail": "Signing in will now ask for a code as well as your password. Keep your authenticator app somewhere you will still have it if you lose this device: if you lose both, contact support to turn two-factor off. There are no backup codes.",
+    "onDetail": "Signing in will now ask for a code as well, whichever way you sign in. Keep your authenticator app somewhere you will still have it if you lose this device: if you lose both, contact support to turn two-factor off. There are no backup codes.",
     "done": "Done",
     "welcomeTitle": "Protect your account",
     "setupTitle": "Set up two-factor",
-    "welcomeDescription": "Add a code from an authenticator app on top of your password. It takes about a minute, and you can do it later from your settings.",
+    "welcomeDescription": "Add a code from an authenticator app on top of the way you sign in. It takes about a minute, and you can do it later from your settings.",
     "setupDescription": "Scan the code with an authenticator app, then type the six digits it shows.",
     "qrAlt": "QR code for your authenticator app",
     "howTitle": "How does this work?",
-    "howIntro": "An authenticator app turns a secret it shares with us into a six-digit code that changes every thirty seconds. We ask for that code when you sign in, so knowing your password is no longer enough to get in as you.",
+    "howIntro": "An authenticator app turns a secret it shares with us into a six-digit code that changes every thirty seconds. We ask for that code when you sign in, so knowing your password or holding your passkey is no longer enough to get in as you.",
     "howInstall": "Install an authenticator on your phone: Google Authenticator, Microsoft Authenticator and Authy are all free, and any of them works. If your password manager offers to do it, that works too.",
     "howScan": "Open it and choose to add an account, then scan the code on this screen with your camera.",
     "howType": "It will start showing a six-digit code for this site. Type the current one below.",
