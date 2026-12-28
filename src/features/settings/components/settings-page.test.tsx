@@ -96,19 +96,14 @@ describe("the settings page", () => {
     );
   });
 
-  it("offers the second factors of the account", async () => {
+  it("offers an authenticator app as the second factor", async () => {
     renderWithAuth(<SettingsPage />);
     const security = card("Two-factor authentication");
 
-    expect(security).toHaveTextContent(/a security key or a passkey/);
+    expect(security).toHaveTextContent(/a code from an authenticator app/);
     expect(
       await within(security).findByRole("button", {
         name: "Add an authenticator app",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      within(security).getByRole("button", {
-        name: "Add a security key or passkey",
       }),
     ).toBeInTheDocument();
   });

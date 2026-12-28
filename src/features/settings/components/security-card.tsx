@@ -1,6 +1,6 @@
 /*
- * The second factors of the account: the authenticator app and the security
- * keys or passkeys it has, each one removable, and the ways to add one.
+ * The second factor of the account: its authenticator app, removable, and the
+ * way to set one up or replace it.
  */
 "use client";
 
@@ -19,7 +19,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { SecondFactorList } from "@/features/settings/components/second-factor-list";
-import { SecurityKeyDialog } from "@/features/settings/components/security-key-dialog";
 import { TwoFactorDialog } from "@/features/settings/components/two-factor-dialog";
 import { useAuth } from "@/hooks/use-auth";
 import { useVerifiedFactors } from "@/hooks/use-verified-factors";
@@ -31,7 +30,6 @@ export function SecurityCard(): React.JSX.Element {
   const factors = useVerifiedFactors();
   const [isTotpSetupOpen, setIsTotpSetupOpen] = React.useState(false);
   const isOn = factors.rows.length > 0;
-  const hasTotp = factors.rows.some((factor) => factor.factor_type === "totp");
   const Icon = isOn ? ShieldCheckIcon : ShieldIcon;
   const { refresh } = factors;
 
@@ -68,11 +66,10 @@ export function SecurityCard(): React.JSX.Element {
         <SecondFactorList factors={factors} onRemoved={handleFactorsChange} />
       </CardContent>
 
-      <CardFooter className="flex-wrap justify-end gap-2">
+      <CardFooter className="justify-end">
         <Button variant="outline" onClick={() => setIsTotpSetupOpen(true)}>
-          {hasTotp ? t("replace") : t("setUp")}
+          {isOn ? t("replace") : t("setUp")}
         </Button>
-        <SecurityKeyDialog onAdded={handleFactorsChange} />
       </CardFooter>
 
       <TwoFactorDialog

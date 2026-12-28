@@ -1,6 +1,6 @@
 /*
- * The second factors of the signed-in account, of every type: an
- * authenticator app (TOTP) or a security key or passkey (WebAuthn).
+ * The second factors of the signed-in account. The only one offered is an
+ * authenticator app (TOTP); a factor of another type is never listed.
  */
 import type { Factor } from "@supabase/supabase-js";
 
@@ -19,7 +19,9 @@ async function listFactors(): Promise<Factor[]> {
 export async function listVerifiedFactors(): Promise<SecondFactor[]> {
   const factors = await listFactors();
 
-  return factors.filter((factor) => factor.status === "verified");
+  return factors.filter(
+    (factor) => factor.status === "verified" && factor.factor_type === "totp",
+  );
 }
 
 export async function removeFactor(factorId: string): Promise<void> {

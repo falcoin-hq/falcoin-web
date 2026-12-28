@@ -41,13 +41,6 @@ export const mfa = {
       return { data: {}, error: null };
     },
   ),
-  webauthn: {
-    register: vi.fn(async (): Promise<Answer> => ({ data: {}, error: null })),
-    authenticate: vi.fn(async (): Promise<Answer> => ({
-      data: {},
-      error: null,
-    })),
-  },
 };
 
 export const mfaSupabaseModule = {

@@ -31,13 +31,6 @@ describe("describeError", () => {
     ["mfa_factor_name_conflict", "factorNameTaken"],
     ["too_many_enrolled_mfa_factors", "tooManyFactors"],
     ["mfa_challenge_expired", "challengeExpired"],
-    ["mfa_webauthn_enroll_not_enabled", "securityKeysUnavailable"],
-    ["mfa_webauthn_verify_not_enabled", "securityKeysUnavailable"],
-    ["ERROR_CEREMONY_ABORTED", "securityKeyCancelled"],
-    ["ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY", "securityKeyCancelled"],
-    ["ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED", "securityKeyAlreadyAdded"],
-    ["ERROR_INVALID_DOMAIN", "securityKeyWrongAddress"],
-    ["ERROR_INVALID_RP_ID", "securityKeyWrongAddress"],
   ])("maps %s to the %s message", (code, key) => {
     expect(describeError({ code, message: "server words" })).toEqual({
       key,

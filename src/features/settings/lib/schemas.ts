@@ -20,13 +20,3 @@ export const preferencesSchema = z.object({
 });
 
 export type PreferencesFormValues = z.infer<typeof preferencesSchema>;
-
-export const securityKeySchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1, "factorNameRequired")
-    .max(60, "factorNameTooLong"),
-});
-
-export type SecurityKeyFormValues = z.infer<typeof securityKeySchema>;

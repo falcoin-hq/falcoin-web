@@ -54,9 +54,7 @@ function qrCodeUrl(value: string): string {
 async function verifiedTotpFactorIds(): Promise<string[]> {
   const factors = await listVerifiedFactors();
 
-  return factors
-    .filter((factor) => factor.factor_type === "totp")
-    .map((factor) => factor.id);
+  return factors.map((factor) => factor.id);
 }
 
 export async function startTotpEnrolment(): Promise<TotpEnrolment> {

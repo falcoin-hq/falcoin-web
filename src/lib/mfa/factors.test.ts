@@ -15,16 +15,16 @@ vi.mock(
 beforeEach(resetMfa);
 
 describe("listVerifiedFactors", () => {
-  it("keeps the verified factors of every type", async () => {
+  it("keeps only the verified authenticator apps", async () => {
     factors.push(
       { id: "pending", factor_type: "totp", status: "unverified" },
       { id: "app", factor_type: "totp", status: "verified" },
-      { id: "key", factor_type: "webauthn", status: "verified" },
+      { id: "phone", factor_type: "phone", status: "verified" },
     );
 
     const verified = await listVerifiedFactors();
 
-    expect(verified.map((factor) => factor.id)).toEqual(["app", "key"]);
+    expect(verified.map((factor) => factor.id)).toEqual(["app"]);
   });
 
   it("passes on a failure to list them", async () => {
@@ -39,8 +39,8 @@ describe("listVerifiedFactors", () => {
 
 describe("removeFactor", () => {
   it("unenrolls the factor asked for", async () => {
-    await removeFactor("key");
-    expect(calls.unenroll).toEqual(["key"]);
+    await removeFactor("app");
+    expect(calls.unenroll).toEqual(["app"]);
   });
 
   it("passes on a refusal", async () => {
@@ -49,14 +49,14 @@ describe("removeFactor", () => {
       error: new Error("aal2 required"),
     });
 
-    await expect(removeFactor("key")).rejects.toThrow("aal2 required");
+    await expect(removeFactor("app")).rejects.toThrow("aal2 required");
   });
 });
 
 describe("discardUnverifiedFactors", () => {
   it("removes only what an abandoned enrolment left behind", async () => {
     factors.push(
-      { id: "litter", factor_type: "webauthn", status: "unverified" },
+      { id: "litter", factor_type: "totp", status: "unverified" },
       { id: "app", factor_type: "totp", status: "verified" },
     );
 

@@ -12,9 +12,7 @@
     "emailInvalid": "Enter a valid email address",
     "passwordRequired": "Enter your password",
     "passwordsDiffer": "The two passwords do not match",
-    "currencyRequired": "Choose a currency",
-    "factorNameRequired": "Give it a name",
-    "factorNameTooLong": "Too long (60 characters max)"
+    "currencyRequired": "Choose a currency"
   },
   "errors": {
     "forbidden": "Your account does not allow this action.",
@@ -41,10 +39,6 @@
     "accountProtected": "This account cannot be deleted from the app.",
     "serviceNotConfigured": "The service is not fully set up yet. Try again later.",
     "serviceFailed": "The service could not finish this. Try again in a moment.",
-    "securityKeyCancelled": "Your security key or passkey did not answer, or the request was cancelled. Try again.",
-    "securityKeyAlreadyAdded": "This security key or passkey is already one of your second factors.",
-    "securityKeyWrongAddress": "Security keys and passkeys cannot be used on this address.",
-    "securityKeysUnavailable": "Security keys and passkeys are not available right now.",
     "factorNameTaken": "One of your second factors already has this name. Choose another one.",
     "tooManyFactors": "Your account has as many second factors as it can hold. Remove one first.",
     "challengeExpired": "This took too long. Try again."
@@ -63,7 +57,6 @@
     "eraseData": "Could not erase your data",
     "deleteOwnAccount": "Could not delete your account",
     "saveProfile": "Could not save the profile",
-    "addSecurityKey": "Could not add the security key or passkey",
     "removeFactor": "Could not remove the second factor"
   },
   "language": {
@@ -126,13 +119,8 @@
       "title": "Two-factor authentication",
       "description": "Open your authenticator app and enter the current code.",
       "verify": "Verify",
-      "lost": "Lost your second factor?",
+      "lost": "Lost your authenticator?",
       "signOut": "Sign out and contact support",
-      "keyDescription": "Use your security key or passkey to finish signing in.",
-      "useKey": "Use your security key or passkey",
-      "useNamedKey": "Use {name}",
-      "useApp": "Use your authenticator app instead",
-      "useKeyInstead": "Use a security key or passkey instead",
       "noFactor": "No second factor could be found for this account.",
       "retry": "Try again"
     },
@@ -270,22 +258,18 @@
     "security": {
       "title": "Two-factor authentication",
       "on": "On",
-      "onDescription": "Signing in asks for one of your second factors as well as your password.",
-      "offDescription": "Add an authenticator app, a security key or a passkey on top of your password. It takes about a minute to set up.",
+      "onDescription": "Signing in asks for a code from your authenticator app as well.",
+      "offDescription": "Add a code from an authenticator app on top of the way you sign in. It takes about a minute to set up.",
       "replace": "Replace authenticator",
       "setUp": "Add an authenticator app",
-      "addKey": "Add a security key or passkey",
       "factors": "Your second factors",
+      "app": "Authenticator app",
       "added": "Added {date}",
       "retry": "Try again",
-      "kinds": {
-        "totp": "Authenticator app",
-        "webauthn": "Security key or passkey"
-      },
       "remove": {
         "trigger": "Remove {name}",
         "title": "Remove this second factor?",
-        "detail": "{name} will no longer be accepted when you sign in. If it is your last second factor, signing in will only ask for your password.",
+        "detail": "{name} will no longer be asked for when you sign in, and two-factor will be off.",
         "cancel": "Keep it",
         "confirm": "Remove",
         "removed": "Second factor removed"
@@ -455,15 +439,5 @@
   },
   "requireAuth": {
     "configMissing": "Configuration missing"
-  },
-  "securityKey": {
-    "title": "Add a security key or passkey",
-    "description": "Use a hardware key such as a YubiKey, or a passkey kept by your phone, your computer or your password manager. Your browser asks you to confirm.",
-    "name": "Name",
-    "nameHint": "To tell it apart from your other second factors, such as “YubiKey” or “Work laptop”.",
-    "unsupported": "This browser cannot use security keys or passkeys.",
-    "cancel": "Cancel",
-    "add": "Add",
-    "added": "Security key or passkey added"
   }
 }

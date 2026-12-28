@@ -9,17 +9,12 @@ import { renderWithAuth } from "@/test/render";
 
 const listVerifiedFactors = vi.fn<() => Promise<SecondFactor[]>>();
 const removeFactor = vi.fn();
-const registerSecurityKey = vi.fn();
 const toastError = vi.fn();
 const success = vi.fn();
 
 vi.mock("@/lib/mfa/factors", () => ({
   listVerifiedFactors: () => listVerifiedFactors(),
   removeFactor: (...args: unknown[]) => removeFactor(...args),
-}));
-vi.mock("@/lib/mfa/webauthn", () => ({
-  canUseSecurityKeys: () => true,
-  registerSecurityKey: (...args: unknown[]) => registerSecurityKey(...args),
 }));
 vi.mock("@/lib/mfa/totp", () => ({
   startTotpEnrolment: () => new Promise(() => undefined),
@@ -48,16 +43,10 @@ function factor(fields: Partial<SecondFactor>): SecondFactor {
 }
 
 const APP = factor({});
-const KEY = factor({
-  id: "key",
-  factor_type: "webauthn",
-  friendly_name: "YubiKey",
-});
 
 beforeEach(() => {
   listVerifiedFactors.mockResolvedValue([]);
   removeFactor.mockResolvedValue(undefined);
-  registerSecurityKey.mockResolvedValue(undefined);
 });
 
 afterEach(() => {
@@ -65,76 +54,61 @@ afterEach(() => {
 });
 
 describe("the security card", () => {
-  it("says two-factor is off and offers both kinds of second factor", async () => {
+  it("says two-factor is off and offers an authenticator app", async () => {
     renderWithAuth(<SecurityCard />);
 
     expect(
       await screen.findByRole("button", { name: "Add an authenticator app" }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Add a security key or passkey" }),
-    ).toBeInTheDocument();
     expect(screen.queryByText("On")).not.toBeInTheDocument();
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
   });
 
-  it("lists the app and the keys, naming a key by the name it was given", async () => {
-    listVerifiedFactors.mockResolvedValue([APP, KEY]);
+  it("lists the authenticator app by its kind, never by its generated name", async () => {
+    listVerifiedFactors.mockResolvedValue([APP]);
     renderWithAuth(<SecurityCard />);
 
     const list = await screen.findByRole("list", {
       name: "Your second factors",
     });
-    const [app, key] = within(list).getAllByRole("listitem");
+    const [app] = within(list).getAllByRole("listitem");
     expect(app).toHaveTextContent("Authenticator app");
+    expect(app).toHaveTextContent("Added");
     expect(app).not.toHaveTextContent("0a1b2c3d");
-    expect(key).toHaveTextContent("YubiKey");
-    expect(key).toHaveTextContent("Security key or passkey");
     expect(screen.getByText("On")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Replace authenticator" }),
     ).toBeInTheDocument();
   });
 
-  it("names an unnamed key by its kind", async () => {
-    listVerifiedFactors.mockResolvedValue([
-      factor({ id: "key", factor_type: "webauthn", friendly_name: "" }),
-    ]);
-    renderWithAuth(<SecurityCard />);
-
-    expect(
-      await screen.findByRole("button", {
-        name: "Remove Security key or passkey",
-      }),
-    ).toBeInTheDocument();
-  });
-
   it("removes a factor once confirmed, then reloads the list and the profile", async () => {
-    listVerifiedFactors.mockResolvedValue([APP, KEY]);
+    listVerifiedFactors.mockResolvedValue([APP]);
     const { auth } = renderWithAuth(<SecurityCard />);
 
     await userEvent.click(
-      await screen.findByRole("button", { name: "Remove YubiKey" }),
+      await screen.findByRole("button", { name: "Remove Authenticator app" }),
     );
     const dialog = await screen.findByRole("dialog");
-    expect(dialog).toHaveTextContent("YubiKey will no longer be accepted");
+    expect(dialog).toHaveTextContent(
+      "Authenticator app will no longer be asked for",
+    );
     await userEvent.click(
       within(dialog).getByRole("button", { name: "Remove" }),
     );
 
-    await waitFor(() => expect(removeFactor).toHaveBeenCalledWith("key"));
+    await waitFor(() => expect(removeFactor).toHaveBeenCalledWith("app"));
     expect(success).toHaveBeenCalledWith("Second factor removed");
     expect(auth.refreshProfile).toHaveBeenCalled();
     expect(listVerifiedFactors).toHaveBeenCalledTimes(2);
   });
 
   it("reports a factor that would not go, and keeps it", async () => {
-    listVerifiedFactors.mockResolvedValue([KEY]);
+    listVerifiedFactors.mockResolvedValue([APP]);
     removeFactor.mockRejectedValueOnce(new Error("refused"));
     renderWithAuth(<SecurityCard />);
 
     await userEvent.click(
-      await screen.findByRole("button", { name: "Remove YubiKey" }),
+      await screen.findByRole("button", { name: "Remove Authenticator app" }),
     );
     const dialog = await screen.findByRole("dialog");
     await userEvent.click(
@@ -185,37 +159,18 @@ describe("the security card", () => {
     expect(auth.refreshProfile).toHaveBeenCalled();
   });
 
-  it("adds a security key, and reloads the factors", async () => {
-    renderWithAuth(<SecurityCard />);
-
-    await userEvent.click(
-      await screen.findByRole("button", {
-        name: "Add a security key or passkey",
-      }),
-    );
-    const dialog = await screen.findByRole("dialog");
-    await userEvent.type(within(dialog).getByLabelText("Name"), "YubiKey");
-    await userEvent.click(within(dialog).getByRole("button", { name: "Add" }));
-
-    await waitFor(() =>
-      expect(registerSecurityKey).toHaveBeenCalledWith("YubiKey"),
-    );
-    expect(success).toHaveBeenCalledWith("Security key or passkey added");
-    await waitFor(() => expect(listVerifiedFactors).toHaveBeenCalledTimes(2));
-  });
-
   it("speaks French when the language is French", async () => {
-    listVerifiedFactors.mockResolvedValue([KEY]);
+    listVerifiedFactors.mockResolvedValue([APP]);
     renderWithAuth(<SecurityCard />, {}, "fr");
 
     expect(
       await screen.findByRole("list", {
         name: frMessage("settings.security.factors"),
       }),
-    ).toHaveTextContent(frMessage("settings.security.kinds.webauthn"));
+    ).toHaveTextContent(frMessage("settings.security.app"));
     expect(
       screen.getByRole("button", {
-        name: frMessage("settings.security.setUp"),
+        name: frMessage("settings.security.replace"),
       }),
     ).toBeInTheDocument();
   });
