@@ -21,9 +21,12 @@ export function TotpChallengeForm({
   const [code, setCode] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const verifying = React.useRef(false);
 
   async function handleSubmit(event: React.FormEvent): Promise<void> {
     event.preventDefault();
+    if (verifying.current) return;
+    verifying.current = true;
     setIsSubmitting(true);
     setError(null);
 
@@ -33,6 +36,7 @@ export function TotpChallengeForm({
       setError(describe(cause));
       setCode("");
       setIsSubmitting(false);
+      verifying.current = false;
     }
   }
 
