@@ -53,6 +53,7 @@ votre patrimoine est chiffré avec une clé que nous n'avons jamais.
 | Google | Google apprend que vous utilisez Falcoin. Nous recevons votre adresse e-mail. | La plus simple. Convient à la plupart des gens. |
 | E-mail | Nous connaissons votre adresse e-mail. | Utilisez un alias e-mail créé uniquement pour Falcoin. |
 | Portefeuille | Aucun e-mail. Votre adresse, et son contenu public sur la blockchain, sont liés à votre compte. | La plus confidentielle, avec un portefeuille dédié à Falcoin. |
+| Passkey | Rien de plus que ce que votre compte contient déjà. | La plus pratique : votre appareil, votre gestionnaire de mots de passe ou votre clé de sécurité vous connecte. |
 
 **Les alias e-mail.** Un alias est une adresse créée pour un seul site par un
 service de relais, comme Masquer mon adresse e-mail d'Apple, Firefox Relay,
@@ -68,9 +69,9 @@ portefeuille vide, utilisé uniquement pour vous connecter à Falcoin.
 
 ## Recommandations
 
-- **Activez un second facteur** dans vos réglages, de préférence une clé de
-  sécurité ou une passkey : contrairement à un code, elle ne peut pas être
-  hameçonnée.
+- **Activez un second facteur** dans vos réglages, avec une application
+  d'authentification : un mot de passe ou une passkey volés ne suffisent alors
+  plus à ouvrir votre compte.
 - **Pour cacher d'où vous vous connectez**, utilisez un VPN : il remplace votre
   adresse IP et votre pays.
 - **Pour cacher avec quoi vous vous connectez**, utilisez une extension de
