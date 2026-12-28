@@ -20,3 +20,13 @@ export const preferencesSchema = z.object({
 });
 
 export type PreferencesFormValues = z.infer<typeof preferencesSchema>;
+
+export const passkeyNameSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, "passkeyNameRequired")
+    .max(60, "passkeyNameTooLong"),
+});
+
+export type PasskeyNameFormValues = z.infer<typeof passkeyNameSchema>;

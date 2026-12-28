@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  passkeyNameSchema,
   preferencesSchema,
   profileFormSchema,
 } from "@/features/settings/lib/schemas";
@@ -43,5 +44,18 @@ describe("preferencesSchema", () => {
     expect(preferencesSchema.safeParse({ base_currency_id: "1" }).success).toBe(
       true,
     );
+  });
+});
+
+describe("passkeyNameSchema", () => {
+  it("asks for a name, trimmed, of sixty characters at most", () => {
+    const messageOf = (name: string): string | undefined =>
+      passkeyNameSchema.safeParse({ name }).error?.issues[0]?.message;
+
+    expect(messageOf("  ")).toBe("passkeyNameRequired");
+    expect(messageOf("a".repeat(61))).toBe("passkeyNameTooLong");
+    expect(passkeyNameSchema.parse({ name: " Phone " })).toEqual({
+      name: "Phone",
+    });
   });
 });

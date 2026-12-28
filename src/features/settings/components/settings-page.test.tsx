@@ -96,6 +96,19 @@ describe("the settings page", () => {
     );
   });
 
+  it("offers to add a passkey to sign in with", async () => {
+    renderWithAuth(<SettingsPage />);
+    const passkeys = card("Passkeys");
+
+    expect(passkeys).toHaveTextContent(/without typing a password/);
+    expect(
+      await within(passkeys).findByText("No passkey yet."),
+    ).toBeInTheDocument();
+    expect(
+      within(passkeys).getByRole("button", { name: "Add a passkey" }),
+    ).toBeInTheDocument();
+  });
+
   it("offers an authenticator app as the second factor", async () => {
     renderWithAuth(<SettingsPage />);
     const security = card("Two-factor authentication");

@@ -12,7 +12,9 @@
     "emailInvalid": "Saisissez une adresse e-mail valide",
     "passwordRequired": "Saisissez votre mot de passe",
     "passwordsDiffer": "Les deux mots de passe ne correspondent pas",
-    "currencyRequired": "Choisissez une devise"
+    "currencyRequired": "Choisissez une devise",
+    "passkeyNameRequired": "Donnez-lui un nom",
+    "passkeyNameTooLong": "Trop long (60 caractères maximum)"
   },
   "errors": {
     "forbidden": "Votre compte ne permet pas cette action.",
@@ -65,7 +67,10 @@
     "eraseData": "Impossible d'effacer vos données",
     "deleteOwnAccount": "Impossible de supprimer votre compte",
     "saveProfile": "Impossible d'enregistrer le profil",
-    "removeFactor": "Impossible de retirer le second facteur"
+    "removeFactor": "Impossible de retirer le second facteur",
+    "addPasskey": "Impossible d'ajouter la passkey",
+    "renamePasskey": "Impossible de renommer la passkey",
+    "deletePasskey": "Impossible de supprimer la passkey"
   },
   "language": {
     "label": "Langue",
@@ -266,6 +271,36 @@
     "language": {
       "title": "Langue",
       "description": "La langue de l'application et des e-mails que nous vous envoyons."
+    },
+    "passkeys": {
+      "title": "Passkeys",
+      "description": "Connectez-vous avec votre empreinte, votre visage, le verrouillage de votre écran, un gestionnaire de mots de passe ou une clé de sécurité, sans saisir de mot de passe. Si la double authentification est activée, une connexion par passkey demande toujours votre code.",
+      "list": "Vos passkeys",
+      "empty": "Aucune passkey pour l'instant.",
+      "unnamed": "Passkey",
+      "added": "Ajoutée le {date}",
+      "lastUsed": "dernière utilisation le {date}",
+      "add": "Ajouter une passkey",
+      "addedToast": "Passkey ajoutée",
+      "unavailable": "Les passkeys ne sont pas disponibles sur cette page : votre navigateur ne les propose que sur une adresse sécurisée (https).",
+      "retry": "Réessayer",
+      "rename": {
+        "trigger": "Renommer {name}",
+        "title": "Renommer cette passkey",
+        "name": "Nom",
+        "hint": "Pour la distinguer de vos autres passkeys, par exemple « Téléphone » ou « Ordinateur du travail ».",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "renamed": "Passkey renommée"
+      },
+      "delete": {
+        "trigger": "Supprimer {name}",
+        "title": "Supprimer cette passkey ?",
+        "detail": "{name} ne vous connectera plus. Retirez-la aussi de votre appareil ou de votre gestionnaire de mots de passe : elle y reste tant que vous ne l'avez pas fait.",
+        "cancel": "La garder",
+        "confirm": "Supprimer",
+        "deleted": "Passkey supprimée"
+      }
     },
     "security": {
       "title": "Double authentification",

@@ -1,12 +1,14 @@
 /*
  * The reads of the settings, already filtered by RLS. Large tables are paged,
- * since PostgREST stops at max_rows without saying so.
+ * since PostgREST stops at max_rows without saying so. Passkeys come from
+ * Supabase Auth, which only lists the signed-in account's own.
  */
 import {
   type Currency,
   CURRENCY_COLUMNS,
   currencyRowSchema,
 } from "@/features/settings/lib/currencies";
+import { type Passkey, passkeySchema } from "@/features/settings/lib/passkeys";
 import { getSupabase } from "@/lib/supabase";
 import { z } from "@/lib/zod";
 
@@ -38,4 +40,10 @@ export async function fetchCurrencies(): Promise<Currency[]> {
       .range(from, to),
   );
   return z.array(currencyRowSchema).parse(rows);
+}
+
+export async function fetchPasskeys(): Promise<Passkey[]> {
+  const { data, error } = await getSupabase().auth.passkey.list();
+  if (error) throw error;
+  return z.array(passkeySchema).parse(data);
 }

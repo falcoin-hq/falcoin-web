@@ -12,7 +12,9 @@
     "emailInvalid": "Enter a valid email address",
     "passwordRequired": "Enter your password",
     "passwordsDiffer": "The two passwords do not match",
-    "currencyRequired": "Choose a currency"
+    "currencyRequired": "Choose a currency",
+    "passkeyNameRequired": "Give it a name",
+    "passkeyNameTooLong": "Too long (60 characters max)"
   },
   "errors": {
     "forbidden": "Your account does not allow this action.",
@@ -65,7 +67,10 @@
     "eraseData": "Could not erase your data",
     "deleteOwnAccount": "Could not delete your account",
     "saveProfile": "Could not save the profile",
-    "removeFactor": "Could not remove the second factor"
+    "removeFactor": "Could not remove the second factor",
+    "addPasskey": "Could not add the passkey",
+    "renamePasskey": "Could not rename the passkey",
+    "deletePasskey": "Could not delete the passkey"
   },
   "language": {
     "label": "Language",
@@ -266,6 +271,36 @@
     "language": {
       "title": "Language",
       "description": "The language of the app and of the emails we send you."
+    },
+    "passkeys": {
+      "title": "Passkeys",
+      "description": "Sign in with your fingerprint, your face, your screen lock, a password manager or a security key, without typing a password. If two-factor is on, signing in with a passkey still asks for your code.",
+      "list": "Your passkeys",
+      "empty": "No passkey yet.",
+      "unnamed": "Passkey",
+      "added": "Added {date}",
+      "lastUsed": "last used {date}",
+      "add": "Add a passkey",
+      "addedToast": "Passkey added",
+      "unavailable": "Passkeys are not available on this page: your browser only offers them on a secure (https) address.",
+      "retry": "Try again",
+      "rename": {
+        "trigger": "Rename {name}",
+        "title": "Rename this passkey",
+        "name": "Name",
+        "hint": "To tell it apart from your other passkeys, such as “Phone” or “Work laptop”.",
+        "cancel": "Cancel",
+        "save": "Save",
+        "renamed": "Passkey renamed"
+      },
+      "delete": {
+        "trigger": "Delete {name}",
+        "title": "Delete this passkey?",
+        "detail": "{name} will no longer sign you in. Remove it from your device or password manager too: it stays there until you do.",
+        "cancel": "Keep it",
+        "confirm": "Delete",
+        "deleted": "Passkey deleted"
+      }
     },
     "security": {
       "title": "Two-factor authentication",

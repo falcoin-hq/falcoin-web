@@ -1,8 +1,13 @@
 /*
  * The writes of the settings. Anything needing a privileged key is an Edge
- * Function call: a static export has no server to hide one in.
+ * Function call: a static export has no server to hide one in. Adding a
+ * passkey runs the whole browser ceremony; on an account with an
+ * authenticator app, adding or deleting one needs the code answered first.
  */
-import type { ProfileFormValues } from "@/features/settings/lib/schemas";
+import type {
+  PasskeyNameFormValues,
+  ProfileFormValues,
+} from "@/features/settings/lib/schemas";
 import { invokeFunction } from "@/lib/functions";
 import { getSupabase } from "@/lib/supabase";
 import { z } from "@/lib/zod";
@@ -55,4 +60,25 @@ export async function eraseOwnData(): Promise<void> {
     body: {},
     schema: z.object({ erased: z.literal(true) }),
   });
+}
+
+export async function addPasskey(): Promise<void> {
+  const { error } = await getSupabase().auth.registerPasskey();
+  if (error) throw error;
+}
+
+export async function renamePasskey(
+  passkeyId: string,
+  values: PasskeyNameFormValues,
+): Promise<void> {
+  const { error } = await getSupabase().auth.passkey.update({
+    passkeyId,
+    friendlyName: values.name.trim(),
+  });
+  if (error) throw error;
+}
+
+export async function deletePasskey(passkeyId: string): Promise<void> {
+  const { error } = await getSupabase().auth.passkey.delete({ passkeyId });
+  if (error) throw error;
 }
