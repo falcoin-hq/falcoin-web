@@ -1,15 +1,9 @@
 /*
  * Whether the tab is served by a developer machine, read from its hostname
- * since NODE_ENV is frozen into a static export at build time. Keep the list
- * in step with allowedDevOrigins in next.config.ts.
+ * since NODE_ENV is frozen into a static export at build time. Only
+ * localhost counts: it is the one local hostname WebAuthn accepts.
  */
-const LOCAL_HOSTNAMES = new Set([
-  "localhost",
-  "127.0.0.1",
-  "[::1]",
-  "::1",
-  "falcoin.local.net",
-]);
+const LOCAL_HOSTNAMES = new Set(["localhost", "[::1]", "::1"]);
 
 export function isLocalHostname(hostname: string | null | undefined): boolean {
   return (

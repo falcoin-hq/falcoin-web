@@ -55,6 +55,6 @@ const server = createServer((request, response) => {
   }
 });
 
-server.listen(port, "127.0.0.1", () => {
-  console.log(`Serving ${root} on http://127.0.0.1:${port}`);
+server.listen(port, "localhost", () => {
+  console.log(`Serving ${root} on http://localhost:${port}`);
 });
