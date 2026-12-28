@@ -5,12 +5,11 @@ import { isLocalEnvironment, isLocalHostname } from "@/lib/environment";
 describe("isLocalHostname", () => {
   it("recognises the hostnames a dev server answers on", () => {
     expect(isLocalHostname("localhost")).toBe(true);
-    expect(isLocalHostname("127.0.0.1")).toBe(true);
     expect(isLocalHostname("[::1]")).toBe(true);
   });
 
-  it("recognises the remote dev box by its name, not by an IP address", () => {
-    expect(isLocalHostname("falcoin.local.net")).toBe(true);
+  it("only knows the local app by localhost, where security keys work", () => {
+    expect(isLocalHostname("127.0.0.1")).toBe(false);
     expect(isLocalHostname("192.0.2.10")).toBe(false);
   });
 

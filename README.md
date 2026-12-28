@@ -53,7 +53,8 @@ pnpm run dev
 The development server listens on <http://localhost:3000>. Security keys and
 passkeys only work there, on `localhost`: WebAuthn binds them to the host name,
 and the local Supabase Auth expects that one, not `127.0.0.1` nor another local
-name.
+name. When the app runs on another machine, forward its ports (3000 and 54321)
+and open `localhost`.
 
 ### Environment
 
@@ -61,7 +62,7 @@ name.
 
 | Variable | Value |
 | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project URL, or `http://127.0.0.1:54321` for a local stack |
+| `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project URL, or `http://localhost:54321` for a local stack |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | The project's `sb_publishable_…` key |
 
 Both are inlined into the bundle at build time, so changing one needs a new

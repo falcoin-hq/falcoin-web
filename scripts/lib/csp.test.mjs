@@ -54,8 +54,8 @@ describe("hashScript", () => {
 describe("supabaseOrigin", () => {
   it("keeps only the origin of the project URL", () => {
     expect(supabaseOrigin("https://abc.supabase.co/rest/v1/")).toBe(SUPABASE);
-    expect(supabaseOrigin("http://127.0.0.1:54321")).toBe(
-      "http://127.0.0.1:54321",
+    expect(supabaseOrigin("http://localhost:54321")).toBe(
+      "http://localhost:54321",
     );
   });
 
