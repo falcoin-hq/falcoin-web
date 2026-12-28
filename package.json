@@ -74,6 +74,6 @@
     "typescript": "^5",
     "typescript-eslint": "8.66.0",
     "vitest": "^4.1.10",
-    "wrangler": "^4.119.0"
+    "wrangler": "4.176.2"
   }
 }
