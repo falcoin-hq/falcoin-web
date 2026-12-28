@@ -1,12 +1,7 @@
-/*
- * Adding a security key or a passkey as a second factor: name it, then the
- * browser asks the key or the device to confirm. Registering enrolls and
- * verifies it in one step.
- */
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { KeyRoundIcon, Loader2Icon } from "lucide-react";
+import { Loader2Icon, PencilIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as React from "react";
 import { useForm } from "react-hook-form";
@@ -17,76 +12,74 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { SecurityKeyNameForm } from "@/features/settings/components/security-key-name-form";
+import { PasskeyNameForm } from "@/features/settings/components/passkey-name-form";
+import { renamePasskey } from "@/features/settings/lib/repositories";
 import {
-  type SecurityKeyFormValues,
-  securityKeySchema,
+  type PasskeyNameFormValues,
+  passkeyNameSchema,
 } from "@/features/settings/lib/schemas";
 import { useToastError } from "@/i18n/use-toast-error";
-import { canUseSecurityKeys, registerSecurityKey } from "@/lib/mfa/webauthn";
 
-export type SecurityKeyDialogProps = { onAdded: () => void };
+export type RenamePasskeyDialogProps = {
+  passkeyId: string;
+  name: string;
+  onRenamed: () => void;
+};
 
-export function SecurityKeyDialog({
-  onAdded,
-}: SecurityKeyDialogProps): React.JSX.Element {
-  const t = useTranslations("securityKey");
-  const actions = useTranslations("settings.security");
+export function RenamePasskeyDialog({
+  passkeyId,
+  name,
+  onRenamed,
+}: RenamePasskeyDialogProps): React.JSX.Element {
+  const t = useTranslations("settings.passkeys.rename");
   const toastError = useToastError();
   const [isOpen, setIsOpen] = React.useState(false);
-  const isSupported = canUseSecurityKeys();
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<SecurityKeyFormValues>({
-    resolver: zodResolver(securityKeySchema),
-    defaultValues: { name: "" },
+  } = useForm<PasskeyNameFormValues>({
+    resolver: zodResolver(passkeyNameSchema),
+    defaultValues: { name },
   });
 
   function handleOpenChange(isNextOpen: boolean): void {
-    reset({ name: "" });
+    reset({ name });
     setIsOpen(isNextOpen);
   }
 
-  async function handleValid(values: SecurityKeyFormValues): Promise<void> {
+  async function handleValid(values: PasskeyNameFormValues): Promise<void> {
     try {
-      await registerSecurityKey(values.name);
+      await renamePasskey(passkeyId, values);
     } catch (error) {
-      toastError("addSecurityKey", error);
+      toastError("renamePasskey", error);
       return;
     }
     setIsOpen(false);
-    toast.success(t("added"));
-    onAdded();
+    toast.success(t("renamed"));
+    onRenamed();
   }
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogTrigger render={<Button variant="outline" />}>
-        <KeyRoundIcon />
-        {actions("addKey")}
+      <DialogTrigger
+        render={<Button variant="ghost" size="icon-sm" />}
+        aria-label={t("trigger", { name })}
+      >
+        <PencilIcon />
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("title")}</DialogTitle>
-          <DialogDescription>{t("description")}</DialogDescription>
         </DialogHeader>
 
-        {isSupported ? null : (
-          <p role="alert" className="text-sm text-destructive">
-            {t("unsupported")}
-          </p>
-        )}
-
-        <SecurityKeyNameForm
+        <PasskeyNameForm
           register={register}
           error={errors.name?.message}
           onSubmit={handleSubmit(handleValid)}
@@ -101,11 +94,11 @@ export function SecurityKeyDialog({
           </DialogClose>
           <Button
             type="submit"
-            form="security-key-form"
-            disabled={!isSupported || isSubmitting}
+            form="passkey-name-form"
+            disabled={isSubmitting}
           >
             {isSubmitting ? <Loader2Icon className="animate-spin" /> : null}
-            {t("add")}
+            {t("save")}
           </Button>
         </DialogFooter>
       </DialogContent>

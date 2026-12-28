@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { fetchCurrencies } from "@/features/settings/lib/queries";
+import {
+  fetchCurrencies,
+  fetchPasskeys,
+} from "@/features/settings/lib/queries";
 import { currency } from "@/test/fixtures";
-import { hasStep, queriesOn, respond } from "@/test/supabase";
+import { fakeSupabase, hasStep, queriesOn, respond } from "@/test/supabase";
 
 vi.mock(
   "@/lib/supabase",
@@ -47,5 +50,38 @@ describe("fetchCurrencies", () => {
   it("throws what the database refused", async () => {
     respond("currencies", refused);
     await expect(fetchCurrencies()).rejects.toThrow("refused");
+  });
+});
+
+describe("fetchPasskeys", () => {
+  it("reads the passkeys of the account, with or without a name", async () => {
+    const passkeys = [
+      { id: "phone", friendly_name: "Phone", created_at: "2026-12-01" },
+      {
+        id: "key",
+        friendly_name: null,
+        created_at: "2026-12-02",
+        last_used_at: "2026-12-03",
+      },
+    ];
+    fakeSupabase.auth.passkey.list.mockResolvedValueOnce({
+      data: passkeys,
+      error: null,
+    });
+
+    await expect(fetchPasskeys()).resolves.toEqual(passkeys);
+  });
+
+  it("refuses a passkey of an unexpected shape", async () => {
+    fakeSupabase.auth.passkey.list.mockResolvedValueOnce({
+      data: [{ id: 1 }],
+      error: null,
+    });
+    await expect(fetchPasskeys()).rejects.toThrow();
+  });
+
+  it("throws what Supabase Auth refused", async () => {
+    fakeSupabase.auth.passkey.list.mockResolvedValueOnce(refused);
+    await expect(fetchPasskeys()).rejects.toThrow("refused");
   });
 });

@@ -1,6 +1,7 @@
 /*
  * The session and the first-factor ways in, over supabase.auth: restoring
- * and following the session, signing out, and signing in or up with an email.
+ * and following the session, signing out, signing in or up with an email, and
+ * signing in with a passkey.
  */
 import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
 
@@ -40,6 +41,11 @@ export async function signInWithPassword(
     email: email.trim(),
     password,
   });
+  if (error) throw error;
+}
+
+export async function signInWithPasskey(): Promise<void> {
+  const { error } = await getSupabase().auth.signInWithPasskey();
   if (error) throw error;
 }
 

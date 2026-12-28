@@ -1,7 +1,6 @@
 /*
- * The second factor a session still owes after its first one, answered with
- * a security key or passkey, or with the code of an authenticator app,
- * whichever the account has; it may choose when it has both.
+ * The second factor a session still owes after its first one, whichever it
+ * was: the code of the account's authenticator app.
  */
 "use client";
 

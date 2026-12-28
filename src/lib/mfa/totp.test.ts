@@ -78,10 +78,7 @@ describe("startTotpEnrolment", () => {
   });
 
   it("keeps a verified app, and reports it as replaced once the new one works", async () => {
-    factors.push(
-      { id: "in-use", factor_type: "totp", status: "verified" },
-      { id: "key", factor_type: "webauthn", status: "verified" },
-    );
+    factors.push({ id: "in-use", factor_type: "totp", status: "verified" });
 
     const enrolment = await startTotpEnrolment();
 

@@ -6,31 +6,31 @@ import type { UseFormRegister } from "react-hook-form";
 
 import { FormField } from "@/components/form/form-field";
 import { Input } from "@/components/ui/input";
-import type { SecurityKeyFormValues } from "@/features/settings/lib/schemas";
+import type { PasskeyNameFormValues } from "@/features/settings/lib/schemas";
 
-export type SecurityKeyNameFormProps = {
-  register: UseFormRegister<SecurityKeyFormValues>;
+export type PasskeyNameFormProps = {
+  register: UseFormRegister<PasskeyNameFormValues>;
   error: string | undefined;
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
 };
 
-export function SecurityKeyNameForm({
+export function PasskeyNameForm({
   register,
   error,
   onSubmit,
-}: SecurityKeyNameFormProps): React.JSX.Element {
-  const t = useTranslations("securityKey");
+}: PasskeyNameFormProps): React.JSX.Element {
+  const t = useTranslations("settings.passkeys.rename");
 
   return (
-    <form id="security-key-form" onSubmit={onSubmit} noValidate>
+    <form id="passkey-name-form" onSubmit={onSubmit} noValidate>
       <FormField
         label={t("name")}
-        htmlFor="security-key-name"
+        htmlFor="passkey-name"
         error={error}
-        hint={t("nameHint")}
+        hint={t("hint")}
       >
         <Input
-          id="security-key-name"
+          id="passkey-name"
           autoComplete="off"
           maxLength={60}
           aria-invalid={Boolean(error)}

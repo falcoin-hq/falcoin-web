@@ -13,16 +13,18 @@ import {
 import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-form";
 import { RejectionNotice } from "@/features/auth/components/rejection-notice";
 import { SignInOptions } from "@/features/auth/components/sign-in-options";
-import { readLastAuthMethod } from "@/features/auth/lib/last-method";
+import {
+  readLastAuthMethod,
+  type SignInMethod,
+} from "@/features/auth/lib/last-method";
 import { useAuth } from "@/hooks/use-auth";
 import { getAuthCallbackError } from "@/lib/auth-callback";
-import type { AuthMethod } from "@/lib/auth-methods";
 
 export function SignInCard(): React.JSX.Element {
   const t = useTranslations("login");
   const { configError } = useAuth();
   const [isForgotPassword, setIsForgotPassword] = React.useState(false);
-  const [lastMethod] = React.useState<AuthMethod | null>(readLastAuthMethod);
+  const [lastMethod] = React.useState<SignInMethod | null>(readLastAuthMethod);
   const rejection = getAuthCallbackError();
 
   function renderBody(): React.JSX.Element {

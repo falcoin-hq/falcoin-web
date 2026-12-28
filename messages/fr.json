@@ -13,8 +13,8 @@
     "passwordRequired": "Saisissez votre mot de passe",
     "passwordsDiffer": "Les deux mots de passe ne correspondent pas",
     "currencyRequired": "Choisissez une devise",
-    "factorNameRequired": "Donnez-lui un nom",
-    "factorNameTooLong": "Trop long (60 caractères maximum)"
+    "passkeyNameRequired": "Donnez-lui un nom",
+    "passkeyNameTooLong": "Trop long (60 caractères maximum)"
   },
   "errors": {
     "forbidden": "Votre compte ne permet pas cette action.",
@@ -41,13 +41,17 @@
     "accountProtected": "Ce compte ne peut pas être supprimé depuis l'application.",
     "serviceNotConfigured": "Le service n'est pas encore entièrement configuré. Réessayez plus tard.",
     "serviceFailed": "Le service n'a pas pu aller au bout. Réessayez dans un instant.",
-    "securityKeyCancelled": "Votre clé de sécurité ou votre passkey n'a pas répondu, ou la demande a été annulée. Réessayez.",
-    "securityKeyAlreadyAdded": "Cette clé de sécurité ou cette passkey fait déjà partie de vos seconds facteurs.",
-    "securityKeyWrongAddress": "Les clés de sécurité et les passkeys ne peuvent pas être utilisées à cette adresse.",
-    "securityKeysUnavailable": "Les clés de sécurité et les passkeys ne sont pas disponibles pour le moment.",
     "factorNameTaken": "L'un de vos seconds facteurs porte déjà ce nom. Choisissez-en un autre.",
     "tooManyFactors": "Votre compte a déjà autant de seconds facteurs qu'il peut en avoir. Retirez-en un d'abord.",
-    "challengeExpired": "Cela a pris trop de temps. Réessayez."
+    "challengeExpired": "Cela a pris trop de temps. Réessayez.",
+    "secondFactorFirst": "Cette action demande votre second facteur : déconnectez-vous, puis reconnectez-vous en saisissant le code de votre application d'authentification.",
+    "passkeysUnavailable": "Les passkeys ne sont pas disponibles pour le moment.",
+    "passkeyUnknown": "Cette passkey n'ouvre aucun compte Falcoin. Connectez-vous autrement, puis ajoutez-la dans vos réglages.",
+    "passkeyRefused": "Votre passkey n'a pas été acceptée. Réessayez.",
+    "passkeyFailed": "Votre passkey n'a pas répondu. Réessayez.",
+    "passkeyAlreadyAdded": "Cette passkey est déjà enregistrée sur votre compte.",
+    "passkeyWrongAddress": "Les passkeys ne peuvent pas être utilisées à cette adresse.",
+    "tooManyPasskeys": "Votre compte a déjà autant de passkeys qu'il peut en avoir. Supprimez-en une d'abord."
   },
   "toasts": {
     "auth": {
@@ -63,8 +67,10 @@
     "eraseData": "Impossible d'effacer vos données",
     "deleteOwnAccount": "Impossible de supprimer votre compte",
     "saveProfile": "Impossible d'enregistrer le profil",
-    "addSecurityKey": "Impossible d'ajouter la clé de sécurité ou la passkey",
-    "removeFactor": "Impossible de retirer le second facteur"
+    "removeFactor": "Impossible de retirer le second facteur",
+    "addPasskey": "Impossible d'ajouter la passkey",
+    "renamePasskey": "Impossible de renommer la passkey",
+    "deletePasskey": "Impossible de supprimer la passkey"
   },
   "language": {
     "label": "Langue",
@@ -84,6 +90,10 @@
       "noneDetail": "Se connecter avec un portefeuille nécessite une extension de portefeuille Ethereum, comme MetaMask ou Rabby. Installez-en une, puis réessayez.",
       "findOne": "Trouver un portefeuille",
       "searchAgain": "Chercher à nouveau"
+    },
+    "passkey": {
+      "continue": "Se connecter avec une passkey",
+      "unavailable": "Les passkeys ne sont pas disponibles sur cette page : votre navigateur ne les propose que sur une adresse sécurisée (https)."
     },
     "methods": {
       "google": {
@@ -126,13 +136,8 @@
       "title": "Double authentification",
       "description": "Ouvrez votre application d'authentification et saisissez le code affiché.",
       "verify": "Vérifier",
-      "lost": "Vous avez perdu votre second facteur ?",
+      "lost": "Vous avez perdu votre application d'authentification ?",
       "signOut": "Se déconnecter et contacter le support",
-      "keyDescription": "Utilisez votre clé de sécurité ou votre passkey pour terminer la connexion.",
-      "useKey": "Utiliser votre clé de sécurité ou votre passkey",
-      "useNamedKey": "Utiliser {name}",
-      "useApp": "Utiliser plutôt votre application d'authentification",
-      "useKeyInstead": "Utiliser plutôt une clé de sécurité ou une passkey",
       "noFactor": "Aucun second facteur n'a été trouvé pour ce compte.",
       "retry": "Réessayer"
     },
@@ -158,15 +163,15 @@
   "twoFactor": {
     "codeLabel": "Code à six chiffres",
     "on": "La double authentification est activée",
-    "onDetail": "La connexion vous demandera désormais un code en plus de votre mot de passe. Gardez votre application d'authentification là où vous l'aurez encore si vous perdez cet appareil : si vous perdez les deux, contactez le support pour la désactiver. Il n'y a pas de codes de secours.",
+    "onDetail": "La connexion vous demandera désormais aussi un code, quelle que soit votre façon de vous connecter. Gardez votre application d'authentification là où vous l'aurez encore si vous perdez cet appareil : si vous perdez les deux, contactez le support pour la désactiver. Il n'y a pas de codes de secours.",
     "done": "Terminé",
     "welcomeTitle": "Protégez votre compte",
     "setupTitle": "Configurer la double authentification",
-    "welcomeDescription": "Ajoutez un code d'application d'authentification en plus de votre mot de passe. Cela prend environ une minute, et vous pouvez le faire plus tard depuis vos réglages.",
+    "welcomeDescription": "Ajoutez un code d'application d'authentification en plus de votre façon de vous connecter. Cela prend environ une minute, et vous pouvez le faire plus tard depuis vos réglages.",
     "setupDescription": "Scannez le code avec une application d'authentification, puis saisissez les six chiffres qu'elle affiche.",
     "qrAlt": "QR code pour votre application d'authentification",
     "howTitle": "Comment ça marche ?",
-    "howIntro": "Une application d'authentification transforme un secret partagé avec nous en un code à six chiffres qui change toutes les trente secondes. Nous demandons ce code à la connexion : connaître votre mot de passe ne suffit plus pour se connecter à votre place.",
+    "howIntro": "Une application d'authentification transforme un secret partagé avec nous en un code à six chiffres qui change toutes les trente secondes. Nous demandons ce code à la connexion : connaître votre mot de passe ou détenir votre passkey ne suffit plus pour se connecter à votre place.",
     "howInstall": "Installez une application d'authentification sur votre téléphone : Google Authenticator, Microsoft Authenticator et Authy sont gratuites, et n'importe laquelle convient. Si votre gestionnaire de mots de passe le propose, cela fonctionne aussi.",
     "howScan": "Ouvrez-la, choisissez d'ajouter un compte, puis scannez le code affiché sur cet écran avec l'appareil photo.",
     "howType": "Elle affichera un code à six chiffres pour ce site. Saisissez le code actuel ci-dessous.",
@@ -267,25 +272,51 @@
       "title": "Langue",
       "description": "La langue de l'application et des e-mails que nous vous envoyons."
     },
+    "passkeys": {
+      "title": "Passkeys",
+      "description": "Connectez-vous avec votre empreinte, votre visage, le verrouillage de votre écran, un gestionnaire de mots de passe ou une clé de sécurité, sans saisir de mot de passe. Si la double authentification est activée, une connexion par passkey demande toujours votre code.",
+      "list": "Vos passkeys",
+      "empty": "Aucune passkey pour l'instant.",
+      "unnamed": "Passkey",
+      "added": "Ajoutée le {date}",
+      "lastUsed": "dernière utilisation le {date}",
+      "add": "Ajouter une passkey",
+      "addedToast": "Passkey ajoutée",
+      "unavailable": "Les passkeys ne sont pas disponibles sur cette page : votre navigateur ne les propose que sur une adresse sécurisée (https).",
+      "retry": "Réessayer",
+      "rename": {
+        "trigger": "Renommer {name}",
+        "title": "Renommer cette passkey",
+        "name": "Nom",
+        "hint": "Pour la distinguer de vos autres passkeys, par exemple « Téléphone » ou « Ordinateur du travail ».",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "renamed": "Passkey renommée"
+      },
+      "delete": {
+        "trigger": "Supprimer {name}",
+        "title": "Supprimer cette passkey ?",
+        "detail": "{name} ne vous connectera plus. Retirez-la aussi de votre appareil ou de votre gestionnaire de mots de passe : elle y reste tant que vous ne l'avez pas fait.",
+        "cancel": "La garder",
+        "confirm": "Supprimer",
+        "deleted": "Passkey supprimée"
+      }
+    },
     "security": {
       "title": "Double authentification",
       "on": "Activée",
-      "onDescription": "La connexion demande l'un de vos seconds facteurs en plus de votre mot de passe.",
-      "offDescription": "Ajoutez une application d'authentification, une clé de sécurité ou une passkey en plus de votre mot de passe. La configuration prend environ une minute.",
+      "onDescription": "La connexion demande aussi un code de votre application d'authentification.",
+      "offDescription": "Ajoutez un code d'application d'authentification en plus de votre façon de vous connecter. La configuration prend environ une minute.",
       "replace": "Changer d'application",
       "setUp": "Ajouter une application d'authentification",
-      "addKey": "Ajouter une clé de sécurité ou une passkey",
       "factors": "Vos seconds facteurs",
+      "app": "Application d'authentification",
       "added": "Ajouté le {date}",
       "retry": "Réessayer",
-      "kinds": {
-        "totp": "Application d'authentification",
-        "webauthn": "Clé de sécurité ou passkey"
-      },
       "remove": {
         "trigger": "Retirer {name}",
         "title": "Retirer ce second facteur ?",
-        "detail": "{name} ne sera plus accepté à la connexion. Si c'est votre dernier second facteur, la connexion ne demandera plus que votre mot de passe.",
+        "detail": "{name} ne sera plus demandée à la connexion, et la double authentification sera désactivée.",
         "cancel": "Le garder",
         "confirm": "Retirer",
         "removed": "Second facteur retiré"
@@ -455,15 +486,5 @@
   },
   "requireAuth": {
     "configMissing": "Configuration manquante"
-  },
-  "securityKey": {
-    "title": "Ajouter une clé de sécurité ou une passkey",
-    "description": "Utilisez une clé physique comme une YubiKey, ou une passkey gardée par votre téléphone, votre ordinateur ou votre gestionnaire de mots de passe. Votre navigateur vous demande de confirmer.",
-    "name": "Nom",
-    "nameHint": "Pour la distinguer de vos autres seconds facteurs, par exemple « YubiKey » ou « Ordinateur du travail ».",
-    "unsupported": "Ce navigateur ne peut pas utiliser de clé de sécurité ni de passkey.",
-    "cancel": "Annuler",
-    "add": "Ajouter",
-    "added": "Clé de sécurité ou passkey ajoutée"
   }
 }

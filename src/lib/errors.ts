@@ -28,13 +28,17 @@ type ErrorKey =
   | "accountProtected"
   | "serviceNotConfigured"
   | "serviceFailed"
-  | "securityKeyCancelled"
-  | "securityKeyAlreadyAdded"
-  | "securityKeyWrongAddress"
-  | "securityKeysUnavailable"
   | "factorNameTaken"
   | "tooManyFactors"
   | "challengeExpired"
+  | "secondFactorFirst"
+  | "passkeysUnavailable"
+  | "passkeyUnknown"
+  | "passkeyRefused"
+  | "passkeyFailed"
+  | "passkeyAlreadyAdded"
+  | "passkeyWrongAddress"
+  | "tooManyPasskeys"
   | "network"
   | "unknownCode"
   | "unexpected";
@@ -67,13 +71,20 @@ const KEY_OF_CODE: Partial<Record<string, ErrorKey>> = {
   mfa_factor_name_conflict: "factorNameTaken",
   too_many_enrolled_mfa_factors: "tooManyFactors",
   mfa_challenge_expired: "challengeExpired",
-  mfa_webauthn_enroll_not_enabled: "securityKeysUnavailable",
-  mfa_webauthn_verify_not_enabled: "securityKeysUnavailable",
-  ERROR_CEREMONY_ABORTED: "securityKeyCancelled",
-  ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY: "securityKeyCancelled",
-  ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED: "securityKeyAlreadyAdded",
-  ERROR_INVALID_DOMAIN: "securityKeyWrongAddress",
-  ERROR_INVALID_RP_ID: "securityKeyWrongAddress",
+  insufficient_aal: "secondFactorFirst",
+  passkey_disabled: "passkeysUnavailable",
+  too_many_passkeys: "tooManyPasskeys",
+  webauthn_credential_not_found: "passkeyUnknown",
+  webauthn_challenge_not_found: "challengeExpired",
+  webauthn_challenge_expired: "challengeExpired",
+  webauthn_verification_failed: "passkeyRefused",
+  webauthn_credential_exists: "passkeyAlreadyAdded",
+  ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED: "passkeyAlreadyAdded",
+  ERROR_INVALID_DOMAIN: "passkeyWrongAddress",
+  ERROR_INVALID_RP_ID: "passkeyWrongAddress",
+  ERROR_CEREMONY_ABORTED: "passkeyFailed",
+  ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY: "passkeyFailed",
+  ERROR_AUTHENTICATOR_GENERAL_ERROR: "passkeyFailed",
   "request.methodNotAllowed": "requestRefused",
   "request.malformedBody": "requestRefused",
   "request.invalidParameters": "requestRefused",

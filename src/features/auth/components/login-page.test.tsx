@@ -97,13 +97,14 @@ describe("the login page, around the session", () => {
 });
 
 describe("signing in", () => {
-  it("offers Google, a wallet, then email and password, and a way to sign up", () => {
+  it("offers Google, a wallet, a passkey, then email and password, and a way to sign up", () => {
     renderWithAuth(<LoginPage />, signedOut);
 
     expect(screen.getByText("Sign in to continue.")).toBeInTheDocument();
     const buttons = screen.getAllByRole("button").map((b) => b.textContent);
     expect(buttons[0]).toBe("Continue with Google");
     expect(buttons[1]).toBe("Continue with a wallet");
+    expect(buttons[2]).toBe("Sign in with a passkey");
     expect(screen.getByLabelText("Email")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Create one" }).getAttribute("href"),

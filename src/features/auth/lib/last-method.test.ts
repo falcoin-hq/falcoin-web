@@ -14,6 +14,11 @@ describe("the last sign-in method", () => {
     expect(readLastAuthMethod()).toBe("web3");
   });
 
+  it("knows a passkey, which signs in without being a way to sign up", () => {
+    writeLastAuthMethod("passkey");
+    expect(readLastAuthMethod()).toBe("passkey");
+  });
+
   it("reads as none when it is no longer offered", () => {
     window.localStorage.setItem("app.last_auth_method", "apple");
     expect(readLastAuthMethod()).toBeNull();

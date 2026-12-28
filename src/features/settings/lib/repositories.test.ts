@@ -1,9 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 
 import {
+  addPasskey,
   deleteOwnAccount,
+  deletePasskey,
   eraseOwnData,
   markMfaPrompted,
+  renamePasskey,
   setBaseCurrency,
   updateUsername,
 } from "@/features/settings/lib/repositories";
@@ -90,5 +93,40 @@ describe("the Edge Function calls", () => {
     });
 
     await expect(eraseOwnData()).rejects.toThrow();
+  });
+});
+
+describe("the passkey writes", () => {
+  it("adds a passkey through the browser ceremony", async () => {
+    await addPasskey();
+    expect(fakeSupabase.auth.registerPasskey).toHaveBeenCalledTimes(1);
+  });
+
+  it("renames a passkey with the name typed, trimmed", async () => {
+    await renamePasskey("phone", { name: " Phone " });
+    expect(fakeSupabase.auth.passkey.update).toHaveBeenCalledWith({
+      passkeyId: "phone",
+      friendlyName: "Phone",
+    });
+  });
+
+  it("deletes the passkey asked for", async () => {
+    await deletePasskey("phone");
+    expect(fakeSupabase.auth.passkey.delete).toHaveBeenCalledWith({
+      passkeyId: "phone",
+    });
+  });
+
+  it("throws what Supabase Auth refused", async () => {
+    const { auth } = fakeSupabase;
+    auth.registerPasskey.mockResolvedValueOnce(refused);
+    auth.passkey.update.mockResolvedValueOnce(refused);
+    auth.passkey.delete.mockResolvedValueOnce(refused);
+
+    await expect(addPasskey()).rejects.toThrow("refused");
+    await expect(renamePasskey("phone", { name: "Phone" })).rejects.toThrow(
+      "refused",
+    );
+    await expect(deletePasskey("phone")).rejects.toThrow("refused");
   });
 });

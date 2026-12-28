@@ -8,6 +8,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { AccountFacts } from "@/features/settings/components/account-facts";
 import { DangerCard } from "@/features/settings/components/danger-card";
 import { LanguageCard } from "@/features/settings/components/language-card";
+import { PasskeysCard } from "@/features/settings/components/passkeys-card";
 import { PreferencesCard } from "@/features/settings/components/preferences-card";
 import { ProfileCard } from "@/features/settings/components/profile-card";
 import { SecurityCard } from "@/features/settings/components/security-card";
@@ -35,6 +36,7 @@ export function SettingsPage(): React.JSX.Element {
             userId={profile.id}
             baseCurrencyId={profile.base_currency_id}
           />
+          <PasskeysCard />
           <SecurityCard />
           <DangerCard username={profile.username} />
         </div>

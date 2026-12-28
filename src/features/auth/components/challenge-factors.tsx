@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import type * as React from "react";
 
 import { Button } from "@/components/ui/button";
-import { ChallengeMethods } from "@/features/auth/components/challenge-methods";
+import { TotpChallengeForm } from "@/features/auth/components/totp-challenge-form";
 import type { ListResult } from "@/hooks/use-list";
 import { useErrorMessage } from "@/i18n/use-error-message";
 import type { SecondFactor } from "@/lib/mfa/factors";
@@ -17,10 +17,7 @@ export function ChallengeFactors({
 }: ChallengeFactorsProps): React.JSX.Element {
   const t = useTranslations("login.challenge");
   const describe = useErrorMessage();
-  const keys = factors.rows.filter(
-    (factor) => factor.factor_type === "webauthn",
-  );
-  const app = factors.rows.find((factor) => factor.factor_type === "totp");
+  const [app] = factors.rows;
 
   if (factors.isLoading) {
     return (
@@ -31,7 +28,7 @@ export function ChallengeFactors({
     );
   }
 
-  if (factors.error || (keys.length === 0 && !app)) {
+  if (factors.error || !app) {
     return (
       <div role="alert" className="space-y-2 text-sm text-destructive">
         <p>{factors.error ? describe(factors.error) : t("noFactor")}</p>
@@ -46,5 +43,10 @@ export function ChallengeFactors({
     );
   }
 
-  return <ChallengeMethods keys={keys} appFactorId={app?.id ?? null} />;
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-muted-foreground">{t("description")}</p>
+      <TotpChallengeForm factorId={app.id} />
+    </div>
+  );
 }

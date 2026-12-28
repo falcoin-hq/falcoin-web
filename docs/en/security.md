@@ -47,6 +47,7 @@ portfolio is encrypted with a key we never have.
 | Google | Google learns that you use Falcoin. We receive your email. | The simplest. Fine for most people. |
 | Email | We know your email address. | Use an email alias created just for Falcoin. |
 | Wallet | No email at all. Your address, and its public content on the blockchain, are linked to your account. | The most private, with a wallet dedicated to Falcoin. |
+| Passkey | Nothing beyond what your account already holds. | The most convenient: your device, password manager or security key signs you in. |
 
 **Email aliases.** An alias is an address made for a single site by a relay
 service, such as Apple's Hide My Email, Firefox Relay, Proton's SimpleLogin or
@@ -61,8 +62,8 @@ Falcoin.
 
 ## Recommendations
 
-- **Turn on a second factor** in your settings, preferably a security key or a
-  passkey: unlike a code, it cannot be phished.
+- **Turn on a second factor** in your settings, with an authenticator app: a
+  stolen password or passkey is then not enough to open your account.
 - **To hide where you connect from**, use a VPN: it replaces your IP address
   and your country.
 - **To hide what you connect with**, use a browser extension that changes your

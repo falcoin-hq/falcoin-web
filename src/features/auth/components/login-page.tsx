@@ -1,7 +1,7 @@
 /*
- * Signing in to an existing account: Google, a wallet, or an email and its
- * password, plus the password reset and the second-factor challenge. Creating
- * an account happens in the funnel at /start.
+ * Signing in to an existing account: Google, a wallet, a passkey, or an email
+ * and its password, plus the password reset and the second-factor challenge.
+ * Creating an account happens in the funnel at /start.
  */
 "use client";
 

@@ -13,8 +13,8 @@
     "passwordRequired": "Enter your password",
     "passwordsDiffer": "The two passwords do not match",
     "currencyRequired": "Choose a currency",
-    "factorNameRequired": "Give it a name",
-    "factorNameTooLong": "Too long (60 characters max)"
+    "passkeyNameRequired": "Give it a name",
+    "passkeyNameTooLong": "Too long (60 characters max)"
   },
   "errors": {
     "forbidden": "Your account does not allow this action.",
@@ -41,13 +41,17 @@
     "accountProtected": "This account cannot be deleted from the app.",
     "serviceNotConfigured": "The service is not fully set up yet. Try again later.",
     "serviceFailed": "The service could not finish this. Try again in a moment.",
-    "securityKeyCancelled": "Your security key or passkey did not answer, or the request was cancelled. Try again.",
-    "securityKeyAlreadyAdded": "This security key or passkey is already one of your second factors.",
-    "securityKeyWrongAddress": "Security keys and passkeys cannot be used on this address.",
-    "securityKeysUnavailable": "Security keys and passkeys are not available right now.",
     "factorNameTaken": "One of your second factors already has this name. Choose another one.",
     "tooManyFactors": "Your account has as many second factors as it can hold. Remove one first.",
-    "challengeExpired": "This took too long. Try again."
+    "challengeExpired": "This took too long. Try again.",
+    "secondFactorFirst": "This needs your second factor: sign out, then sign in again and enter the code of your authenticator app.",
+    "passkeysUnavailable": "Passkeys are not available right now.",
+    "passkeyUnknown": "This passkey does not open any Falcoin account. Sign in another way, then add it in your settings.",
+    "passkeyRefused": "Your passkey was not accepted. Try again.",
+    "passkeyFailed": "Your passkey did not answer. Try again.",
+    "passkeyAlreadyAdded": "This passkey is already on your account.",
+    "passkeyWrongAddress": "Passkeys cannot be used on this address.",
+    "tooManyPasskeys": "Your account has as many passkeys as it can hold. Delete one first."
   },
   "toasts": {
     "auth": {
@@ -63,8 +67,10 @@
     "eraseData": "Could not erase your data",
     "deleteOwnAccount": "Could not delete your account",
     "saveProfile": "Could not save the profile",
-    "addSecurityKey": "Could not add the security key or passkey",
-    "removeFactor": "Could not remove the second factor"
+    "removeFactor": "Could not remove the second factor",
+    "addPasskey": "Could not add the passkey",
+    "renamePasskey": "Could not rename the passkey",
+    "deletePasskey": "Could not delete the passkey"
   },
   "language": {
     "label": "Language",
@@ -84,6 +90,10 @@
       "noneDetail": "Signing in with a wallet needs an Ethereum wallet extension, such as MetaMask or Rabby. Install one, then try again.",
       "findOne": "Find a wallet",
       "searchAgain": "Search again"
+    },
+    "passkey": {
+      "continue": "Sign in with a passkey",
+      "unavailable": "Passkeys are not available on this page: your browser only offers them on a secure (https) address."
     },
     "methods": {
       "google": {
@@ -126,13 +136,8 @@
       "title": "Two-factor authentication",
       "description": "Open your authenticator app and enter the current code.",
       "verify": "Verify",
-      "lost": "Lost your second factor?",
+      "lost": "Lost your authenticator?",
       "signOut": "Sign out and contact support",
-      "keyDescription": "Use your security key or passkey to finish signing in.",
-      "useKey": "Use your security key or passkey",
-      "useNamedKey": "Use {name}",
-      "useApp": "Use your authenticator app instead",
-      "useKeyInstead": "Use a security key or passkey instead",
       "noFactor": "No second factor could be found for this account.",
       "retry": "Try again"
     },
@@ -158,15 +163,15 @@
   "twoFactor": {
     "codeLabel": "Six-digit code",
     "on": "Two-factor is on",
-    "onDetail": "Signing in will now ask for a code as well as your password. Keep your authenticator app somewhere you will still have it if you lose this device: if you lose both, contact support to turn two-factor off. There are no backup codes.",
+    "onDetail": "Signing in will now ask for a code as well, whichever way you sign in. Keep your authenticator app somewhere you will still have it if you lose this device: if you lose both, contact support to turn two-factor off. There are no backup codes.",
     "done": "Done",
     "welcomeTitle": "Protect your account",
     "setupTitle": "Set up two-factor",
-    "welcomeDescription": "Add a code from an authenticator app on top of your password. It takes about a minute, and you can do it later from your settings.",
+    "welcomeDescription": "Add a code from an authenticator app on top of the way you sign in. It takes about a minute, and you can do it later from your settings.",
     "setupDescription": "Scan the code with an authenticator app, then type the six digits it shows.",
     "qrAlt": "QR code for your authenticator app",
     "howTitle": "How does this work?",
-    "howIntro": "An authenticator app turns a secret it shares with us into a six-digit code that changes every thirty seconds. We ask for that code when you sign in, so knowing your password is no longer enough to get in as you.",
+    "howIntro": "An authenticator app turns a secret it shares with us into a six-digit code that changes every thirty seconds. We ask for that code when you sign in, so knowing your password or holding your passkey is no longer enough to get in as you.",
     "howInstall": "Install an authenticator on your phone: Google Authenticator, Microsoft Authenticator and Authy are all free, and any of them works. If your password manager offers to do it, that works too.",
     "howScan": "Open it and choose to add an account, then scan the code on this screen with your camera.",
     "howType": "It will start showing a six-digit code for this site. Type the current one below.",
@@ -267,25 +272,51 @@
       "title": "Language",
       "description": "The language of the app and of the emails we send you."
     },
+    "passkeys": {
+      "title": "Passkeys",
+      "description": "Sign in with your fingerprint, your face, your screen lock, a password manager or a security key, without typing a password. If two-factor is on, signing in with a passkey still asks for your code.",
+      "list": "Your passkeys",
+      "empty": "No passkey yet.",
+      "unnamed": "Passkey",
+      "added": "Added {date}",
+      "lastUsed": "last used {date}",
+      "add": "Add a passkey",
+      "addedToast": "Passkey added",
+      "unavailable": "Passkeys are not available on this page: your browser only offers them on a secure (https) address.",
+      "retry": "Try again",
+      "rename": {
+        "trigger": "Rename {name}",
+        "title": "Rename this passkey",
+        "name": "Name",
+        "hint": "To tell it apart from your other passkeys, such as “Phone” or “Work laptop”.",
+        "cancel": "Cancel",
+        "save": "Save",
+        "renamed": "Passkey renamed"
+      },
+      "delete": {
+        "trigger": "Delete {name}",
+        "title": "Delete this passkey?",
+        "detail": "{name} will no longer sign you in. Remove it from your device or password manager too: it stays there until you do.",
+        "cancel": "Keep it",
+        "confirm": "Delete",
+        "deleted": "Passkey deleted"
+      }
+    },
     "security": {
       "title": "Two-factor authentication",
       "on": "On",
-      "onDescription": "Signing in asks for one of your second factors as well as your password.",
-      "offDescription": "Add an authenticator app, a security key or a passkey on top of your password. It takes about a minute to set up.",
+      "onDescription": "Signing in asks for a code from your authenticator app as well.",
+      "offDescription": "Add a code from an authenticator app on top of the way you sign in. It takes about a minute to set up.",
       "replace": "Replace authenticator",
       "setUp": "Add an authenticator app",
-      "addKey": "Add a security key or passkey",
       "factors": "Your second factors",
+      "app": "Authenticator app",
       "added": "Added {date}",
       "retry": "Try again",
-      "kinds": {
-        "totp": "Authenticator app",
-        "webauthn": "Security key or passkey"
-      },
       "remove": {
         "trigger": "Remove {name}",
         "title": "Remove this second factor?",
-        "detail": "{name} will no longer be accepted when you sign in. If it is your last second factor, signing in will only ask for your password.",
+        "detail": "{name} will no longer be asked for when you sign in, and two-factor will be off.",
         "cancel": "Keep it",
         "confirm": "Remove",
         "removed": "Second factor removed"
@@ -455,15 +486,5 @@
   },
   "requireAuth": {
     "configMissing": "Configuration missing"
-  },
-  "securityKey": {
-    "title": "Add a security key or passkey",
-    "description": "Use a hardware key such as a YubiKey, or a passkey kept by your phone, your computer or your password manager. Your browser asks you to confirm.",
-    "name": "Name",
-    "nameHint": "To tell it apart from your other second factors, such as “YubiKey” or “Work laptop”.",
-    "unsupported": "This browser cannot use security keys or passkeys.",
-    "cancel": "Cancel",
-    "add": "Add",
-    "added": "Security key or passkey added"
   }
 }
