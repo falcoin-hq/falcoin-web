@@ -33,18 +33,21 @@ export function TotpSetup({
   const [code, setCode] = React.useState("");
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const isCodeComplete = code.length === CODE_LENGTH;
+  const confirming = React.useRef(false);
 
   async function handleSubmit(
     event: React.FormEvent,
     pending: TotpEnrolment,
   ): Promise<void> {
     event.preventDefault();
-    if (!isCodeComplete) return;
+    if (!isCodeComplete || confirming.current) return;
+    confirming.current = true;
     setIsSubmitting(true);
     const isConfirmed = await onConfirm(pending, code);
     if (!isConfirmed) {
       setCode("");
       setIsSubmitting(false);
+      confirming.current = false;
     }
   }
 

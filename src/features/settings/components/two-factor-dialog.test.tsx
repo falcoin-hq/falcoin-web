@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -136,6 +136,18 @@ describe("the two-factor dialog", () => {
     expect(markMfaPrompted).toHaveBeenCalledWith("user-1");
     expect(auth.refreshProfile).toHaveBeenCalled();
     expect(success).toHaveBeenCalledWith("Two-factor is on");
+  });
+
+  it("sends a code once, however many times the form is submitted", async () => {
+    confirmEnrolment.mockReturnValue(new Promise(() => undefined));
+    renderDialog();
+    await typeCode("123456");
+
+    const field = screen.getByLabelText("Then type the code it shows");
+    fireEvent.submit(field);
+    fireEvent.submit(field);
+
+    expect(confirmEnrolment).toHaveBeenCalledTimes(1);
   });
 
   it("clears a refused code and says why", async () => {
