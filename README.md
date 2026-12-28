@@ -135,9 +135,15 @@ file every ten minutes and whenever the tab becomes visible again. When the id
 changes, a banner offers to reload.
 
 `public/_headers` makes it work: it serves `version.json` with
-`Cache-Control: no-store`, so a tab never polls its own cached copy, and marks
-the content-hashed files under `_next/static/` as cacheable for a year. The
-poll is skipped under `next dev`, where `version.json` does not exist.
+`Cache-Control: no-store`, so a tab never polls its own cached copy. The poll
+is skipped under `next dev`, where `version.json` does not exist.
+
+The files under `_next/static/` keep the default caching of Workers static
+assets, `public, max-age=0, must-revalidate` with an ETag: a browser asks
+again each time and gets a bodiless 304 while the file is unchanged. They are
+not marked immutable because `_headers` also applies to the 404 page served
+for a missing file, and a 404 cached for a year would break a page for good
+in any browser that asked for a chunk before the deployment reached it.
 
 ## Content Security Policy
 
