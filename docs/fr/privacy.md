@@ -20,7 +20,6 @@ responsable des données personnelles décrites ici. Contact :
 | Un nom d'utilisateur généré | Désigner votre compte dans l'application | Tant que votre compte existe |
 | La langue de votre compte | Afficher l'application et envoyer les e-mails dans votre langue | Tant que votre compte existe |
 | De votre dernière connexion : adresse IP, User-Agent du navigateur, pays déclaré par votre navigateur et heure | Statistiques agrégées, et protection du service contre les abus | Jusqu'à ce que votre connexion suivante les remplace, ou que vous les effaciez |
-| Adresses IP des requêtes vers notre proxy d'exchanges | Protection du service contre les abus | Trois mois |
 | Votre offre, ainsi que la taille et les dates de vos données chiffrées | Faire fonctionner le service et ses limites | Tant que votre compte existe |
 | Vos données chiffrées | Les synchroniser entre vos appareils | Tant que votre compte existe |
 
