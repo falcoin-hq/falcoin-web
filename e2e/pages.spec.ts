@@ -199,8 +199,8 @@ test("the documentation is searched in the browser, under the CSP", async ({
 
   await page.goto("/fr/docs/");
   await settle(page, "fr");
-  await page.keyboard.press("ControlOrMeta+k");
-  await page.getByRole("dialog").getByRole("textbox").fill("alias");
+  await page.locator("button[data-search-full]:visible").first().click();
+  await page.locator("input[data-fd-search-dialog-input]").fill("alias");
   await page.getByRole("dialog").getByRole("option").first().click();
   await expect(page).toHaveURL(/\/fr\/docs\/security\/?#?/);
 
