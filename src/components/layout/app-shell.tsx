@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type * as React from "react";
 
+import { DocsHeaderLink } from "@/components/docs/docs-header-link";
 import { AccountMenu } from "@/components/layout/account-menu";
 import { NAV_ITEMS } from "@/components/layout/nav-items";
 import { NavLink } from "@/components/layout/nav-link";
@@ -33,7 +34,10 @@ export function AppShell({ children }: AppShellProps): React.JSX.Element {
           ))}
         </nav>
 
-        <AccountMenu />
+        <div className="flex items-center gap-1">
+          <DocsHeaderLink />
+          <AccountMenu />
+        </div>
       </header>
 
       <div className="flex flex-1">

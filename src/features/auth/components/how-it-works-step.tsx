@@ -12,6 +12,7 @@ import type * as React from "react";
 import { Button } from "@/components/ui/button";
 import { FunnelHeading } from "@/features/auth/components/funnel-heading";
 import { useLocale } from "@/i18n/use-locale";
+import { buildDocsHref } from "@/lib/docs-links";
 
 const HOW_POINTS = [
   { key: "encrypted", icon: LockIcon },
@@ -50,7 +51,7 @@ export function HowItWorksStep({
         {t.rich("more", {
           security: (chunks) => (
             <a
-              href={`/${locale}/security/`}
+              href={buildDocsHref(locale, "security")}
               target="_blank"
               rel="noreferrer"
               className={LINK_CLASS}
@@ -60,7 +61,7 @@ export function HowItWorksStep({
           ),
           privacy: (chunks) => (
             <a
-              href={`/${locale}/privacy/`}
+              href={buildDocsHref(locale, "privacy")}
               target="_blank"
               rel="noreferrer"
               className={LINK_CLASS}

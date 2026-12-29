@@ -8,5 +8,20 @@
     "package": "@img/sharp-libvips-*",
     "license": "LGPL-3.0-or-later",
     "reason": "The native libvips binary of sharp, an optional dependency of next used for image optimization. The static export turns image optimization off (images.unoptimized), so it never runs, and nothing of it is shipped in out/. The name ends with the platform, hence the wildcard."
+  },
+  {
+    "package": "lightningcss",
+    "license": "MPL-2.0",
+    "reason": "The CSS transformer of Vite. Vite is an optional peer of fumadocs-mdx, linked to it because Vitest installs Vite: the Next.js build compiles the documentation without Vite, and nothing of lightningcss is shipped in out/."
+  },
+  {
+    "package": "lightningcss-*",
+    "license": "MPL-2.0",
+    "reason": "The native binary of lightningcss for each platform, pulled in with it (see the entry above). The name ends with the platform, hence the wildcard."
+  },
+  {
+    "package": "@pierre/highlights",
+    "license": "apache-2.0",
+    "reason": "Apache-2.0, which is allowed, written in lower case in its package.json, so the SPDX check does not recognize it. A dependency of fumadocs-core that highlights code blocks at build time."
   }
 ]

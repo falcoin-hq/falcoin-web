@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import LandingRoute, { generateMetadata } from "@/app/[locale]/page";
+import LandingRoute, { generateMetadata } from "@/app/[locale]/(public)/page";
 import { generateLandingMetadata } from "@/i18n/public-page";
 import { serverIntlModule } from "@/test/server-intl";
 

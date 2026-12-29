@@ -3,8 +3,10 @@
 import { useTranslations } from "next-intl";
 import type * as React from "react";
 
+import { DocsInfoLink } from "@/components/docs/docs-info-link";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
@@ -23,6 +25,9 @@ export function DangerCard({ username }: DangerCardProps): React.JSX.Element {
       <CardHeader>
         <CardTitle className="text-destructive">{t("title")}</CardTitle>
         <CardDescription>{t("description")}</CardDescription>
+        <CardAction>
+          <DocsInfoLink topic="rights" />
+        </CardAction>
       </CardHeader>
 
       <CardContent className="divide-y">

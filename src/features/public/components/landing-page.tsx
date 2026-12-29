@@ -51,10 +51,10 @@ export async function LandingPage({
       </section>
 
       <section className="flex flex-wrap gap-4 text-sm">
-        <Link href={`/${locale}/security/`} className={LINK_CLASS}>
+        <Link href={`/${locale}/docs/security/`} className={LINK_CLASS}>
           {t("securityLink")}
         </Link>
-        <Link href={`/${locale}/privacy/`} className={LINK_CLASS}>
+        <Link href={`/${locale}/docs/privacy/`} className={LINK_CLASS}>
           {t("privacyLink")}
         </Link>
       </section>

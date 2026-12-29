@@ -1,8 +1,8 @@
 # falcoin-web
 
 The public web app of Falcoin V3, served at
-[v3.falcoin.app](https://v3.falcoin.app): the sign-in, the account settings and
-the public pages.
+[v3.falcoin.app](https://v3.falcoin.app): the sign-in, the account settings,
+the public pages and the public documentation.
 
 It is a Next.js App Router project in **static export** mode: `next build`
 produces plain files in `out/`, served by Cloudflare as static assets. There is
@@ -84,20 +84,21 @@ the trailing slash the static export serves (`https://<domain>/login/`).
 | `pnpm run typecheck` | `tsc --noEmit` |
 | `pnpm run check:french` | Fails on French text outside the French messages and docs |
 | `pnpm run check:messages` | Checks the message files, see below |
+| `pnpm run check:docs` | Compares the English and French documentation block by block (also run by `build`) |
 | `pnpm run check:unused` | Knip: no unused file, export or dependency |
 | `pnpm run check:licenses` | Licenses of the production dependencies, see "Dependencies" |
 | `pnpm run check:routes` | No app route named like a language code (also run by `build`) |
 | `pnpm run format` | Prettier over the repository (`format:check` only reports) |
-| `pnpm run build` | Route check, static export into `out/`, the CSP of every page, then `out/version.json` |
-| `pnpm run bundle` | Format check, lint, French, messages, licenses, types, unused code, coverage and build, in that order |
+| `pnpm run build` | Route and docs checks, static export into `out/`, the CSP of every page, then `out/version.json` |
+| `pnpm run bundle` | Format check, lint, French, messages, docs, licenses, types, unused code, coverage and build, in that order |
 | `pnpm run preview` | Builds, then serves `out/` through wrangler on port 8787 |
 
 `pnpm run bundle` is the gate before pushing: it stops at the first problem.
 It leaves out the browser test, which needs a browser: run
 `pnpm run test:e2e` after it.
 The Git hooks installed by lefthook run most of it for you, one after the
-other — gitleaks, ESLint with its fixes, Prettier, the French and message
-checks and the tests on every commit, commitlint on the message, and the type
+other — gitleaks, ESLint with its fixes, Prettier, the French, message and
+docs checks and the tests on every commit, commitlint on the message, and the type
 check, coverage and the build before a push.
 
 ## What the app does
@@ -124,6 +125,41 @@ identical to its English one. A message with nothing to translate (digits,
 punctuation, an address) passes; a word that really is the same in French, such
 as a brand name, is listed in `messages/identical.json`, and that list has to
 stay exact.
+
+## Documentation
+
+`docs/en/` and `docs/fr/` hold the public documentation, plain Markdown that
+GitHub renders too. Fumadocs (`fumadocs-mdx`, `fumadocs-core`, `fumadocs-ui`)
+compiles it at build time into static pages under `/en/docs/` and `/fr/docs/`,
+inside this app's build and under its CSP: no third party serves or sees them.
+`src/features/docs/lib/source.ts` declares the source, one page tree per
+language and no fallback from one language to the other; `meta.json` orders the
+pages of each language. The labels Fumadocs shows (search, table of contents,
+sidebar) come from `messages/*.json`, under `docs`.
+
+- **Search** runs in the browser. `src/app/docs-search/route.ts` exports the
+  index of every page once, at build time, to `/docs-search`, and the search
+  dialog downloads it (served as JSON by `public/_headers`) and searches it
+  locally (plain JavaScript, no
+  WebAssembly): what a reader types never leaves the device.
+- **Section links** are the same in both languages: each heading of a
+  translated page takes the ID of the heading at the same place in its English
+  version (`remark-english-heading-ids.ts`), and the build fails when they do
+  not line up.
+- **Parity**: `pnpm run check:docs` (`scripts/lib/docs-parity.mjs`) fails
+  unless both languages hold the same files, `meta.json` files, frontmatter
+  keys and, in each page, the same blocks in the same order — headings and
+  their levels, paragraphs, lists and their items, tables and their rows,
+  quotes, code blocks identical, links and images with the same targets apart
+  from the language segment — and no heading or paragraph of three words or
+  more left the same in both languages, unless `docs/identical.json` lists it.
+  That list has to stay exact.
+- **From the app**: `src/lib/docs-links.ts` maps each screen and topic to its
+  page and section. The header of every app screen links to the page that
+  explains it, and an (i) button beside some settings opens the right section,
+  both in a new tab; `docs-links.test.ts` fails when a target page or section
+  does not exist. The documentation links back to the public home and to the
+  app.
 
 ## New-version banner
 
@@ -190,7 +226,8 @@ page fails on any `securitypolicyviolation` event, a CSP error or page error
 in the console, a missing message, or a message key shown instead of its
 text. It also checks that app pages carry `noindex` and public pages do not,
 that public pages link to both languages and `x-default`, that `sitemap.xml`
-lists them, and that client-side navigation stays within the policy.
+lists them, that client-side navigation into the documentation stays within
+the policy, and that the documentation search finds a page.
 
 ```bash
 pnpm exec playwright install chromium
@@ -207,7 +244,7 @@ them, which CI does.
 App pages carry `noindex`. Public pages link to both languages and to
 `x-default` (the English version) with absolute URLs on `SITE_ORIGIN`
 (`src/lib/site.ts`), and `src/app/sitemap.ts` writes `out/sitemap.xml` with
-every public page in both languages. Two-letter segments at the root belong to
+every public page and every page of the documentation in both languages. Two-letter segments at the root belong to
 languages: `scripts/check-routes.mjs` fails the build on an app route named
 like one.
 
@@ -277,10 +314,12 @@ src/
     settings/     profile, language, base currency, two-factor, your data
     home/         the signed-in home page
     public/       the public pages under /en/ and /fr/
+    docs/         the documentation under /en/docs/ and /fr/docs/
   components/
     ui/           presentation primitives (shadcn/ui on Base UI)
     form/         form fields shared by the features
     layout/       the app shell and the document
+    docs/         the links from the app to the documentation
   hooks/          hooks shared by the features (useAuth, useList, useRecord)
   lib/            shared infrastructure: Supabase client, errors, second
                   factors, profile, paths, formatting

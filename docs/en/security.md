@@ -1,4 +1,7 @@
-# Security center
+---
+title: Security center
+description: What Falcoin protects, how, and where you still have to trust us.
+---
 
 Falcoin helps you follow and declare your crypto. It was designed from the
 first line around one rule: **even if our servers are hacked, your wealth
@@ -24,6 +27,10 @@ what we protect, how, and where you still have to trust us.
 - **Computations happen on your device.** Valuations, tax calculations and the
   security score run in your browser, the only place where your data is
   readable.
+- **The app's code is public.** Everything that runs in your browser is
+  published on GitHub, in
+  [falcoin-hq/falcoin-web](https://github.com/falcoin-hq/falcoin-web): anyone
+  can read what it does with your data.
 
 ## What we know about you
 
@@ -89,9 +96,10 @@ Being honest about limits is part of the promise.
   each request with your API secret, which never leaves it. The requests go
   through our proxy, which therefore sees the responses (balances and history)
   in transit, with your account ID. The proxy only relays read requests, and
-  logs no content. Its code is public.
+  logs no content. Its code is public, but nobody outside can check that the
+  proxy we run is built from it: this is where you have to trust us.
 - **Metadata.** We see when and how much your encrypted data changes, which
-  exchanges you use, and your IP addresses (kept three months).
+  exchanges you use, and your IP addresses.
 - **Your device.** Malware or a malicious extension can read what the page
   shows. That is outside our control.
 - **Our providers.** Cloudflare and Supabase see traffic and metadata. A legal

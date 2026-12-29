@@ -1,6 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { createMDX } from "fumadocs-mdx/next";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -11,4 +12,10 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
 };
 
-export default createNextIntlPlugin("./src/i18n/request.ts")(nextConfig);
+const withMdx = createMDX({
+  macro: { include: ["src/features/docs/lib/source.ts"] },
+});
+
+export default createNextIntlPlugin("./src/i18n/request.ts")(
+  withMdx(nextConfig),
+);

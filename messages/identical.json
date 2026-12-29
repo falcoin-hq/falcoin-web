@@ -1,9 +1,12 @@
 {
   "fr": [
     "auth.methods.google.name",
+    "docs.ui.options",
+    "docsLinks.documentation",
     "language.en",
     "language.fr",
     "login.title",
+    "public.shell.documentation",
     "public.shell.footer",
     "settings.passkeys.title",
     "settings.passkeys.unnamed"
