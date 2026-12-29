@@ -1,4 +1,7 @@
-# Politique de confidentialité
+---
+title: Politique de confidentialité
+description: Comment Falcoin traite vos données personnelles, et vos droits.
+---
 
 > **Brouillon, en attente de relecture juridique.** Ce texte décrit la manière
 > dont Falcoin traite les données personnelles aujourd'hui. Ce n'est pas encore

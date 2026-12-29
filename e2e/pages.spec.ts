@@ -168,7 +168,7 @@ for (const pagePath of paths) {
   }
 }
 
-test("client-side navigation between public pages stays under the CSP", async ({
+test("client-side navigation from the public pages into the documentation stays under the CSP", async ({
   browser,
 }) => {
   const context = await browser.newContext({ locale: "en-US" });
@@ -177,12 +177,32 @@ test("client-side navigation between public pages stays under the CSP", async ({
 
   await page.goto("/en/");
   await settle(page, "en");
-  const footer = page.getByRole("contentinfo");
-  await footer.getByRole("link", { name: "Security" }).click();
-  await expect(page).toHaveURL(/\/en\/security\/$/);
-  await footer.getByRole("link", { name: "Privacy" }).click();
-  await expect(page).toHaveURL(/\/en\/privacy\/$/);
+  await page
+    .getByRole("contentinfo")
+    .getByRole("link", { name: "Security" })
+    .click();
+  await expect(page).toHaveURL(/\/en\/docs\/security\/$/);
+  await page.getByRole("link", { name: "Privacy policy" }).first().click();
+  await expect(page).toHaveURL(/\/en\/docs\/privacy\/$/);
   await settle(page, "en");
+
+  expect(problems).toEqual([]);
+  await context.close();
+});
+
+test("the documentation is searched in the browser, under the CSP", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ locale: "fr-FR" });
+  const page = await context.newPage();
+  const problems = await watchProblems(context, page);
+
+  await page.goto("/fr/docs/");
+  await settle(page, "fr");
+  await page.keyboard.press("ControlOrMeta+k");
+  await page.getByRole("dialog").getByRole("textbox").fill("alias");
+  await page.getByRole("dialog").getByRole("option").first().click();
+  await expect(page).toHaveURL(/\/fr\/docs\/security\/?#?/);
 
   expect(problems).toEqual([]);
   await context.close();

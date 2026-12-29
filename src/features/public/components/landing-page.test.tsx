@@ -23,10 +23,16 @@ describe("the landing page", () => {
     );
     expect(
       screen.getByRole("link", { name: "How Falcoin protects you" }),
-    ).toHaveAttribute("href", expect.stringMatching(/^\/en\/security\/?$/));
+    ).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^\/en\/docs\/security\/?$/),
+    );
     expect(
       screen.getByRole("link", { name: "Privacy policy" }),
-    ).toHaveAttribute("href", expect.stringMatching(/^\/en\/privacy\/?$/));
+    ).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^\/en\/docs\/privacy\/?$/),
+    );
   });
 
   it("speaks French under /fr/", async () => {
@@ -42,6 +48,9 @@ describe("the landing page", () => {
       screen.getByRole("link", {
         name: frMessage("public.landing.privacyLink"),
       }),
-    ).toHaveAttribute("href", expect.stringMatching(/^\/fr\/privacy\/?$/));
+    ).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^\/fr\/docs\/privacy\/?$/),
+    );
   });
 });

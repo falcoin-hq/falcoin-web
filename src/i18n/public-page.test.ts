@@ -1,10 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import {
-  documentMetadata,
-  generateLandingMetadata,
-  localeParam,
-} from "@/i18n/public-page";
+import { generateLandingMetadata, localeParam } from "@/i18n/public-page";
 import { frMessage } from "@/test/intl";
 
 vi.mock(
@@ -37,22 +33,6 @@ describe("the public page helpers", () => {
         en: "https://v3.falcoin.app/en/",
         fr: "https://v3.falcoin.app/fr/",
         "x-default": "https://v3.falcoin.app/en/",
-      },
-    });
-  });
-
-  it("name a document page and point to it in both languages", async () => {
-    const security = await documentMetadata(
-      "public.security",
-      "security/",
-    )({ params: params("en") });
-
-    expect(security.title).toBe("Security center · Falcoin");
-    expect(security.alternates).toMatchObject({
-      canonical: "https://v3.falcoin.app/en/security/",
-      languages: {
-        fr: "https://v3.falcoin.app/fr/security/",
-        "x-default": "https://v3.falcoin.app/en/security/",
       },
     });
   });

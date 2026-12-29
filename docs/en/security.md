@@ -1,4 +1,7 @@
-# Security center
+---
+title: Security center
+description: What Falcoin protects, how, and where you still have to trust us.
+---
 
 Falcoin helps you follow and declare your crypto. It was designed from the
 first line around one rule: **even if our servers are hacked, your wealth

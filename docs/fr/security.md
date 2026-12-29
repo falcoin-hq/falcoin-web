@@ -1,4 +1,7 @@
-# Centre de sécurité
+---
+title: Centre de sécurité
+description: Ce que Falcoin protège, comment, et là où vous devez encore nous faire confiance.
+---
 
 Falcoin vous aide à suivre et à déclarer vos cryptos. Il a été conçu dès la
 première ligne autour d'une règle : **même si nos serveurs sont piratés, votre

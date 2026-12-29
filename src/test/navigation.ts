@@ -18,6 +18,7 @@ export const pathname = { current: "/home/" };
 export const navigationModule = {
   useRouter: (): typeof router => router,
   usePathname: (): string => pathname.current,
+  useParams: (): Record<string, string> => ({}),
 };
 
 export function resetNavigation(): void {

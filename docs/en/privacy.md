@@ -1,4 +1,7 @@
-# Privacy policy
+---
+title: Privacy policy
+description: How Falcoin handles your personal data, and your rights.
+---
 
 > **Draft, pending legal review.** This text describes how Falcoin handles
 > personal data today. It is not yet the legally binding version.

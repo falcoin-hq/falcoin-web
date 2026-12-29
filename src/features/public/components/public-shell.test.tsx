@@ -26,7 +26,10 @@ describe("the public shell", () => {
     ).toHaveAttribute("aria-current", "page");
     expect(
       screen.getByRole("link", { name: frMessage("public.shell.privacy") }),
-    ).toHaveAttribute("href", expect.stringMatching(/^\/fr\/privacy\/?$/));
+    ).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^\/fr\/docs\/privacy\/?$/),
+    );
     expect(
       screen.getByRole("link", { name: frMessage("public.shell.signIn") }),
     ).toHaveAttribute("href", expect.stringMatching(/^\/login\/?$/));
@@ -41,7 +44,10 @@ describe("the public shell", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Security center" }),
-    ).toHaveAttribute("href", expect.stringMatching(/^\/en\/security\/?$/));
+    ).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^\/en\/docs\/security\/?$/),
+    );
   });
 
   it("links to the source code of the deployed commit", async () => {

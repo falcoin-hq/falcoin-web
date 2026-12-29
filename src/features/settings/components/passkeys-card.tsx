@@ -8,8 +8,10 @@
 import { useTranslations } from "next-intl";
 import type * as React from "react";
 
+import { DocsInfoLink } from "@/components/docs/docs-info-link";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -33,6 +35,9 @@ export function PasskeysCard(): React.JSX.Element {
       <CardHeader>
         <CardTitle>{t("title")}</CardTitle>
         <CardDescription>{t("description")}</CardDescription>
+        <CardAction>
+          <DocsInfoLink topic="passkeys" />
+        </CardAction>
       </CardHeader>
 
       <CardContent>

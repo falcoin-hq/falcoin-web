@@ -96,10 +96,12 @@ describe("the sign-up funnel", () => {
     await click(frMessage("start.welcome.next"));
 
     const [security, privacy] = screen.getAllByRole("link", {
-      name: (name) => name !== frMessage("start.signIn"),
+      name: (name) =>
+        name !== frMessage("start.signIn") &&
+        name !== frMessage("docsLinks.documentation"),
     });
-    expect(security).toHaveAttribute("href", "/fr/security/");
-    expect(privacy).toHaveAttribute("href", "/fr/privacy/");
+    expect(security).toHaveAttribute("href", "/fr/docs/security/");
+    expect(privacy).toHaveAttribute("href", "/fr/docs/privacy/");
   });
 
   it("lets the language change at any step, keeping the step", async () => {

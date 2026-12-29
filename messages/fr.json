@@ -349,7 +349,8 @@
       "signIn": "Se connecter",
       "security": "Centre de sécurité",
       "privacy": "Politique de confidentialité",
-      "sourceCode": "Code source"
+      "sourceCode": "Code source",
+      "documentation": "Documentation"
     },
     "landing": {
       "metaTitle": "Falcoin : vos cryptos, vos clés, vos impôts",
@@ -373,12 +374,6 @@
       },
       "securityLink": "Comment Falcoin vous protège",
       "privacyLink": "Politique de confidentialité"
-    },
-    "security": {
-      "metaTitle": "Centre de sécurité · Falcoin"
-    },
-    "privacy": {
-      "metaTitle": "Politique de confidentialité · Falcoin"
     }
   },
   "start": {
@@ -486,5 +481,39 @@
   },
   "requireAuth": {
     "configMissing": "Configuration manquante"
+  },
+  "docs": {
+    "openApp": "Ouvrir l'app",
+    "ui": {
+      "searchTrigger": "Rechercher",
+      "searchDialog": "Rechercher dans la documentation",
+      "openSearch": "Ouvrir la recherche",
+      "closeSearch": "Fermer la recherche",
+      "noResults": "Aucun résultat",
+      "searchFailed": "La recherche a échoué",
+      "onThisPage": "Sur cette page",
+      "noHeadings": "Aucun titre",
+      "tableOfContents": "Table des matières",
+      "nextPage": "Page suivante",
+      "previousPage": "Page précédente",
+      "chooseLanguage": "Choisir une langue",
+      "language": "Langue",
+      "openSidebar": "Ouvrir le menu latéral",
+      "closeSidebar": "Fermer le menu latéral",
+      "openSidebarButton": "Ouvrir le menu latéral",
+      "closeSidebarButton": "Fermer le menu latéral",
+      "collapseSidebar": "Réduire le menu latéral",
+      "hideSidebar": "Masquer le menu latéral",
+      "showSidebar": "Afficher le menu latéral",
+      "toggleMenu": "Ouvrir ou fermer le menu",
+      "skipToContent": "Aller au contenu",
+      "copyAnchor": "Copier le lien de cette section",
+      "copiedAnchor": "Lien copié",
+      "options": "Options"
+    }
+  },
+  "docsLinks": {
+    "documentation": "Documentation",
+    "learnMore": "En savoir plus dans la documentation"
   }
 }

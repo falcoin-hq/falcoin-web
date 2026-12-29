@@ -2,9 +2,9 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type * as React from "react";
 
+import { RememberLocale } from "@/components/layout/remember-locale";
 import { PublicFooter } from "@/features/public/components/public-footer";
 import { PublicLanguages } from "@/features/public/components/public-languages";
-import { RememberLocale } from "@/features/public/components/remember-locale";
 import type { Locale } from "@/i18n/locales";
 import { deployedSourceCodeUrl } from "@/lib/site";
 
@@ -30,11 +30,16 @@ export async function PublicShell({
         >
           Falcoin
         </Link>
-        <PublicLanguages
-          locale={locale}
-          label={t("languages")}
-          names={{ en: languages("en"), fr: languages("fr") }}
-        />
+        <div className="flex items-center gap-4">
+          <Link href={`/${locale}/docs/`} className="text-sm">
+            {t("documentation")}
+          </Link>
+          <PublicLanguages
+            locale={locale}
+            label={t("languages")}
+            names={{ en: languages("en"), fr: languages("fr") }}
+          />
+        </div>
       </header>
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">

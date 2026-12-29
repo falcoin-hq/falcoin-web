@@ -20,8 +20,11 @@ pre-commit:
     messages:
       priority: 5
       run: pnpm run check:messages
-    test:
+    docs:
       priority: 6
+      run: pnpm run check:docs
+    test:
+      priority: 7
       run: pnpm run test
 
 commit-msg:

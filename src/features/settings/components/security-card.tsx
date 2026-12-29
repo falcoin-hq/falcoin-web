@@ -8,10 +8,12 @@ import { ShieldCheckIcon, ShieldIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as React from "react";
 
+import { DocsInfoLink } from "@/components/docs/docs-info-link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
@@ -60,6 +62,9 @@ export function SecurityCard(): React.JSX.Element {
         <CardDescription>
           {isOn ? t("onDescription") : t("offDescription")}
         </CardDescription>
+        <CardAction>
+          <DocsInfoLink topic="twoFactor" />
+        </CardAction>
       </CardHeader>
 
       <CardContent>

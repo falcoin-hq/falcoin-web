@@ -1,7 +1,7 @@
 /*
  * What the public pages under /en/ and /fr/ share: reading the language from
  * the route, the absolute URL of each page in each language, and the
- * metadata that names each page and links its versions.
+ * metadata that names the landing page and links its versions.
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -16,17 +16,13 @@ type Languages = Record<Locale | "x-default", string>;
 
 type Alternates = { canonical: string; languages: Languages };
 
-type DocumentNamespace = "public.security" | "public.privacy";
+export const PUBLIC_PAGE_PATHS: readonly string[] = [""];
 
-export const PUBLIC_PAGE_PATHS = ["", "security/", "privacy/"] as const;
-
-type PublicPagePath = (typeof PUBLIC_PAGE_PATHS)[number];
-
-export function publicPageUrl(locale: Locale, path: PublicPagePath): string {
+export function publicPageUrl(locale: Locale, path: string): string {
   return `${SITE_ORIGIN}/${locale}/${path}`;
 }
 
-export function publicPageLanguages(path: PublicPagePath): Languages {
+export function publicPageLanguages(path: string): Languages {
   return {
     en: publicPageUrl("en", path),
     fr: publicPageUrl("fr", path),
@@ -42,7 +38,7 @@ export async function localeParam(
   return locale;
 }
 
-function alternates(locale: Locale, path: PublicPagePath): Alternates {
+function alternates(locale: Locale, path: string): Alternates {
   return {
     canonical: publicPageUrl(locale, path),
     languages: publicPageLanguages(path),
@@ -58,16 +54,5 @@ export async function generateLandingMetadata({
     title: t("metaTitle"),
     description: t("lead"),
     alternates: alternates(locale, ""),
-  };
-}
-
-export function documentMetadata(
-  namespace: DocumentNamespace,
-  path: PublicPagePath,
-): (props: LocalePageProps) => Promise<Metadata> {
-  return async ({ params }) => {
-    const locale = await localeParam(params);
-    const t = await getTranslations({ locale, namespace });
-    return { title: t("metaTitle"), alternates: alternates(locale, path) };
   };
 }

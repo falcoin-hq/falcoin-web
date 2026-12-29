@@ -32,8 +32,8 @@ export function PublicFooter({
       >
         <Link href={START_PATH}>{labels.start}</Link>
         <Link href={LOGIN_PATH}>{labels.signIn}</Link>
-        <Link href={`/${locale}/security/`}>{labels.security}</Link>
-        <Link href={`/${locale}/privacy/`}>{labels.privacy}</Link>
+        <Link href={`/${locale}/docs/security/`}>{labels.security}</Link>
+        <Link href={`/${locale}/docs/privacy/`}>{labels.privacy}</Link>
         <a href={sourceCodeUrl}>{labels.sourceCode}</a>
       </nav>
     </footer>

@@ -349,7 +349,8 @@
       "signIn": "Sign in",
       "security": "Security center",
       "privacy": "Privacy policy",
-      "sourceCode": "Source code"
+      "sourceCode": "Source code",
+      "documentation": "Documentation"
     },
     "landing": {
       "metaTitle": "Falcoin: your crypto, your keys, your taxes",
@@ -373,12 +374,6 @@
       },
       "securityLink": "How Falcoin protects you",
       "privacyLink": "Privacy policy"
-    },
-    "security": {
-      "metaTitle": "Security center · Falcoin"
-    },
-    "privacy": {
-      "metaTitle": "Privacy policy · Falcoin"
     }
   },
   "start": {
@@ -486,5 +481,39 @@
   },
   "requireAuth": {
     "configMissing": "Configuration missing"
+  },
+  "docs": {
+    "openApp": "Open the app",
+    "ui": {
+      "searchTrigger": "Search",
+      "searchDialog": "Search the documentation",
+      "openSearch": "Open search",
+      "closeSearch": "Close search",
+      "noResults": "No results found",
+      "searchFailed": "The search failed",
+      "onThisPage": "On this page",
+      "noHeadings": "No headings",
+      "tableOfContents": "Table of contents",
+      "nextPage": "Next page",
+      "previousPage": "Previous page",
+      "chooseLanguage": "Choose a language",
+      "language": "Language",
+      "openSidebar": "Open the sidebar",
+      "closeSidebar": "Close the sidebar",
+      "openSidebarButton": "Open the sidebar",
+      "closeSidebarButton": "Close the sidebar",
+      "collapseSidebar": "Collapse the sidebar",
+      "hideSidebar": "Hide the sidebar",
+      "showSidebar": "Show the sidebar",
+      "toggleMenu": "Open or close the menu",
+      "skipToContent": "Skip to content",
+      "copyAnchor": "Copy the link to this section",
+      "copiedAnchor": "Link copied",
+      "options": "Options"
+    }
+  },
+  "docsLinks": {
+    "documentation": "Documentation",
+    "learnMore": "Learn more in the documentation"
   }
 }
