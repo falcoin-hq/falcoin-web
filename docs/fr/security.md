@@ -30,6 +30,10 @@ faire confiance.
 - **Les calculs se font sur votre appareil.** Valorisations, calculs fiscaux et
   score de sécurité tournent dans votre navigateur, le seul endroit où vos
   données sont lisibles.
+- **Le code de l'app est public.** Tout ce qui tourne dans votre navigateur
+  est publié sur GitHub, dans
+  [falcoin-hq/falcoin-web](https://github.com/falcoin-hq/falcoin-web) : chacun
+  peut lire ce qu'il fait de vos données.
 
 ## Ce que nous savons de vous
 
@@ -102,10 +106,11 @@ portefeuille vide, utilisé uniquement pour vous connecter à Falcoin.
   jamais. Les requêtes passent par notre proxy, qui voit donc les réponses
   (soldes et historique) en transit, avec l'identifiant de votre compte. Le
   proxy ne relaie que des requêtes de lecture et n'enregistre aucun contenu.
-  Son code est public.
+  Son code est public, mais personne ne peut vérifier de l'extérieur que le
+  proxy que nous faisons tourner est construit à partir de lui : c'est là que
+  vous devez nous faire confiance.
 - **Les métadonnées.** Nous voyons quand et dans quelle mesure vos données
-  chiffrées changent, quels exchanges vous utilisez, et vos adresses IP
-  (conservées trois mois).
+  chiffrées changent, quels exchanges vous utilisez, et vos adresses IP.
 - **Votre appareil.** Un logiciel malveillant ou une extension malveillante
   peut lire ce que la page affiche. Cela échappe à notre contrôle.
 - **Nos prestataires.** Cloudflare et Supabase voient le trafic et les

@@ -22,7 +22,6 @@ controller of the personal data described here. Contact:
 | A generated username | To address your account in the app | While your account exists |
 | The language of your account | To show the app and send emails in your language | While your account exists |
 | From your last sign-in: IP address, browser User-Agent, the country your browser reports, and the time | Aggregate statistics, and protecting the service against abuse | Until your next sign-in replaces them, or until you erase them |
-| IP addresses of requests to our exchange proxy | Protecting the service against abuse | Three months |
 | Your plan, and the size and dates of your encrypted data | Running the service and its limits | While your account exists |
 | Your encrypted data | Syncing it between your devices | While your account exists |
 
