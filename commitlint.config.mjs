@@ -13,6 +13,7 @@ const commitlintConfig = {
         "config",
         "types",
         "deps",
+        "deps-dev",
         "deploy",
         "i18n",
         "docs",
